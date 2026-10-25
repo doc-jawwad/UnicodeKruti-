@@ -44,7 +44,8 @@
 }
 
 .tool-skeleton {
-  min-height: 420px;
+  /* Match ConverterApp ATF height so ssr:false hydrate does not shift layout. */
+  min-height: 560px;
   display: grid;
   place-items: center;
   gap: 0.75rem;
@@ -55,6 +56,13 @@
   padding: 1.5rem;
   text-align: center;
   font-weight: 600;
+}
+
+/* Stacked panels on narrow viewports are ~2× card min-height + chrome. */
+@media (max-width: 900px) {
+  .tool-skeleton {
+    min-height: calc(2 * clamp(240px, 38vh, 380px) + 14rem);
+  }
 }
 
 .tool-skeleton__pulse {
@@ -82,11 +90,18 @@
 
 .kdc-wp-mount {
   width: 100%;
-  min-height: 420px;
+  min-height: 560px;
 }
 
 .kdc-wp-mount .tool-skeleton {
-  min-height: 420px;
+  min-height: 560px;
+}
+
+@media (max-width: 900px) {
+  .kdc-wp-mount,
+  .kdc-wp-mount .tool-skeleton {
+    min-height: calc(2 * clamp(240px, 38vh, 380px) + 14rem);
+  }
 }
 
 .wp-sitemap-list {

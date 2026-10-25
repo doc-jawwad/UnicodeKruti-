@@ -8,7 +8,7 @@ const MangalToKrutidevTool = dynamic(
   {
     ssr: false,
     loading: () => (
-      <ToolSkeleton minHeight={480} label="Loading Mangal to KrutiDev converter…" />
+      <ToolSkeleton label="Loading Mangal to KrutiDev converter…" />
     ),
   }
 );

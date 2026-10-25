@@ -17,7 +17,7 @@ const ClientConverter = dynamic(
   () => import('@/components/converter/ClientConverter'),
   {
     ssr: false,
-    loading: () => <ToolSkeleton minHeight={420} />,
+    loading: () => <ToolSkeleton />,
   }
 );
 

@@ -7,7 +7,7 @@ const UpdeshConverter = dynamic(
   () => import('@/components/UpdeshConverter'),
   {
     ssr: false,
-    loading: () => <ToolSkeleton minHeight={480} label="Loading converter…" />,
+    loading: () => <ToolSkeleton label="Loading converter…" />,
   }
 );
 

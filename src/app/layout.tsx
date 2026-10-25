@@ -20,9 +20,10 @@ const CRITICAL_ORB_CSS = `
 .hero-section .orb-1{width:700px;height:700px;top:0;left:0;transform:translate(40vw,-10%) translateZ(0)}
 .hero-section .orb-2{width:500px;height:500px;bottom:0;left:0;transform:translate(-10%,0) translateZ(0)}
 @media (max-width:768px){.hero-section .orb{display:none}}
-.tool-skeleton{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;min-height:420px;padding:1.5rem;border-radius:12px;background:var(--bg-card,#fff);border:1px solid rgba(255,102,0,.12);color:var(--text-dim,#595959);font-size:.95rem}
+.tool-skeleton{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;min-height:560px;padding:1.5rem;border-radius:12px;background:var(--bg-card,#fff);border:1px solid rgba(255,102,0,.12);color:var(--text-dim,#595959);font-size:.95rem}
 .tool-skeleton__pulse{width:2.5rem;height:2.5rem;border-radius:50%;border:3px solid rgba(255,102,0,.2);border-top-color:var(--primary,#ff6600);animation:uk-spin .8s linear infinite}
 @keyframes uk-spin{to{transform:rotate(360deg)}}
+@media (max-width:900px){.tool-skeleton{min-height:calc(2 * clamp(240px,38vh,380px) + 14rem)}}
 `;
 
 /**

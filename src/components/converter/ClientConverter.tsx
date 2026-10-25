@@ -7,7 +7,7 @@ import ToolSkeleton from '@/components/converter/ToolSkeleton';
 const ConverterApp = dynamic(
   () => import('@/components/converter/ConverterApp'),
   {
-    loading: () => <ToolSkeleton minHeight={420} />,
+    loading: () => <ToolSkeleton />,
     ssr: false,
   }
 );

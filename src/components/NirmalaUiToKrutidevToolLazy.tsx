@@ -7,7 +7,7 @@ const NirmalaUiToKrutidevTool = dynamic(
   () => import('@/components/NirmalaUiToKrutidevTool'),
   {
     ssr: false,
-    loading: () => <ToolSkeleton minHeight={480} label="Loading converter…" />,
+    loading: () => <ToolSkeleton label="Loading converter…" />,
   }
 );
 

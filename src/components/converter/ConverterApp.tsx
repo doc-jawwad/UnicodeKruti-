@@ -594,12 +594,12 @@ export default function ConverterApp({
               <span>{sourceLabel}</span>
             </div>
             <div className="kdc-card-actions">
-              <label className="kdc-btn-icon" title="Upload TXT or PDF" aria-label="Upload TXT or PDF" style={{ cursor: 'pointer' }}>
+              <label className="kdc-btn-icon" title="Upload TXT or PDF" style={{ cursor: 'pointer' }}>
+                <span className="screen-reader-text">Upload TXT or PDF</span>
                 <input
                   type="file"
                   accept=".txt,text/plain,application/pdf,.pdf"
                   hidden
-                  aria-label="Upload TXT or PDF file"
                   onChange={(e) => {
                     void handleUpload(e.target.files?.[0] ?? null);
                     e.currentTarget.value = '';

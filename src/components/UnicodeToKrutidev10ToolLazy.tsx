@@ -7,7 +7,7 @@ const UnicodeToKrutidev10Tool = dynamic(
   () => import('@/components/UnicodeToKrutidev10Tool'),
   {
     ssr: false,
-    loading: () => <ToolSkeleton minHeight={480} label="Loading converter…" />,
+    loading: () => <ToolSkeleton label="Loading converter…" />,
   }
 );
 
