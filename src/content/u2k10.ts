@@ -1,5 +1,5 @@
 export const u2k10Meta = {
-  title: 'Unicode to KrutiDev 10 — CPCT & DTP | UnicodeKruti',
+  title: 'Unicode to KrutiDev 10 — CPCT & DTP',
   description:
     'Convert Mangal or Nirmala UI text to KrutiDev 10 format. Free online tool for CPCT practice and DTP. No install, no signup, real-time output.',
   path: '/unicode-to-krutidev-10-converter',
