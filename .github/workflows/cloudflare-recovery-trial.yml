@@ -1,7 +1,9 @@
-name: Cloudflare recovery static export trial
+name: Cloudflare static export
 on:
   push:
     branches: [recovery/cloudflare-static-export]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -79,10 +81,12 @@ jobs:
           assert all(u.startswith('https://unicodekruti.com/') for u in urls)
           print('PASS sitemap, robots and 404 artifact; HTTP routing, security headers, PWA and functionality still require separate checks')
           PY
+      - name: Prepare Cloudflare assets and SEO rules
+        run: node scripts/prepare-cloudflare.mjs
       - name: Upload verified static output
         uses: actions/upload-artifact@v4
         with:
           name: unicodekruti-static
           path: out/
-          retention-days: 3
+          retention-days: 14
           if-no-files-found: error
