@@ -1,14 +1,16 @@
 name: Cloudflare static export
 on:
   push:
-    branches: [main, recovery/cloudflare-static-export]
-  pull_request:
     branches: [main]
   workflow_dispatch:
+concurrency:
+  group: unicodekruti-production
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
   static-export:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -27,3 +29,8 @@ jobs:
           path: out/
           retention-days: 14
           if-no-files-found: error
+      - name: Deploy verified export to unicodekruti-recovery
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: dc57dde764f906f8a8ac06923a961d5b
+        run: npx --yes wrangler@4.147.0 deploy --config wrangler.recovery.jsonc
