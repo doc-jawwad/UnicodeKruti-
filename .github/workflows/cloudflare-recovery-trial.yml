@@ -1,7 +1,7 @@
 name: Cloudflare static export
 on:
   push:
-    branches: [recovery/cloudflare-static-export]
+    branches: [main, recovery/cloudflare-static-export]
   pull_request:
     branches: [main]
   workflow_dispatch:
