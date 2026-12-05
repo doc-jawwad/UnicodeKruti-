@@ -1,0 +1,64 @@
+name: Verify live UnicodeKruti production
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Check live routes, SEO, converters and GA4
+        run: |
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          import { readFileSync } from 'node:fs';
+          import { LEGACY_REDIRECTS, SITEMAP_XML_REDIRECTS } from './src/lib/site-redirects.ts';
+          const origin = 'https://unicodekruti.com';
+          const source = readFileSync('src/lib/site.ts','utf8');
+          const routes = [...source.split('export const ALL_ROUTES = [')[1].split('] as const;')[0].matchAll(/href: '([^']+)'/g)].map(m => m[1]);
+          const browser = await chromium.launch({channel:'chrome',headless:true});
+          const page = await browser.newPage();
+          const failures = [];
+          let ga = false;
+          page.on('response', response => {
+            const u = new URL(response.url());
+            if (u.hostname.endsWith('.google-analytics.com') && u.pathname.endsWith('/collect') && response.status() < 300) ga = true;
+          });
+          function check(ok,label) { console.log((ok?'PASS ':'FAIL ')+label); if (!ok) failures.push(label); }
+          try {
+            const sitemap = await page.request.get(origin+'/sitemap.xml');
+            const xml = await sitemap.text();
+            check(sitemap.status()===200 && xml.includes('<urlset') && (xml.match(/<loc>/g)||[]).length===12,'sitemap');
+            const robots = await page.request.get(origin+'/robots.txt');
+            check(robots.status()===200 && (await robots.text()).includes(origin+'/sitemap.xml'),'robots');
+            check(routes.length===18,'18 expected routes');
+            for (const [index,route] of routes.entries()) {
+              try {
+                const response = await page.goto(origin+route,{waitUntil:'domcontentloaded',timeout:20000});
+                const canonical = await page.locator('link[rel="canonical"]').evaluateAll(els=>els.map(e=>e.href));
+                const directives = (await page.locator('meta[name="robots" i],meta[name="googlebot" i]').evaluateAll(els=>els.map(e=>e.content))).join(' ')+' '+(response.headers()['x-robots-tag']||'');
+                check(response.status()===200 && page.url()===origin+route && canonical.length===1 && canonical[0]===origin+route && (!xml.includes('<loc>'+origin+route+'</loc>') || !/\b(noindex|none)\b/i.test(directives)),route+' status '+response.status()+' robots '+directives);
+                if(index<8) {
+                  const reverse = [1,2,3,5].includes(index);
+                  const input = page.locator('textarea:visible').first();
+                  await input.fill(reverse?'d':'क',{timeout:10000});
+                  const expected = reverse?'क':'d';
+                  await page.waitForFunction(expected=>[...document.querySelectorAll('textarea')].some((el,i)=>i>0 && el.value.trim()===expected),expected,{timeout:6000});
+                  console.log('PASS converter '+route);
+                }
+              } catch(e) {check(false,route+' '+e.message.slice(0,240));}
+            }
+            for(const {source,destination} of [...LEGACY_REDIRECTS,...SITEMAP_XML_REDIRECTS,...['/author','/author/','/author/example/'].map(source=>({source,destination:'/about-us/'}))]) {
+              const response=await page.request.get(origin+source,{maxRedirects:0});
+              check(response.status()===308 && new URL(response.headers().location||'/',origin).href===origin+destination,'redirect '+source+' '+response.status());
+            }
+            check(ga,'GA4 collection returned success');
+          } finally {await browser.close();}
+          if(failures.length) process.exitCode=1;
+          JS
