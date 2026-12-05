@@ -36,6 +36,9 @@ jobs:
               s = p.read_text()
               s = s.replace("export const runtime = 'edge';", "export const dynamic = 'force-static';")
               p.write_text(s)
+          for name in ('robots.ts', 'sitemap.ts'):
+              p = Path('src/app') / name
+              p.write_text(p.read_text() + "\nexport const dynamic = 'force-static';\n")
           PY
       - name: Build
         env:
@@ -76,3 +79,10 @@ jobs:
           assert all(u.startswith('https://unicodekruti.com/') for u in urls)
           print('PASS sitemap, robots and 404 artifact; HTTP routing, security headers, PWA and functionality still require separate checks')
           PY
+      - name: Upload verified static output
+        uses: actions/upload-artifact@v4
+        with:
+          name: unicodekruti-static
+          path: out/
+          retention-days: 3
+          if-no-files-found: error
