@@ -291,7 +291,7 @@ export default function AboutUsPage() {
                 Unicode Hindi text to KrutiDev 010 format.
               </li>
               <li>
-                <Link href="/krutidev-to-unicode-converter/">Legacy KrutiDev to Mangal / Unicode</Link> — Convert
+                <Link href="/krutidev-to-unicode-converter/">Legacy KrutiDev 010 to Mangal / Unicode</Link> — Convert
                 KrutiDev text for Gmail, WhatsApp, NIC portals, and every modern platform.
               </li>
               <li>
@@ -318,12 +318,6 @@ export default function AboutUsPage() {
               <li>
                 <Link href="/font-download/">Free KrutiDev 010 &amp; 055 TTF download</Link> — Download the original
                 KrutiDev 010 TTF file free. Install guide for Windows and Mac.
-              </li>
-              <li>
-                <Link href="/krutidev-010-to-unicode-converter/">
-                  Government KrutiDev 010 to Unicode
-                </Link>{' '}
-                — Government-standard KrutiDev 010 mapping for office and exam files.
               </li>
             </ul>
           </section>
