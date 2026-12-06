@@ -361,7 +361,7 @@ export const SITEMAP_ROUTES = [
     title: 'Unicode to KrutiDev Converter',
     priority: 1.0,
     changeFrequency: 'weekly' as const,
-    lastModified: '2026-09-10',
+    lastModified: '2026-12-06',
   },
   {
     href: '/mangal-to-krutidev-converter/',
