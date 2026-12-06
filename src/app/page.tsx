@@ -35,6 +35,9 @@ export default function HomePage() {
     pageName: homeMeta.title,
     pageDescription: homeMeta.description,
     appName: 'Unicode to KrutiDev Converter',
+    includeReviewer: false,
+    appDescription: 'Free browser-based converter for supported Unicode Hindi text to KrutiDev 010 encoding. No signup required.',
+    featureList: ['Real-time conversion', 'Local browser processing', 'Copy and download converted text', 'Supports common Unicode Hindi input'],
     howToName: 'How to Convert Unicode Hindi to KrutiDev 010',
     toc: homeToc,
     faqs: homeFaqs,
@@ -47,6 +50,19 @@ export default function HomePage() {
     speakableCssSelectors: ['#tldr-block', '#aeo-block', 'h1'],
     includeSitelinks: true,
   });
+
+  // Homepage-specific evidence policy: avoid unverified individual credentials,
+  // exam-readiness promises or a fixed conversion-time claim in structured data.
+  for (const node of schema['@graph']) {
+    if (node['@type'] === 'WebApplication') delete node.author;
+    if (node['@type'] === 'HowTo') delete node.totalTime;
+    if (node['@id'] === 'https://unicodekruti.com/#sitelinks' && Array.isArray(node.itemListElement)) {
+      for (const item of node.itemListElement) {
+        if (item.name === 'About UnicodeKruti') item.description = 'About the website, methodology and privacy.';
+        if (item.name === 'KrutiDev 010 to Unicode Converter') item.description = 'Convert supported KrutiDev 010 text to Unicode for modern applications.';
+      }
+    }
+  }
 
   return (
     <>
