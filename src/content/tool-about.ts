@@ -31,13 +31,12 @@ export const TOOL_ABOUT: Record<string, ToolAboutFacts> = {
     whoItServes:
       'CPCT and state typing exam candidates, government typists, coaching institutes, and PageMaker / CorelDRAW DTP operators.',
     accuracy:
-      'Inverse of the Remington 010 table. Uni→KD→Uni is NFC-equal for supported Devanagari. Reph encodes as Z. Mixed Latin in Unicode is left unchanged.',
-    privacy: PRIVACY_DEFAULT,
-    lastUpdated: '27 July 2026',
-    lastUpdatedIso: '2026-07-27',
+      'Uses the Remington 010 mapping and sequence rules. Review mixed-script input and uncommon sequences; KrutiDev 055 is not supported.',
+    privacy: 'Conversion runs locally in your browser. Sharing and exporting are separate actions.',
+    lastUpdated: '6 December 2026',
+    lastUpdatedIso: '2026-12-06',
     price: 'Free — no signup required',
     processing: 'Runs entirely in your browser (JavaScript)',
-    maintainedBy: MAINTAINER_DEFAULT,
   },
   'krutidev-to-unicode': {
     id: 'krutidev-to-unicode',

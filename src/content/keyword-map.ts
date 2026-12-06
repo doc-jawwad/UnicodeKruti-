@@ -27,14 +27,14 @@ export const KEYWORD_MAP: KeywordPage[] = [
     path: '/',
     primaryKw: 'unicode to krutidev converter',
     secondaryKws: [
-      'mangal to krutidev',
+      // Same-intent supporting variants, not independent density targets.
       'unicode to krutidev 010',
       'hindi unicode to krutidev',
-      'cpct krutidev converter',
+      'convert unicode to krutidev',
     ],
-    title: 'Unicode to KrutiDev — Free, Instant | UnicodeKruti',
+    title: 'Unicode to KrutiDev Converter – Kruti Dev 010 | UnicodeKruti',
     h1: 'Unicode to KrutiDev Converter — Free Online Tool',
-    intent: 'Unicode → KrutiDev 010 (default government / exam direction)',
+    intent: 'Unicode → KrutiDev 010 (generic forward conversion)',
   },
   {
     path: '/krutidev-to-unicode-converter',
