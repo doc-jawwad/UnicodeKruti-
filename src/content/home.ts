@@ -46,7 +46,7 @@ export const homeHowToSteps = [
 /** English FAQs — must match visible #faq section on home.html */
 export const homeFaqs = [
   {
-    question: 'Is this Unicode to KrutiDev Converter free with no usage limit?',
+    question: 'Is this Unicode to KrutiDev Converter free?',
     answer:
       'Yes. You can use this Unicode to KrutiDev converter without an account or subscription. It runs in your browser. Very large documents may take longer depending on your device, so convert in smaller sections if needed.',
   },
@@ -59,7 +59,7 @@ export const homeFaqs = [
   {
     question: 'Is Mangal to KrutiDev the same as Unicode to KrutiDev?',
     answer:
-      'Yes. Mangal is a Unicode font. Text typed in Mangal is Unicode text. This converter produces identical KrutiDev output for Mangal text as it does for any other Unicode Hindi font. Kokila, Nirmala UI, and Arial Unicode also work the same way because they share Devanagari code points. You do not need a separate Mangal to KrutiDev tool for exam or office workflows. Prefer a Windows-focused landing page? Use the Nirmala UI to KrutiDev tool.',
+      'Yes. Mangal is a Unicode font, so identical Hindi text produces the same conversion result. See the Mangal to KrutiDev and Nirmala UI to KrutiDev tools for font-specific workflows.',
   },
   {
     question: 'Does it matter whether I paste text from Mangal, Kokila, or Arial Unicode?',
@@ -79,23 +79,23 @@ export const homeFaqs = [
   {
     question: 'Why is my KrutiDev output showing symbols instead of Hindi?',
     answer:
-      'The Kruti Dev 010 font is not installed on the device reading the text. Download it from our font download page at unicodekruti.com/font-download, install it, open your document in MS Word, select the pasted text, and change the font to Kruti Dev 010. The symbols will immediately display as correct Hindi.',
+      'The output uses legacy character codes. Install the supported Kruti Dev 010 font and apply it to the pasted text in Word. If the result still looks wrong, check the input encoding and unsupported characters.',
   },
   {
     question: 'Why does KrutiDev text break when I paste it into Gmail or WhatsApp?',
     answer:
-      'Gmail, WhatsApp, and all web applications use the Unicode standard. They cannot read KrutiDev ASCII-based encoding, so the text shows as random Latin characters. To share Hindi text in these apps, convert KrutiDev to Unicode first using the KrutiDev to Unicode Converter at unicodekruti.com/krutidev-to-unicode-converter/.',
+      'Gmail and WhatsApp normally display Unicode text, not legacy KrutiDev glyphs. If Hindi appears as Latin characters, use the KrutiDev to Unicode converter before sharing.',
   },
   {
     question: 'Is my text uploaded to a server when I use this tool?',
     answer:
-      'Conversion itself runs in your browser. Recent conversions are held in the temporary page memory. If you use a share option, the result is passed to the selected sharing service or app. Avoid sharing sensitive documents without authorisation.',
+      'Conversion itself runs in your browser. Recent conversions are held in temporary page memory. Sharing passes the result to the selected service or app. Avoid sharing sensitive documents without authorisation.',
   },
   {
     question:
       'What is the difference between changing the font in MS Word and using a Unicode to KrutiDev Converter?',
     answer:
-      'Changing the font in Word only changes how text looks on screen. The stored encoding stays Unicode. A Unicode to KrutiDev Converter replaces what the computer actually stores — each Unicode code point is replaced with the corresponding KrutiDev ASCII code. Only an encoding converter produces output that legacy government systems and exam software can read.',
+      'Changing the font in Word changes its appearance, not the underlying encoding. A Unicode to KrutiDev converter maps supported Hindi characters and sequences to legacy codes. Use the result only where that encoding is required.',
   },
 ];
 
@@ -104,7 +104,7 @@ export const homeFaqsHindi = [
   {
     question: 'यूनिकोड से कृतिदेव कनवर्टर क्या है?',
     answer:
-      'यह एक ऑनलाइन टूल है जो मंगल, कोकिला जैसे यूनिकोड फॉन्ट को कृतिदेव 010 में बदलता है। सरकारी दफ्तरों, CPCT और DTP वर्कफ्लो के लिए उपयोगी।',
+      'यह ऑनलाइन टूल यूनिकोड हिंदी टेक्स्ट को कृतिदेव 010 एन्कोडिंग में बदलता है। इसका उपयोग तभी करें जब आपके दस्तावेज़ या सॉफ्टवेयर में कृतिदेव की जरूरत हो।',
   },
   {
     question: 'क्या यह टूल मोबाइल पर काम करता है?',
@@ -113,6 +113,6 @@ export const homeFaqsHindi = [
   },
   {
     question: 'क्या कोई साइनअप या इंस्टॉलेशन जरूरी है?',
-    answer: 'नहीं. यह पूरी तरह मुफ्त है. कोई अकाउंट नहीं, कोई सॉफ्टवेयर नहीं, कोई सीमा नहीं।',
+    answer: 'नहीं। यह टूल मुफ्त है और इसे इस्तेमाल करने के लिए अकाउंट या अलग सॉफ्टवेयर की जरूरत नहीं है।',
   },
 ];
