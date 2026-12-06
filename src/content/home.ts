@@ -89,7 +89,7 @@ export const homeFaqs = [
   {
     question: 'Is my text uploaded to a server when I use this tool?',
     answer:
-      'Conversion itself runs in your browser. Recent conversions are held in the current page's memory. If you use a share option, the result is passed to the selected sharing service or app. Avoid sharing sensitive documents without authorisation.',
+      'Conversion itself runs in your browser. Recent conversions are held in the temporary page memory. If you use a share option, the result is passed to the selected sharing service or app. Avoid sharing sensitive documents without authorisation.',
   },
   {
     question:
