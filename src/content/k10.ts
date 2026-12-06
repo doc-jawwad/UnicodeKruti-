@@ -1,119 +1,53 @@
 export const k10Meta = {
-  title: 'KrutiDev 10 (Kurtidev10) to Unicode — Free Converter',
+  title: 'Kurtidev10 to Unicode Converter',
   description:
-    'Convert kurtidev10, kruti dev 10, or k10 Hindi text to Unicode Devanagari. Free, instant, browser-only. Works for CPCT and UP government typing exams.',
+    'Convert Kurtidev10 or Kruti Dev 10 text to Unicode Hindi. Paste a sample, check the output, then copy it into Word using Mangal or Nirmala UI.',
   path: '/krutidev-10-to-unicode-converter',
   datePublished: '2026-01-15',
-  dateModified: '2026-09-11',
+  dateModified: '2026-12-06',
 };
 
 export const k10Toc = [
   { id: 'about-the-tool', label: 'About this tool' },
   { id: 'toolbar-icons', label: 'How to Use the Converter Toolbar Icons' },
-  { id: 'what-is-converter', label: 'What Is a KrutiDev 10 to Unicode Converter?' },
-  { id: 'how-to-use', label: 'How to Convert KrutiDev 10 to Unicode — Step by Step' },
-  { id: 'why-english', label: 'Why Your KrutiDev 10 Text Looks Like English Letters' },
-  { id: 'spellings', label: 'Why So Many Spellings? Kurtidev10, Kruti Dev 10, K10' },
-  { id: 'what-conversion-does', label: 'What KrutiDev 10 to Unicode Conversion Actually Does' },
-  { id: 'to-mangal', label: 'KrutiDev 10 to Mangal — Same Output' },
-  { id: 'who-needs', label: 'Who Needs a KrutiDev 10 to Unicode Converter?' },
-  { id: 'privacy', label: 'Privacy and Security — What Happens to Your Text' },
+  { id: 'what-is-k10-converter', label: 'What Is a Kurtidev10 to Unicode Converter?' },
+  { id: 'how-to-convert-k10', label: 'How to Convert KrutiDev 10 to Unicode — Step by Step' },
+  { id: 'why-looks-english', label: 'Why Your KrutiDev 10 Text Looks Like English Letters' },
+  { id: 'why-many-spellings', label: 'Kurtidev10, Kruti Dev 10 and K10: Check Your Source Text' },
+  { id: 'what-k10-does', label: 'What KrutiDev 10 to Unicode Conversion Actually Does' },
+  { id: 'k10-to-mangal', label: 'KrutiDev 10 to Mangal — Display the Unicode Result' },
+  { id: 'who-needs-k10', label: 'Who Needs a KrutiDev 10 to Unicode Converter?' },
+  { id: 'privacy-security', label: 'Privacy and Security — What Happens to Your Text' },
   { id: 'key-takeaways', label: 'Key Takeaways' },
-  { id: 'faq', label: 'Frequently Asked Questions' },
+  { id: 'faq-k10', label: 'Frequently Asked Questions' },
   { id: 'faq-hindi', label: 'अक्सर पूछे जाने वाले सवाल (हिंदी में)' },
   { id: 'references', label: 'References' },
-  { id: 'related', label: 'Related Tools and Resources' },
+  { id: 'related-resources', label: 'Related Tools and Resources' },
 ];
 
 export const k10HowToSteps = [
-  {
-    name: "Open this page on any device",
-    text: "This tool runs in your browser. No KrutiDev 10 font needs to be installed. No app to download. It works on Windows, Mac, Android, and iPhone through Chrome, Safari, Firefox, or any modern browser.",
-  },
-  {
-    name: "Paste your KrutiDev 10 text",
-    text: "Paste your Kurtidev10 text into the left input box. The tool accepts both visual Hindi and raw ASCII output. Raw ASCII is the random-looking English letters you see on devices without the font. Both convert correctly. You can also upload a file directly using the toolbar.",
-  },
-  {
-    name: "Get real-time Unicode output",
-    text: "Conversion runs character by character as you paste. No button click needed. The Unicode Devanagari output appears immediately in the right box. The live word counter updates at the same time. This is useful for CPCT and state exam candidates tracking word count targets.",
-  },
-  {
-    name: "Check the output and copy",
-    text: "Check a few lines to confirm the output looks correct. If any character looks wrong, the source document may use a different KrutiDev version. Copy the Unicode text. Paste it into Gmail, WhatsApp, a government portal, Google Docs, or MS Word. No font installation is needed on the receiving end.",
-  },
+  { name: "Open the K10 converter", text: "Open this Kurtidev10 to Unicode converter in a compatible browser. You do not need to install the legacy font to run conversion." },
+  { name: "Paste your KrutiDev 10 text", text: "Copy a sample from your Kruti Dev 10 document and paste it into the input box. It may appear as Latin letters and symbols; that is normal for some legacy text." },
+  { name: "Get real-time Unicode output", text: "Review the Unicode output as you paste. Compare matras, joined letters and punctuation with your original. The word counter can help you review the result." },
+  { name: "Check the output and copy", text: "Copy the checked output into Word. If letters look wrong, recheck the source encoding." },
 ];
 
 export const k10Faqs = [
-  {
-    question: 'Is KrutiDev 10 the same as KrutiDev 010?',
-    answer:
-      'Yes. KrutiDev 10 and KrutiDev 010 are the same font and the same encoding. Both names point to the identical TrueType font file with the identical ASCII-to-Devanagari character table. The difference is only in how different Indian font distributors numbered the release in the 1990s. This converter uses one character mapping that handles both correctly.',
-  },
-  {
-    question:
-      'Why does my KrutiDev 10 text show random English letters when I paste it without the font?',
-    answer:
-      'KrutiDev 10 stores Devanagari as Remington ASCII. The letter क is the key d; ग is x; the aa-matra ा is k. Without the KrutiDev 10 font, those bytes display as English letters. This is not file corruption. Converting to Unicode replaces each Remington code with a Devanagari code point so the text displays as Hindi on any device without the font.',
-  },
-  {
-    question: 'Does this converter handle matras, half-characters, and conjuncts correctly?',
-    answer:
-      'Yes. The converter maps all standard KrutiDev 10 characters including all vowel matras, Remington Z-reph and z-rakar, the halant sign for half-consonants, and common conjuncts used in everyday Hindi writing: क्ष, त्र, ज्ञ, श्र, and द्व. The short-i matra is moved from before the consonant (KrutiDev) to after it (Unicode). The mapping is 100% on the verified Remington/SIL regression corpus.',
-  },
-  {
-    question: 'Which version does the CPCT exam require — KrutiDev 10 or KrutiDev 010?',
-    answer:
-      'The CPCT exam run by MAP_IT (Madhya Pradesh Agency for Promotion of IT) refers to KrutiDev 010 in its official notifications. Since KrutiDev 10 and KrutiDev 010 are the same font and encoding, candidates who practise with files labelled KrutiDev 10 are using the correct font.',
-  },
-  {
-    question: 'How do I convert a KrutiDev 10 Word document to Unicode?',
-    answer:
-      'Open the Word file and select all text with Ctrl+A. Copy with Ctrl+C. Paste into the input box on this page. The Unicode output appears immediately. Copy the output, open a new Word document, and paste with Ctrl+V. Then change the font to Nirmala UI or Mangal. Your Hindi appears correctly.',
-  },
-  {
-    question: 'Can I convert KrutiDev 10 text on my phone without any app?',
-    answer:
-      'Yes. Open this page in Chrome or Safari on your Android or iPhone. Paste your text. The Unicode output appears instantly without pressing any button. Copy the output and paste it wherever you need it. No app download, no account, no cost.',
-  },
-  {
-    question:
-      'My converted text looks correct in the output box but pastes as symbols into MS Word. Why?',
-    answer:
-      'Word is set to a non-Unicode font before you paste. After pasting the Unicode output into Word, select all the pasted text and change the font to Mangal or Nirmala UI. Do not change the font before pasting. Change it after. If you use Paste Special (Ctrl+Shift+V), choose Unformatted Text to stop Word from applying its own font settings over the pasted Unicode.',
-  },
-  {
-    question: 'Where can I download the KrutiDev 10 font for Windows 10 or Windows 11?',
-    answer:
-      'The font file is KRDEV010.TTF. The same file works for both KrutiDev 10 and KrutiDev 010 references. You do not need it installed to use this converter. If you need it to view source documents, download it from unicodekruti.com/font-download, then right-click the .ttf file and select Install on Windows 10 or Windows 11.',
-  },
+  { question: "Is KrutiDev 10 the same as KrutiDev 010?", answer: "The converter uses the same supported mapping for 10 and 010. That does not establish that every font file bearing either name is identical. Test a short sample first." },
+  { question: "Why does my KrutiDev 10 text show random English letters when I paste it without the font?", answer: "Legacy Hindi may store Latin character codes, such as d for क. Without the corresponding font these can appear as Latin letters. Check the source font before conversion." },
+  { question: "Does this converter handle matras, half-characters, and conjuncts correctly?", answer: "The mapping and sequence rules handle supported matras, reph, rakar, half-characters and conjuncts. Regression fixtures cover examples; compare unusual combinations with the source." },
+  { question: "Which version does the CPCT exam require — KrutiDev 10 or KrutiDev 010?", answer: "The official CPCT rulebook specifies Unicode Hindi typing using Remington (GAIL) or InScript. Check the current exam instructions and your admit card. This converter does not replace the exam typing interface." },
+  { question: "How do I convert a KrutiDev 10 Word document to Unicode?", answer: "Copy a short legacy Hindi sample from Word into the Kurtidev10 to Unicode converter. Check the result and paste it into a new Word document. Choose Mangal or Nirmala UI. Original formatting is not preserved." },
+  { question: "Can I convert KrutiDev 10 text on my phone without any app?", answer: "Yes. Open the Kurtidev10 to Unicode converter in a compatible mobile browser, paste a sample and copy the reviewed output. No separate converter app is required." },
+  { question: "My converted text looks correct in the output box but pastes as symbols into MS Word. Why?", answer: "Check that you copied the Unicode output rather than the input. Paste as plain text and apply Mangal or Nirmala UI. If the result remains wrong, recheck the source encoding." },
+  { question: "Where can I download the KrutiDev 10 font for Windows 10 or Windows 11?", answer: "See our font download page for available font files and installation help. You do not need the legacy font installed to convert text here. Check which font the source document requires." },
 ];
 
 /** Hindi FAQ section — separate FAQPage schema with inLanguage hi-IN. */
 export const k10FaqsHindi = [
-  {
-    question: 'कृतिदेव 10 (Kurtidev10) को यूनिकोड में कैसे बदलें?',
-    answer:
-      'ऊपर दिए गए इनपुट बॉक्स में अपना कृतिदेव 10 टेक्स्ट पेस्ट करें। यूनिकोड आउटपुट तुरंत दाईं तरफ दिखाई देगा। किसी बटन की जरूरत नहीं। यह टूल मोबाइल और कंप्यूटर दोनों पर काम करता है। आपका कोई भी टेक्स्ट सर्वर पर नहीं भेजा जाता।',
-  },
-  {
-    question: 'क्या Kurtidev10 और कृतिदेव 010 एक ही फॉन्ट है?',
-    answer:
-      'हाँ। Kurtidev10 और KrutiDev 010 दोनों एक ही TrueType फॉन्ट फ़ाइल के अलग-अलग नाम हैं। दोनों में ASCII-to-Devanagari की बिल्कुल एक जैसी मैपिंग होती है। यह कन्वर्टर दोनों को एक ही कैरेक्टर टेबल से सही तरीके से प्रोसेस करता है।',
-  },
-  {
-    question: 'क्या CPCT परीक्षा में KrutiDev 10 मान्य है?',
-    answer:
-      'हाँ। CPCT परीक्षा में KrutiDev 010 का नाम लिया जाता है, लेकिन KrutiDev 10 और KrutiDev 010 एक ही फॉन्ट हैं। अगर आप KrutiDev 10 में टाइपिंग की प्रैक्टिस कर रहे हैं, तो आप सही फॉन्ट पर काम कर रहे हैं।',
-  },
-  {
-    question: 'क्या यह टूल मोबाइल पर काम करता है?',
-    answer:
-      'हाँ। यह टूल पूरी तरह ब्राउज़र-आधारित है। Android में Chrome और iPhone में Safari पर खोलें। टेक्स्ट पेस्ट करें। यूनिकोड आउटपुट तुरंत दिखाई देगा। कोई ऐप डाउनलोड करने की जरूरत नहीं है।',
-  },
-  {
-    question: 'कृतिदेव 10 में टाइप किया गया टेक्स्ट फॉन्ट के बिना अंग्रेजी क्यों दिखता है?',
-    answer:
-      'कृतिदेव 10 असल में Devanagari फॉन्ट नहीं है। यह ASCII कैरेक्टर्स की जगह Devanagari जैसे ग्लिफ़ दिखाता है। जब फॉन्ट इंस्टॉल नहीं होता, तो वही ASCII कैरेक्टर्स अंग्रेजी अक्षरों के रूप में दिखते हैं। यूनिकोड में बदलने के बाद यह समस्या हमेशा के लिए खत्म हो जाती है।',
-  },
+  { question: "कृतिदेव 10 (Kurtidev10) को यूनिकोड में कैसे बदलें?", answer: "कृतिदेव 10 का थोड़ा टेक्स्ट बॉक्स में पेस्ट करें। यूनिकोड रिजल्ट मूल टेक्स्ट से मिलाकर देखें और फिर कॉपी करें।" },
+  { question: "क्या Kurtidev10 और कृतिदेव 010 एक ही फॉन्ट है?", answer: "इस टूल में 10 और 010 के लिए एक ही समर्थित मैपिंग है। केवल फॉन्ट के नाम से उसकी फ़ाइल या मैपिंग की पुष्टि नहीं होती। पहले थोड़ा टेक्स्ट जाँचें।" },
+  { question: "क्या CPCT परीक्षा में KrutiDev 10 मान्य है?", answer: "आधिकारिक CPCT नियमों में हिंदी टाइपिंग के लिए यूनिकोड के साथ Remington (GAIL) या InScript बताया गया है। वर्तमान निर्देश और प्रवेश पत्र देखें। यह टूल परीक्षा का टाइपिंग इंटरफ़ेस नहीं है।" },
+  { question: "क्या यह टूल मोबाइल पर काम करता है?", answer: "हाँ। समर्थित मोबाइल ब्राउज़र में टूल खोलें। थोड़ा टेक्स्ट पेस्ट करें और यूनिकोड रिजल्ट जाँचकर कॉपी करें। अलग ऐप की जरूरत नहीं है।" },
+  { question: "कृतिदेव 10 में टाइप किया गया टेक्स्ट फॉन्ट के बिना अंग्रेजी क्यों दिखता है?", answer: "पुराने कृतिदेव टेक्स्ट में लैटिन कैरेक्टर कोड हो सकते हैं। सही फॉन्ट के बिना वे अंग्रेजी अक्षर या चिन्ह दिखा सकते हैं। मूल फॉन्ट जाँचें और फिर यूनिकोड में बदलें।" },
 ];
