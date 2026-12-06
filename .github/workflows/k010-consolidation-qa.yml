@@ -91,6 +91,19 @@ jobs:
               await ctx.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
               const p=await ctx.newPage();
               const url=origin+aliases[1];
+              const fragments=['hero','tldr-block','tool-verification','krutidev-010','table-of-contents','how-to-use','what-is-krutidev-010','exam-departments','why-convert','vs-k10','formatting','key-takeaways','faq','references','related-resources'];
+              if(width===1440) {
+                for(const fragment of fragments) {
+                  const fp=await ctx.newPage();
+                  const fr=await fp.goto(url+'#'+fragment,{waitUntil:'domcontentloaded'});
+                  assert.equal(fr.status(),200,fragment);
+                  assert.equal(new URL(fp.url()).pathname,destination,fragment);
+                  assert.equal(new URL(fp.url()).hash,'#'+fragment,fragment);
+                  assert.equal(await fp.locator('[id="'+fragment+'"]').count(),1,fragment);
+                  await fp.close();
+                  console.log('PASS K010_FRAGMENT',fragment);
+                }
+              }
               const resp=await p.goto(url,{waitUntil:'domcontentloaded'});
               assert.equal(resp.status(),200);
               assert.equal(new URL(p.url()).pathname,destination);
