@@ -26,11 +26,16 @@ export default function KrutiDevToUnicodePage() {
     faqs: k2uFaqs,
     faqsHindi: k2uFaqsHindi,
     howToSteps: k2uHowToSteps,
-    howToTotalTime: 'PT10S',
+    appDescription: 'Free browser-based conversion of supported legacy Hindi text to Unicode Devanagari.',
+    featureList: ['Real-time conversion', 'Local browser processing', 'Copy and download converted text'],
     datePublished: k2uMeta.datePublished,
     dateModified: k2uMeta.dateModified,
     breadcrumbs: schemaBreadcrumbs(K2U_CRUMB, K2U_PATH),
   });
+
+  for (const node of schema['@graph']) {
+    if (node['@type'] === 'HowTo') delete node.totalTime;
+  }
 
   return (
     <>
