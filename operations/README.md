@@ -1,27 +1,19 @@
-# Operations tracker
+# Private operations tracker
 
-The operational tracker for this website is intended to live in a **separate private GitHub repository**, connected here as a Git submodule:
+The website's canonical operational tracker is maintained in the private GitHub repository:
 
-`operations/UnicodeKruti-Operations`
+**https://github.com/doc-jawwad/UnicodeKruti-Operations**
 
-This parent website repository is public. Do not put private GSC query exports, internal keyword research, editorial decisions, client/account data, credentials, or detailed operational notes in this directory.
+## Verified connection
+- Private child repository exists and is populated.
+- Git submodule path: operations/UnicodeKruti-Operations
+- Submodule configuration: .gitmodules
+- Parent main contains a Git mode 160000 gitlink pinned to the populated child repository's main commit.
+- The child repository contains the canonical checkpoint, page queue, page handover, workstreams, dated GSC/live-QA evidence, matched v2.0 rulebooks and searchable keyword workbook extraction.
+- Website bootstrap issue: #54 (closed after read-back).
 
-## Tracker bootstrap status
+## Privacy and build boundary
+This parent website repository is public; the child operations repository is private. Do not copy GSC query exports, keyword research, internal editorial decisions, credentials or operational details into this public directory. Public website visitors cannot fetch the private submodule. The website build must not depend on submodule contents.
 
-- Private child repository: `doc-jawwad/UnicodeKruti-Operations`
-- Visibility: Private
-- Intended submodule path: `operations/UnicodeKruti-Operations`
-- Status: Awaiting one-time creation of the private child repository
-- Prepared starter package: canonical checkpoint, page queue, homepage handover, issue register, technical/measurement/backlink workstreams, dated GSC evidence and source rulebooks
-
-## After the private repository exists
-
-1. Upload the prepared tracker files to the private repository's `main` branch.
-2. Add it to this website repository as a Git submodule at `operations/UnicodeKruti-Operations`.
-3. Commit `.gitmodules` and the submodule gitlink.
-4. Verify the submodule URL and commit pointer from a fresh checkout.
-5. Keep detailed records in the private child repository; keep this file as the public pointer only.
-
-The website build must not require submodule contents. The tracker is for project continuity and is not a runtime dependency.
-
-Bootstrap task: [GitHub issue #54](https://github.com/doc-jawwad/UnicodeKruti-/issues/54).
+## Resume instructions
+For project work, open the private child repository and read checkpoint.json first. Follow its one-page-at-a-time rule. Verify live/GSC/GitHub state before acting; update the owning detail record and checkpoint last. Backlink execution remains in the separate canonical private repository at https://github.com/doc-jawwad/Backlink/tree/main/projects/ubnikrutidev.
