@@ -1,0 +1,3 @@
+[submodule "operations/UnicodeKruti-Operations"]
+	path = operations/UnicodeKruti-Operations
+	url = https://github.com/doc-jawwad/UnicodeKruti-Operations.git
