@@ -1,0 +1,74 @@
+name: Homepage preflight (no deployment)
+on:
+  push:
+    branches: [seo/homepage-fix-preflight-20261206]
+permissions:
+  contents: read
+jobs:
+  homepage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Local converter fixtures
+        run: |
+          npx tsx scripts/converter-regression.ts
+          npx tsx scripts/autodetect-regression.ts
+      - name: Production static export
+        run: bash scripts/build-cloudflare.sh
+      - run: npx playwright install chromium --with-deps
+      - name: Homepage static and browser acceptance
+        run: |
+          python3 -m http.server 4173 --directory out >/tmp/uk-homepage-http.log 2>&1 &
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          const b=await chromium.launch({headless:true});
+          try {
+            for (const viewport of [{width:1440,height:900},{width:390,height:844}]) {
+              const p=await b.newPage({viewport});
+              await p.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
+              const response=await p.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
+              assert.equal(response.status(),200);
+              assert.equal(await p.locator('h1').count(),1);
+              assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://unicodekruti.com/');
+              assert.match(await p.title(),/Unicode to KrutiDev Converter/);
+              assert.equal(await p.locator('meta[name=description]').count(),1);
+              const schema=await p.locator('script[type="application/ld+json"]').allTextContents();
+              for(const s of schema)JSON.parse(s);
+              await p.evaluate(()=>document.fonts.ready);
+              if(viewport.width===1440){
+                const qa=await p.evaluate(()=>{
+                  const root=document.querySelector('.editorial-home')||document.querySelector('main');
+                  const excluded=e=>!!e.closest('nav,footer,script,style,#table-of-contents,.toc-section,#kdc-converter-app,.kdc-related-tools-mount,.kdc-history-section');
+                  return [...root.querySelectorAll('p')].filter(e=>!excluded(e)&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0).map(e=>{
+                    const r=document.createRange();r.selectNodeContents(e);
+                    return {lines:new Set([...r.getClientRects()].filter(x=>x.width>0&&x.height>0).map(x=>Math.round(x.top/3)*3)).size,text:e.textContent.trim().slice(0,150)};
+                  }).filter(x=>x.lines>3);
+                });
+                console.log('LONG_PARAGRAPHS',JSON.stringify(qa));
+                assert.equal(qa.length,0);
+              }
+              const xml=await (await p.request.get('http://127.0.0.1:4173/sitemap.xml')).text();
+              const entry=xml.match(/<url>\s*<loc>https:\/\/unicodekruti\.com\/<\/loc>[\s\S]*?<\/url>/);
+              assert.ok(entry&&entry[0].includes('<lastmod>2026-12-06'));
+              const input=p.locator('textarea:visible').first();
+              await input.fill('क',{timeout:15000});
+              await p.waitForFunction(()=>[...document.querySelectorAll('textarea')].some((el,i)=>i>0&&el.value.trim()==='d'),{},{timeout:10000});
+              console.log('PASS homepage',viewport.width,'H1, canonical, metadata, JSON-LD parse and क→d');
+              await p.screenshot({path:'homepage-'+viewport.width+'.png',fullPage:true});
+              await p.close();
+            }
+          } finally {await b.close();}
+          JS
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: homepage-preflight-screenshots
+          path: homepage-*.png
+          retention-days: 3
