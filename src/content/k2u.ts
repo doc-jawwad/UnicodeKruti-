@@ -32,23 +32,23 @@ export const k2uToc = [
 export const k2uHowToSteps = [
   {
     name: "Paste your KrutiDev text",
-    text: "Copy text from a KrutiDev 010 or 10 document in MS Word, or from a text file. Paste it into the input box. If it appears as Latin letters and symbols, that may be normal for legacy KrutiDev text.",
+    text: "Paste text from a KrutiDev document or text file. Latin letters and symbols may be normal for legacy Hindi.",
   },
   {
     name: "Confirm you have KrutiDev 010 or 10 text",
-    text: "This KrutiDev to Unicode converter uses the supported 010/10 mapping. It does not support 055, Chanakya or other unverified encodings. If the source font differs, use a matching converter rather than guessing.",
+    text: "This KrutiDev to Unicode converter supports 010/10. For 055, Chanakya or another encoding, use a matching converter.",
   },
   {
     name: "Get real-time Unicode output",
-    text: "The converter updates the Unicode output as you type or paste. Review the Hindi text, including matras and joined letters, before copying it. Use a Unicode Devanagari font such as Mangal or Nirmala UI to display the result.",
+    text: "Unicode output updates as you paste. Check the Hindi matras and joined letters before copying the result.",
   },
   {
     name: "Use your Unicode output in other apps",
-    text: "Paste the Unicode output into Word, Google Docs, email or messaging apps that support Devanagari. For an official form, check its current input and submission requirements.",
+    text: "Paste the checked output into Word, Google Docs or other Unicode-aware apps. Check official form requirements separately.",
   },
   {
     name: "Download your file",
-    text: "Use the export controls to save the converted text as a TXT, Word or PDF file. Review the saved result. Copying text is not the same as preserving the original document’s tables, styles or layout.",
+    text: "Export the checked text as TXT, Word or PDF. The original document’s formatting and layout are not preserved.",
   },
 ];
 
