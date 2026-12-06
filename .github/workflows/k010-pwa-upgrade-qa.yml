@@ -1,0 +1,99 @@
+name: K010 returning PWA migration QA (local only)
+on:
+  push:
+    branches: [seo/k010-pwa-qa-20261206]
+permissions:
+  contents: read
+jobs:
+  warm-upgrade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          submodules: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 932f28f73996f51a745a594e8729cc239d2e609d
+          path: baseline
+          submodules: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - name: Export baseline and candidate
+        run: |
+          for dir in baseline candidate; do
+            (cd "$dir" && npm ci && bash scripts/build-cloudflare.sh)
+          done
+      - name: Install browser
+        working-directory: candidate
+        run: npx playwright install chromium --with-deps
+      - name: Test cached returning browser across local cutover
+        run: |
+          (cd baseline && CLOUDFLARE_SEND_METRICS=false npx --yes wrangler@4.171.0 dev --local --ip 127.0.0.1 --port 4175 --config wrangler.recovery.jsonc) >/tmp/uk-old.log 2>&1 &
+          (cd candidate && CLOUDFLARE_SEND_METRICS=false npx --yes wrangler@4.171.0 dev --local --ip 127.0.0.1 --port 4176 --config wrangler.recovery.jsonc) >/tmp/uk-new.log 2>&1 &
+          trap 'kill $(jobs -p) 2>/dev/null || true' EXIT
+          for port in 4175 4176; do
+            for i in $(seq 1 60); do
+              if curl --max-time 2 -fsS http://127.0.0.1:$port/sitemap.xml >/dev/null; then break; fi
+              sleep 2
+            done
+            curl --max-time 5 -fsS http://127.0.0.1:$port/sitemap.xml >/dev/null || { tail -n 60 /tmp/uk-old.log /tmp/uk-new.log; exit 1; }
+          done
+          cd candidate
+          node --input-type=module <<'JS'
+          import http from 'node:http';
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          let upstream=4175;
+          const proxy=http.createServer((req,res)=>{
+            const port=upstream;
+            const headers={...req.headers,host:'127.0.0.1:'+port};
+            const p=http.request({hostname:'127.0.0.1',port,path:req.url,method:req.method,headers},r=>{
+              const h={...r.headers};
+              if(h.location)h.location=h.location.replace('http://127.0.0.1:'+port,'http://127.0.0.1:4177');
+              res.writeHead(r.statusCode,h);
+              r.pipe(res);
+            });
+            p.on('error',()=>{res.writeHead(502);res.end();});
+            req.pipe(p);
+          });
+          await new Promise(resolve=>proxy.listen(4177,'127.0.0.1',resolve));
+          const origin='http://127.0.0.1:4177';
+          const old='/krutidev-010-to-unicode-converter/';
+          const dest='/krutidev-to-unicode-converter/';
+          const browser=await chromium.launch({args:['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost']});
+          try{
+            const ctx=await browser.newContext({serviceWorkers:'allow',viewport:{width:1440,height:900}});
+            const page=await ctx.newPage();
+            assert.equal((await page.goto(origin+old,{waitUntil:'domcontentloaded'})).status(),200);
+            assert.equal(new URL(page.url()).pathname,old);
+            await page.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration())?.active,{},{timeout:45000});
+            await page.reload({waitUntil:'domcontentloaded'});
+            await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:30000});
+            console.log('PASS baseline active service worker',await page.evaluate(()=>navigator.serviceWorker.controller.scriptURL));
+            console.log('BASELINE_CACHE_NAMES',await page.evaluate(()=>caches.keys()));
+            await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+            upstream=4176;
+            const network=await fetch(origin+old,{redirect:'manual'});
+            assert.equal(network.status,308);
+            console.log('PASS network cutover redirect',network.headers.get('location'));
+            const migrated=await page.goto(origin+old,{waitUntil:'domcontentloaded'});
+            assert.equal(migrated.status(),200);
+            assert.equal(new URL(page.url()).pathname,dest);
+            assert.equal(await page.locator('[id="krutidev-010"]').count(),1);
+            console.log('PASS warm browser canonical navigation');
+            await page.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration(); if(r)await r.update();});
+            await page.reload({waitUntil:'domcontentloaded'});
+            await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:30000});
+            assert.equal(new URL(page.url()).pathname,dest);
+            const input=page.locator('textarea:visible').first();
+            await input.fill('d',{timeout:15000});
+            await page.waitForFunction(()=>[...document.querySelectorAll('textarea')].some((e,i)=>i>0&&e.value.trim()==='क'),{},{timeout:15000});
+            console.log('PASS online warm PWA conversion d→क after update check');
+            await ctx.close();
+          } finally {await browser.close(); await new Promise(resolve=>proxy.close(resolve));}
+          JS
