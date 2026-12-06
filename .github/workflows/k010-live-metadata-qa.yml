@@ -1,0 +1,71 @@
+name: K010 live metadata and discovery QA (read-only)
+on:
+  push:
+    branches: [seo/k010-live-metadata-qa-20261206]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Inspect live page, social assets, schema and discovery controls
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const origin='https://unicodekruti.com';
+          const url=origin+'/krutidev-to-unicode-converter/';
+          const get=async u=>fetch(u,{redirect:'manual',signal:AbortSignal.timeout(20000)});
+          const r=await get(url);assert.equal(r.status,200);
+          const html=await r.text();
+          const head=html.slice(0,html.indexOf('</head>'));
+          const attrs=t=>Object.fromEntries([...t.matchAll(/([\w:-]+)="([^"]*)"/g)].map(m=>[m[1].toLowerCase(),m[2]]));
+          const metas=[...head.matchAll(/<meta\b[^>]*>/gi)].map(m=>attrs(m[0]));
+          const keys=['description','og:title','og:description','og:type','og:url','og:image','og:image:alt','og:image:width','og:image:height','twitter:card','twitter:title','twitter:description','twitter:image'];
+          const values={};
+          for(const k of keys){
+            const matching=metas.filter(m=>(m.name||m.property)===k);
+            assert.equal(matching.length,1,k);
+            assert.ok(matching[0].content,k);
+            values[k]=matching[0].content;
+          }
+          assert.equal(values['og:url'],url);assert.equal(values['og:type'],'website');
+          assert.equal(values['twitter:card'],'summary_large_image');
+          const images=[...new Set([values['og:image'],values['twitter:image']])];
+          for(const image of images){
+            assert.equal(new URL(image).origin,origin);
+            const a=await get(image);assert.equal(a.status,200,image);
+            assert.match(a.headers.get('content-type')||'',/^image\//);
+            const bytes=new Uint8Array(await a.arrayBuffer());
+            assert.ok(bytes.length>0);
+            console.log('PASS SOCIAL_IMAGE',image,a.headers.get('content-type'),bytes.length);
+            if(bytes.length>=30&&String.fromCharCode(...bytes.slice(0,4))==='RIFF'&&String.fromCharCode(...bytes.slice(8,12))==='WEBP'){
+              const kind=String.fromCharCode(...bytes.slice(12,16));
+              if(kind==='VP8X'){
+                const width=1+bytes[24]+(bytes[25]<<8)+(bytes[26]<<16);
+                const height=1+bytes[27]+(bytes[28]<<8)+(bytes[29]<<16);
+                assert.equal(width,Number(values['og:image:width']));assert.equal(height,Number(values['og:image:height']));
+                console.log('PASS OG_DIMENSIONS',width,height);
+              }
+            }
+          }
+          console.log('PASS LIVE_METADATA',JSON.stringify(values));
+          console.log('TWITTER_ALT',metas.find(m=>m.name==='twitter:image:alt')?.content||'NOT_PRESENT');
+          const nodes=[...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].flatMap(m=>{const j=JSON.parse(m[1]);return j['@graph']??[j]});
+          assert.ok(nodes.length>0);
+          console.log('PASS JSON_LD_PARSE',JSON.stringify(nodes.map(x=>({type:x['@type'],id:x['@id']||null}))));
+          const ids=nodes.map(x=>x['@id']).filter(Boolean);
+          console.log('SCHEMA_DUPLICATE_IDS',ids.filter((x,i)=>ids.indexOf(x)!==i));
+          const bots=metas.filter(m=>['robots','googlebot'].includes(m.name));
+          assert.ok(!bots.some(m=>/\b(noindex|nosnippet|none)\b/i.test(m.content||'')));
+          assert.ok(!/\b(noindex|nosnippet|none)\b/i.test(r.headers.get('x-robots-tag')||''));
+          console.log('PASS SNIPPET_CONTROLS',JSON.stringify(bots),r.headers.get('x-robots-tag'));
+          const rr=await get(origin+'/robots.txt');assert.equal(rr.status,200);
+          console.log('ROBOTS_TXT',JSON.stringify(await rr.text()));
+          console.log('GA4_SCRIPT_PRESENT',html.includes('googletagmanager.com')||html.includes('gtag'));
+          console.log('PAGE_LANGUAGE',html.match(/<html[^>]*lang="([^"]+)"/i)?.[1]||'NOT_PRESENT');
+          console.log('HREFLANG',JSON.stringify([...head.matchAll(/<link\b[^>]*hreflang="[^"]*"[^>]*>/gi)].map(m=>attrs(m[0]))));
+          JS
