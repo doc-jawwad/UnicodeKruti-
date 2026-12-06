@@ -1,10 +1,10 @@
 export const homeMeta = {
-  title: 'Unicode to KrutiDev Converter — Mangal & Hindi to KrutiDev 010',
+  title: 'Unicode to KrutiDev Converter – Kruti Dev 010',
   description:
-    'Paste Unicode Hindi (Mangal, Kokila) and get KrutiDev 010 instantly in your browser. Free for CPCT, UPSSSC, UP & MP typing. No signup, nothing uploaded.',
+    'Convert Unicode Hindi to Kruti Dev 010 online. Paste Mangal or Nirmala UI text, then copy or download the result for MS Word. Free, no signup.',
   path: '/',
   datePublished: '2026-01-15',
-  dateModified: '2026-10-05',
+  dateModified: '2026-12-06',
 };
 
 export const homeToc = [
@@ -38,7 +38,7 @@ export const homeHowToSteps = [
     text: "No button click needed. The KrutiDev output appears in the right-hand box as you type or paste. The live word counter updates at the same time, which helps CPCT and state exam candidates track word targets during practice sessions.",
   },
   {
-    name: "Copy, Download or Share",
+    name: "Copy, Download or Use in MS Word",
     text: "Four options once the output appears. Copy to clipboard and paste into MS Word, a government portal, or any desktop app. Download as a Word file, then select the pasted text and apply Kruti Dev 010 font to display correct Hindi. Download as PDF for a formatted, shareable file. Share directly via WhatsApp or Gmail without switching apps.",
   },
 ];
@@ -48,13 +48,13 @@ export const homeFaqs = [
   {
     question: 'Is this Unicode to KrutiDev Converter free with no usage limit?',
     answer:
-      'Yes. No account is needed, there is no subscription, and there is no character or word limit. Paste any amount of text and convert as many times as needed. You can use this Unicode to KrutiDev Converter on Windows, Mac, Android, or iPhone in Chrome, Safari, or Firefox. Government typists, CPCT candidates, and DTP operators use it daily without signup or payment.',
+      'Yes. You can use this Unicode to KrutiDev converter without an account or subscription. It runs in your browser. Very large documents may take longer depending on your device, so convert in smaller sections if needed.',
   },
   {
     question:
       'Can I convert a full Word document using this online Unicode to KrutiDev Converter?',
     answer:
-      'Yes. This tool handles any text length, from one word to a 10,000-word government document. Processing speed is the same regardless of length. Copy text from MS Word with Ctrl+A and Ctrl+C, paste into the left box, then copy the KrutiDev output back into a new Word file. Apply Kruti Dev 010 font after pasting so Hindi displays correctly for CPCT practice or office use.',
+      'Copy the Hindi text from your Word document, paste it into the input box, and copy the converted output into a new Word file. Apply Kruti Dev 010 to the pasted text. Large documents may need to be converted in sections; check formatting separately.',
   },
   {
     question: 'Is Mangal to KrutiDev the same as Unicode to KrutiDev?',
@@ -64,17 +64,17 @@ export const homeFaqs = [
   {
     question: 'Does it matter whether I paste text from Mangal, Kokila, or Arial Unicode?',
     answer:
-      'No. All three are Unicode fonts using the same Devanagari code points. Output is identical regardless of which Unicode font the source text was typed in. Paste from WhatsApp, Google Docs, or NIC portals with equal accuracy. For CPCT and UPSSSC practice files, convert once and apply Kruti Dev 010 in MS Word so the encoding matches exam software expectations.',
+      'No. For identical Unicode Hindi text, the conversion does not depend on whether it is displayed in Mangal, Kokila or Arial Unicode. If your practice software requires KrutiDev 010, apply that font to the converted text and check the result.',
   },
   {
     question: 'Which KrutiDev version is needed for CPCT, UPSSSC, and Patwari exams?',
     answer:
-      'KrutiDev 010 is the government standard for CPCT (Madhya Pradesh), UP Lekhpal, Rajasthan Patwari, and UPSSSC. For Marathi exams in Maharashtra, the requirement is KrutiDev 055. When in doubt, select KrutiDev 010 — it is the default in this converter.',
+      'Check the current official notice for your specific exam. KrutiDev 010 is the default output of this converter, not a universal exam requirement. Use it only when your practice software or examination instructions specify a compatible legacy encoding.',
   },
   {
     question: 'Are KrutiDev 10 and KrutiDev 010 the same?',
     answer:
-      'Yes. Same character mapping. The naming difference comes from how font files were labeled during distribution over the years. Exam boards and government offices usually write KrutiDev 010, while older DTP disks often say KrutiDev 10 or Kurtidev10. This converter treats both labels as one encoding, so CPCT and Patwari practice text converts correctly either way.',
+      'This converter treats KrutiDev 10 and KrutiDev 010 as the same supported character mapping. If a specific application requires a particular font file or label, follow its instructions.',
   },
   {
     question: 'Why is my KrutiDev output showing symbols instead of Hindi?',
@@ -89,7 +89,7 @@ export const homeFaqs = [
   {
     question: 'Is my text uploaded to a server when I use this tool?',
     answer:
-      'No. All conversion runs in your browser using JavaScript. Your text is never sent to any server. Government files, legal records, and personal documents stay completely on your device. You can work offline after the page loads, which matters for sensitive departmental circulars and court affidavits that must not leave a secure workstation.',
+      'Conversion itself runs in your browser. Recent conversions are held in the current page's memory. If you use a share option, the result is passed to the selected sharing service or app. Avoid sharing sensitive documents without authorisation.',
   },
   {
     question:

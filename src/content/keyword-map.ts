@@ -32,7 +32,7 @@ export const KEYWORD_MAP: KeywordPage[] = [
       'hindi unicode to krutidev',
       'cpct krutidev converter',
     ],
-    title: 'Unicode to KrutiDev — Free, Instant | UnicodeKruti',
+    title: 'Unicode to KrutiDev Converter – Kruti Dev 010 | UnicodeKruti',
     h1: 'Unicode to KrutiDev Converter — Free Online Tool',
     intent: 'Unicode → KrutiDev 010 (default government / exam direction)',
   },
