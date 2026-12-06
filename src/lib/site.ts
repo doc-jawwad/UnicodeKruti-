@@ -15,10 +15,6 @@ export const NAV_VERSIONS = [
     label: 'KrutiDev 10 to Unicode Converter',
   },
   {
-    href: '/krutidev-010-to-unicode-converter/',
-    label: 'KrutiDev 010 to Unicode Converter',
-  },
-  {
     href: '/unicode-to-krutidev-10-converter/',
     label: 'Unicode to KrutiDev 10 Converter',
   },
@@ -164,7 +160,6 @@ export const FOOTER = {
   pages: [
     { href: '/', label: 'Unicode to KrutiDev Converter' },
     { href: '/krutidev-to-unicode-converter/', label: 'KrutiDev to Unicode Converter' },
-    { href: '/krutidev-010-to-unicode-converter/', label: 'KrutiDev 010 to Unicode' },
     { href: '/krutidev-10-to-unicode-converter/', label: 'KrutiDev 10 to Unicode' },
     { href: '/unicode-to-krutidev-10-converter/', label: 'Unicode to KrutiDev 10' },
     { href: '/updesh-converter/', label: 'Updesh Converter' },
@@ -236,13 +231,6 @@ export const ALL_ROUTES = [
     priority: 0.9,
     changeFrequency: 'monthly' as const,
     lastModified: '2026-12-06',
-  },
-  {
-    href: '/krutidev-010-to-unicode-converter/',
-    title: 'KrutiDev 010 to Unicode Converter',
-    priority: 0.8,
-    changeFrequency: 'monthly' as const,
-    lastModified: '2026-07-27',
   },
   {
     href: '/krutidev-10-to-unicode-converter/',
@@ -390,13 +378,6 @@ export const SITEMAP_ROUTES = [
     priority: 0.9,
     changeFrequency: 'monthly' as const,
     lastModified: '2026-12-06',
-  },
-  {
-    href: '/krutidev-010-to-unicode-converter',
-    title: 'KrutiDev 010 to Unicode Converter',
-    priority: 0.9,
-    changeFrequency: 'monthly' as const,
-    lastModified: '2026-09-10',
   },
   {
     href: '/unicode-to-krutidev-10-converter/',

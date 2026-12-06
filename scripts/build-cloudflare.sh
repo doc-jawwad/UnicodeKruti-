@@ -30,7 +30,7 @@ import re
 from html.parser import HTMLParser
 import xml.etree.ElementTree as ET
 routes = re.findall(r"href: '([^']+)'", Path('src/lib/site.ts').read_text().split('export const ALL_ROUTES = [',1)[1].split('] as const;',1)[0])
-assert len(routes)==18, routes
+assert len(routes)==17, routes
 class CanonicalParser(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -52,7 +52,9 @@ for name in ('robots.txt','sitemap.xml','404.html'):
 assert 'https://unicodekruti.com/sitemap.xml' in Path('out/robots.txt').read_text()
 root=ET.parse('out/sitemap.xml').getroot()
 urls=[x.text for x in root.findall('{*}url/{*}loc')]
-assert len(urls)==12, urls
+assert len(urls)==11, urls
+assert 'https://unicodekruti.com/krutidev-010-to-unicode-converter/' not in urls
+assert not Path('out/krutidev-010-to-unicode-converter/index.html').exists(), 'Retired page still exported'
 assert all(u.startswith('https://unicodekruti.com/') for u in urls)
 print('PASS sitemap, robots and 404 artifact; HTTP routing, security headers, PWA and functionality still require separate checks')
 PY

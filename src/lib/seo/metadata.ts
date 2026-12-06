@@ -24,7 +24,6 @@ export const PUBLIC_CANONICAL_PATHS = {
   home: '/',
   k2u: '/krutidev-to-unicode-converter',
   k10: '/krutidev-10-to-unicode-converter',
-  k010: '/krutidev-010-to-unicode-converter',
   u2k10: '/unicode-to-krutidev-10-converter',
   fontDownload: '/font-download',
   keyboardLayout: '/krutidev-keyboard-layout',
@@ -55,12 +54,6 @@ export const OG_IMAGE_BY_PATH: Record<string, OgImage> = {
   '/krutidev-to-unicode-converter': {
     file: 'krutidev-to-unicode.webp',
     alt: 'UnicodeKruti — Free KrutiDev to Unicode Converter',
-    width: 1672,
-    height: 941,
-  },
-  '/krutidev-010-to-unicode-converter': {
-    file: 'krutidev-010-to-unicode.webp',
-    alt: 'UnicodeKruti — KrutiDev 010 to Unicode Converter',
     width: 1672,
     height: 941,
   },

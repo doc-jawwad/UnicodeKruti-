@@ -39,7 +39,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   {
     name: 'Legacy KrutiDev → Unicode',
     path: '/krutidev-to-unicode-converter/',
-    description: 'Make KrutiDev readable in Gmail, WhatsApp, NIC portals & web',
+    description: 'Convert supported KrutiDev 010/10 text to Unicode Hindi',
     cta: 'Convert KrutiDev to Mangal',
     railCta: 'KrutiDev → Mangal',
     icon: 'k2u',
@@ -50,14 +50,6 @@ export const RELATED_TOOLS: RelatedTool[] = [
     description: 'KrutiDev 10 / kurtidev10 ASCII → modern Unicode Devanagari',
     cta: 'Convert KrutiDev 10 to Unicode',
     railCta: 'KrutiDev 10 → Unicode',
-    icon: 'version',
-  },
-  {
-    name: 'Govt KrutiDev 010 → Unicode',
-    path: '/krutidev-010-to-unicode-converter/',
-    description: 'CPCT / government-standard KrutiDev 010 mapping to Unicode',
-    cta: 'Convert KrutiDev 010 for CPCT',
-    railCta: 'KrutiDev 010 → Unicode',
     icon: 'version',
   },
   {

@@ -317,7 +317,7 @@ export default function NirmalaUiPageBody() {
                 Unicode to KrutiDev 10 converter
               </Link>
               . Already have KrutiDev practice files to make readable? Open the{' '}
-              <Link href="/krutidev-010-to-unicode-converter/">
+              <Link href="/krutidev-to-unicode-converter/">
                 KrutiDev 010 to Unicode
               </Link>{' '}
               page.

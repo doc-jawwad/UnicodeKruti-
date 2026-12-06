@@ -130,7 +130,7 @@ export default function FontDownloadPageBody() {
             </p>
             <p>
               Already have text typed in 010 that you need to read or paste online? The{' '}
-              <Link href="/krutidev-010-to-unicode-converter/">
+              <Link href="/krutidev-to-unicode-converter/">
                 Kruti Dev 010 to Unicode converter
               </Link>{' '}
               turns it into Unicode Hindi.
@@ -837,7 +837,7 @@ export default function FontDownloadPageBody() {
                 : make Kruti Dev text readable more widely
               </li>
               <li>
-                <Link href="/krutidev-010-to-unicode-converter/">
+                <Link href="/krutidev-to-unicode-converter/">
                   Kruti Dev 010 to Unicode converter
                 </Link>
                 : for text typed in 010

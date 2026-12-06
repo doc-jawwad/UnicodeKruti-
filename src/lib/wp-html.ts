@@ -130,7 +130,7 @@ export function normalizeWpHtml(raw: string): string {
       /["']\/krutidev-to-unicode["']/gi,
       '"/krutidev-to-unicode-converter/"'
     )
-    .replace(/href="\/krutidev-010-to-unicode\/?"/gi, 'href="/krutidev-010-to-unicode-converter/"')
+    .replace(/href="\/krutidev-010-to-unicode(?:-converter)?\/?"/gi, 'href="/krutidev-to-unicode-converter/"')
     .replace(/href="\/krutidev-10-to-unicode\/?"/gi, 'href="/krutidev-10-to-unicode-converter/"')
     .replace(/href="\/unicode-to-krutidev-10\/?"/gi, 'href="/unicode-to-krutidev-10-converter/"')
     .replace(/href="\/updesh\/?"/gi, 'href="/updesh-converter/"')
