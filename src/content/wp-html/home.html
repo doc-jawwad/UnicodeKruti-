@@ -338,7 +338,8 @@
     <div class="container">
         <h2 id="source-font" class="section-heading">Does the Source Font Matter? Nirmala UI, Mangal, and Kokila Explained</h2>
         <div class="featured-snippet-box">
-            <p>No. When you convert unicode to krutidev, the source font name makes no difference. Mangal, Kokila, Nirmala UI, Arial Unicode, and Gargi all store Hindi using identical Devanagari code points. This converter works on the underlying encoding, not the visual font style. So mangal to krutidev and kokila to krutidev both produce the same KrutiDev 010 output for identical text. Working with Mangal text from Word? Follow the <a href="/mangal-to-krutidev-converter/">Mangal to KrutiDev converter</a> for the conversion steps and font setup. For Nirmala UI input, see the <a href="/nirmala-ui-to-krutidev-converter/">Nirmala UI to KrutiDev converter</a>.</p>
+            <p>No. When you convert Unicode to KrutiDev, the source font does not change the result for identical Unicode Hindi text. The converter works on the stored encoding, not its appearance.</p>
+            <p>For font-specific steps, see the <a href="/mangal-to-krutidev-converter/">Mangal to KrutiDev converter</a> or <a href="/nirmala-ui-to-krutidev-converter/">Nirmala UI to KrutiDev converter</a>.</p>
             <p>The only exception: Devlys, Chanakya, and Shree-Lipi are not Unicode fonts. They use separate proprietary ASCII mappings. Text from those fonts will not convert correctly here.</p>
         </div>
 
@@ -363,7 +364,7 @@
                     <details class="faq-item" style="border-color:var(--border-color);">
                         <summary style="font-size:0.95rem; font-weight:700; padding:0.85rem 1rem;">What is the difference between Mangal and KrutiDev?</summary>
                         <div class="faq-content" style="padding:0 1rem 1rem;">
-                            <p style="font-size:0.9rem; line-height:1.6; margin:0;">Mangal is a Unicode font. It stores Hindi as universal Unicode code points that work on any device without font installation. KrutiDev is a non-Unicode font. It stores Hindi as remapped ASCII characters that only display correctly when the font is active on the device. Paste Mangal text into the tool to convert it automatically.</p>
+                            <p style="font-size:0.9rem; line-height:1.6; margin:0;">Mangal displays Unicode Hindi. KrutiDev displays legacy character codes. This converter changes the encoding, not just the font.</p>
                         </div>
                     </details>
                     <details class="faq-item" style="border-color:var(--border-color);">
@@ -435,7 +436,7 @@
         <h2 id="who-uses" class="section-heading">Who Uses This Unicode to KrutiDev Converter — <span class="highlight">CPCT, UPSSSC, UP Government</span></h2>
         <p class="section-desc">Government typists, CPCT candidates, and DTP operators use this converter to turn Unicode Hindi into KrutiDev 010 for legacy systems and exams. Each audience below follows the same paste-and-copy workflow.</p>
 
-        <div class="audience-showcase-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:2rem; margin-top:2rem; text-align:left;">
+        <div class="audience-showcase-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap:2rem; margin-top:2rem; text-align:left;">
 
             <article class="audience-showcase-card glass-card" style="padding:2rem; border-radius:var(--radius-lg); display:flex; flex-direction:column; height:100%;">
                 <div>
@@ -443,7 +444,8 @@
                         <span class="inline-card-tag" style="background:var(--bg-alt); color:var(--primary-accessible);">Workflow</span>
                     </div>
                     <h3 style="font-size:1.2rem; font-weight:800; color:var(--text-primary); margin-bottom:0.75rem;">Government Typists — Daily Workflow</h3>
-                    <p style="font-size:0.95rem; line-height:1.6; color:var(--text-muted); margin:0;">If your office uses an older document system that requires KrutiDev 010, convert a copy of your Unicode Hindi draft before submitting it. Confirm the accepted encoding with the receiving system first; not every government portal requires legacy text.</p>
+                    <p style="font-size:0.95rem; line-height:1.6; color:var(--text-muted); margin:0;">Convert a copy of your Hindi draft if your office requires KrutiDev 010.</p>
+                    <p style="font-size:0.95rem; line-height:1.6; color:var(--text-muted); margin:0.5rem 0 0;">Check the required encoding before submission.</p>
                 </div>
             </article>
 
@@ -453,7 +455,9 @@
                         <span class="inline-card-tag" style="background:var(--bg-alt); color:var(--primary-accessible);">Exam Prep</span>
                     </div>
                     <h3 style="font-size:1.2rem; font-weight:800; color:var(--text-primary); margin-bottom:0.75rem;">CPCT and State Exam Candidates</h3>
-                    <p style="font-size:0.95rem; line-height:1.6; color:var(--text-muted); margin:0;">If you are preparing for CPCT, UPSSSC, Patwari or other typing tests, check the latest official instructions for your specific examination. For practice software that accepts KrutiDev 010, convert your Unicode practice passage and apply the required font in your editor. This does not reproduce an exam's scoring system.</p>
+                    <p style="font-size:0.95rem; line-height:1.6; color:var(--text-muted); margin:0;">Check the latest CPCT, UPSSSC or Patwari exam notice.</p>
+                    <p style="font-size:0.95rem; line-height:1.6; color:var(--text-muted); margin:0.5rem 0 0;">Convert practice passages when KrutiDev 010 is required.</p>
+                    <p style="font-size:0.95rem; line-height:1.6; color:var(--text-muted); margin:0.5rem 0 0;">This tool does not score typing tests.</p>
                 </div>
             </article>
 
@@ -463,7 +467,8 @@
                         <span class="inline-card-tag" style="background:var(--bg-alt); color:var(--text-dim);">Publishing</span>
                     </div>
                     <h3 style="font-size:1.2rem; font-weight:800; color:var(--text-primary); margin-bottom:0.75rem;">DTP Professionals and Publishers</h3>
-                    <p style="font-size:0.95rem; line-height:1.6; color:var(--text-muted); margin:0;">Hindi newspaper production and book publishing across North India have used KrutiDev in PageMaker and CorelDRAW for decades. Writers submit Unicode text. Print teams need KrutiDev. Convert the text from your document in sections if needed; check its formatting separately.</p>
+                    <p style="font-size:0.95rem; line-height:1.6; color:var(--text-muted); margin:0;">Some older DTP workflows require KrutiDev 010.</p>
+                    <p style="font-size:0.95rem; line-height:1.6; color:var(--text-muted); margin:0.5rem 0 0;">Convert your text in sections and check the layout in your editor.</p>
                 </div>
             </article>
 
@@ -473,7 +478,9 @@
                         <span class="inline-card-tag" style="background:var(--bg-alt); color:var(--primary-accessible);">Legal</span>
                     </div>
                     <h3 style="font-size:1.2rem; font-weight:800; color:var(--text-primary); margin-bottom:0.75rem;">Court Typists and Legal Staff</h3>
-                    <p style="font-size:0.95rem; line-height:1.6; color:var(--text-muted); margin:0;">For court or legal documents that require legacy Hindi, check the receiving office's current file and encoding requirements. If you instead need readable Unicode for a modern portal, use our <a href="/krutidev-to-unicode-converter/">reverse converter</a>. Review converted legal text carefully.</p>
+                    <p style="font-size:0.95rem; line-height:1.6; color:var(--text-muted); margin:0;">Check the required format for legal documents.</p>
+                    <p style="font-size:0.95rem; line-height:1.6; color:var(--text-muted); margin:0.5rem 0 0;">Need Unicode instead? Use the <a href="/krutidev-to-unicode-converter/">reverse converter</a>.</p>
+                    <p style="font-size:0.95rem; line-height:1.6; color:var(--text-muted); margin:0.5rem 0 0;">Review all converted legal text.</p>
                 </div>
             </article>
 
