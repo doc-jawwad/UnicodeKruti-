@@ -29,7 +29,7 @@ export const k10HowToSteps = [
   { name: "Open the K10 converter", text: "Open this Kurtidev10 to Unicode converter in a compatible browser. You do not need to install the legacy font to run conversion." },
   { name: "Paste your KrutiDev 10 text", text: "Copy a sample from your Kruti Dev 10 document and paste it into the input box. It may appear as Latin letters and symbols; that is normal for some legacy text." },
   { name: "Get real-time Unicode output", text: "Review the Unicode output as you paste. Compare matras, joined letters and punctuation with your original. The word counter can help you review the result." },
-  { name: "Check the output and copy", text: "Copy the checked Unicode output. Paste it into Word or another Unicode-aware application. If characters remain wrong, check the original encoding before converting more text." },
+  { name: "Check the output and copy", text: "Copy the checked output into Word. If letters look wrong, recheck the source encoding." },
 ];
 
 export const k10Faqs = [

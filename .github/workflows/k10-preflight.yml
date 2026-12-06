@@ -80,6 +80,8 @@ jobs:
                 });
                 console.log('K10_EDITORIAL',JSON.stringify(editorial));
                 console.log('K10_DENSITY_AND_LAYOUT',editorial.counts[0].density>=0.5&&editorial.counts[0].density<=0.8,editorial.long.length);
+                assert.ok(editorial.counts[0].density>=0.5&&editorial.counts[0].density<=0.8);
+                assert.equal(editorial.long.length,0);
                 assert.equal(editorial.overflow,false);
                 const copy=p.getByRole('button',{name:'Copy converted text',exact:true}).first();
                 await copy.click();
@@ -116,7 +118,9 @@ jobs:
                   console.log('PASS outbound link and destination',path);
                 }
               }
-              console.log('K10_OVERFLOW',width,await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2));
+              const overflow=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
+              console.log('K10_OVERFLOW',width,overflow);
+              assert.equal(overflow,false);
               await p.screenshot({path:'k10-'+width+'.png',fullPage:true});
               await ctx.close();
             }
