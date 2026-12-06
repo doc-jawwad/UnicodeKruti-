@@ -1,0 +1,197 @@
+name: K010 production live QA (read-only)
+on:
+  push:
+    branches: [seo/k010-live-qa-20261206]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install chromium --with-deps
+      - name: Verify release is publicly active
+        run: |
+          for i in $(seq 1 36); do
+            code=$(curl --max-time 10 -sS -o /dev/null -w '%{http_code}' https://unicodekruti.com/krutidev-010-to-unicode-converter/ || true)
+            if [ "$code" = 308 ]; then
+              echo "PASS production redirect active"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Production migration not observed"; exit 1
+      - name: Verify live redirects, sitemap, browser and editorial acceptance
+        run: |
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          const origin='https://unicodekruti.com';
+          const destination='/krutidev-to-unicode-converter/';
+          const aliases=['/krutidev-010-to-unicode-converter','/krutidev-010-to-unicode','/blog/krutidev-for-government-exams','/blog/krutidev-010-vs-krutidev-10-difference'].flatMap(x=>[x,x+'/']);
+          for(const path of aliases){
+            const a=await fetch(origin+path,{redirect:'manual'});
+            assert.equal(a.status,308,path);
+            const target=new URL(a.headers.get('location'),origin);
+            assert.equal(target.origin,origin,path);
+            assert.equal(target.pathname,destination,path);
+            assert.equal((await fetch(target,{redirect:'manual'})).status,200,path);
+            console.log('PASS K010_REDIRECT',path,a.status,target.pathname);
+          }
+          const queryResponse=await fetch(origin+aliases[1]+'?utm_source=synthetic',{redirect:'manual'});
+          const q=new URL(queryResponse.headers.get('location'),origin);
+          assert.equal(queryResponse.status,308);
+          assert.equal(q.pathname,destination);
+          assert.equal(q.searchParams.get('utm_source'),'synthetic');
+          console.log('PASS K010_QUERY_PRESERVED');
+          const sm=await fetch(origin+'/sitemap.xml');
+          assert.equal(sm.status,200);
+          const xmlText=await sm.text();
+          const liveUrls=[...xmlText.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+          assert.equal(liveUrls.length,11);
+          for(const u of liveUrls) {
+            assert.equal(new URL(u).origin,origin);
+            const page=await fetch(u,{redirect:'manual'});
+            assert.equal(page.status,200,u);
+            const html=await page.text();
+            for(const a of aliases) assert.ok(!html.includes('href="'+a+'"')&&!html.includes('href="'+origin+a+'"'),u+' stale link '+a);
+          }
+          console.log('PASS all 11 live sitemap URLs HTTP 200 and no retired hrefs');
+          const b=await chromium.launch({headless:true});
+          try {
+            for (const width of [1440,390]) {
+              const ctx=await b.newContext({viewport:{width,height:900},permissions:['clipboard-read','clipboard-write'],acceptDownloads:true,serviceWorkers:'block'});
+              await ctx.route('**/*',r=>new URL(r.request().url()).hostname==='unicodekruti.com'?r.continue():r.abort());
+              const p=await ctx.newPage();
+              const url=origin+aliases[1];
+              const fragments=['hero','tldr-block','tool-verification','krutidev-010','table-of-contents','how-to-use','what-is-krutidev-010','exam-departments','why-convert','vs-k10','formatting','key-takeaways','faq','references','related-resources'];
+              if(width===1440) {
+                for(const fragment of fragments) {
+                  const fp=await ctx.newPage();
+                  const fr=await fp.goto(url+'#'+fragment,{waitUntil:'domcontentloaded'});
+                  assert.equal(fr.status(),200,fragment);
+                  assert.equal(new URL(fp.url()).pathname,destination,fragment);
+                  assert.equal(new URL(fp.url()).hash,'#'+fragment,fragment);
+                  assert.equal(await fp.locator('[id="'+fragment+'"]').count(),1,fragment);
+                  await fp.close();
+                  console.log('PASS K010_FRAGMENT',fragment);
+                }
+              }
+              const resp=await p.goto(url,{waitUntil:'domcontentloaded'});
+              assert.equal(resp.status(),200);
+              assert.equal(new URL(p.url()).pathname,destination);
+              assert.ok((await p.locator('main').innerText()).includes('For KrutiDev 010 to Unicode, use this converter.'));
+              assert.ok(!(await p.locator('meta[name=robots],meta[name=googlebot]').evaluateAll(es=>es.map(e=>e.content).join(' '))).match(/\b(noindex|none)\b/i));
+              assert.equal(await p.locator('h1').count(),1);
+              assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://unicodekruti.com/krutidev-to-unicode-converter/');
+              assert.ok((await p.title()).length<=60);
+              assert.match(await p.title(),/KrutiDev to Unicode Converter/);
+              assert.equal(await p.locator('meta[name=description]').count(),1);
+              const schema=(await p.locator('script[type="application/ld+json"]').allTextContents()).flatMap(s=>{const j=JSON.parse(s);return j['@graph']??[j]});
+              assert.ok(!schema.some(x=>x['@type']==='Person'||x.reviewedBy));
+              assert.ok(!schema.find(x=>x['@type']==='WebApplication')?.author);
+              assert.ok(schema.some(x=>x['@type']==='WebPage'&&x.dateModified==='2026-12-06'));
+              assert.ok(!(await p.locator('main').innerText()).includes('Verified by Akshay Verma'));
+              const sitemap=await p.request.get('https://unicodekruti.com/sitemap.xml');
+              assert.equal(sitemap.status(),200);
+              const xml=await sitemap.text();
+              assert.equal((xml.match(/<loc>/g)||[]).length,11);
+              assert.ok(!aliases.some(a=>xml.includes('<loc>'+origin+a+'</loc>')));
+              assert.ok(!/\b(noindex|none)\b/i.test(resp.headers()['x-robots-tag']||''));
+              const robots=await p.request.get(origin+'/robots.txt');
+              assert.equal(robots.status(),200);
+              assert.ok((await robots.text()).includes(origin+'/sitemap.xml'));
+              console.log('PASS live sitemap 11, robots and HTTP indexability');
+              const entry=(await sitemap.text()).match(/<url>\s*<loc>https:\/\/unicodekruti\.com\/krutidev-to-unicode-converter\/<\/loc>[\s\S]*?<\/url>/);
+              assert.ok(entry&&entry[0].includes('<lastmod>2026-12-06'));
+              const how=schema.find(x=>x['@type']==='HowTo');
+              assert.ok(how&&!how.totalTime);
+              const norm=s=>s.normalize('NFC').replace(/\s+/g,' ').trim();
+              const faqNodes=schema.filter(x=>x['@type']==='FAQPage');
+              const pairs=await p.locator('#faq-main details').evaluateAll(es=>es.map(e=>({q:e.querySelector('summary')?.textContent||'',a:e.querySelector('[itemprop=text]')?.textContent||e.querySelector('p')?.textContent||''})));
+              const schemaFaqs=faqNodes.flatMap(x=>x.mainEntity||[]);
+              assert.equal(schemaFaqs.length,13);
+              assert.equal(pairs.length,13);
+              for(const f of schemaFaqs)assert.ok(pairs.some(x=>norm(x.q)===norm(f.name)&&norm(x.a)===norm(f.acceptedAnswer.text)),f.name);
+              const broken=await p.locator('#table-of-contents a[href^="#"]').evaluateAll(es=>es.map(e=>e.getAttribute('href')).filter(h=>!document.getElementById(h.slice(1))));
+              assert.deepEqual(broken,[]);
+              const input=p.locator('textarea:visible').first();
+              await input.fill('d',{timeout:15000});
+              await p.waitForFunction(()=>[...document.querySelectorAll('textarea')].some((e,i)=>i>0&&e.value.trim()==='क'),{},{timeout:15000});
+              console.log('PASS K2U',width,'d→क, title, H1, canonical, FAQ 13/13, TOC and HowTo schema');
+              if(width===1440){
+                await p.evaluate(()=>document.fonts.ready);
+                const editorial=await p.evaluate(()=>{
+                  const root=document.querySelector('main');
+                  const excluded=e=>!!e.closest('nav,footer,script,style,#table-of-contents,.toc-section,#kdc-converter-app,.tool-wrapper,.hero-tool-row,.stats-bar,.realtime-typing-simulator,.mock-browser-window,.key-simulation-container,.scroll-catalog-outer,.kdc-related-tools-mount,.kdc-history-section,textarea,button');
+                  const tag='h1,h2,h3,h4,p,li,summary,dt,dd,td,th,figcaption,blockquote,cite';
+                  const norm=s=>s.normalize('NFC').replace(/\s+/g,' ').trim();
+                  const all=[...root.querySelectorAll(tag)].filter(e=>!excluded(e));
+                  const segments=all.map(e=>{const copy=e.cloneNode(true);copy.querySelectorAll(tag+',button,textarea,nav,script,style,svg').forEach(c=>c.remove());return norm(copy.textContent||'')}).filter(Boolean);
+                  const words=segments.reduce((n,s)=>n+(s.match(/[\p{L}\p{M}\p{N}]+(?:['_’][\p{L}\p{M}\p{N}]+)*/gu)||[]).length,0);
+                  const phrases=['krutidev to unicode converter','krutidev to unicode','kruti to unicode','kruti dev to unicode','convert krutidev to unicode','krutidev to unicode converter online','krutidev to mangal','non unicode to unicode hindi','krutidev unicode converter online'];
+                  const counts=phrases.map(term=>{const rx=new RegExp('(?<![\\p{L}\\p{M}\\p{N}])'+term+'(?![\\p{L}\\p{M}\\p{N}])','giu');const n=segments.reduce((a,t)=>a+(t.match(rx)||[]).length,0);return {term,count:n,density:100*n/words}});
+                  const para=[...root.querySelectorAll('p')].filter(e=>!excluded(e)&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0).map(e=>{const r=document.createRange();r.selectNodeContents(e);return {lines:new Set([...r.getClientRects()].filter(x=>x.width>0&&x.height>0).map(x=>Math.round(x.top/3)*3)).size,text:norm(e.textContent).slice(0,200)}});
+                  return {words,counts,paragraphs:para.length,long:para.filter(x=>x.lines>3),overflow:document.documentElement.scrollWidth>innerWidth+2};
+                });
+                console.log('K2U_EDITORIAL',JSON.stringify(editorial));
+                assert.ok(editorial.counts[0].density>=0.5&&editorial.counts[0].density<=0.8);
+                assert.equal(editorial.long.length,0);
+                assert.equal(editorial.overflow,false);
+                const copy=p.getByRole('button',{name:'Copy converted text',exact:true}).first();
+                await copy.click();
+                assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'क');
+                console.log('PASS clipboard');
+                const fs=await import('node:fs/promises');
+                const download=async (locator,ext)=>{
+                  const event=p.waitForEvent('download',{timeout:20000});
+                  await locator.click();
+                  const d=await event;
+                  assert.ok(d.suggestedFilename().toLowerCase().endsWith(ext));
+                  const data=await fs.readFile(await d.path());
+                  assert.ok(data.length>0);
+                  if(ext==='.txt')assert.equal(data.toString('utf8').replace(/^\uFEFF/,'').trim(),'क');
+                  if(ext==='.docx')assert.equal(data.subarray(0,2).toString(),'PK');
+                  if(ext==='.pdf')assert.equal(data.subarray(0,4).toString(),'%PDF');
+                  console.log('PASS export',ext,data.length);
+                };
+                await download(p.getByRole('button',{name:'Download converted text as TXT',exact:true}).first(),'.txt');
+                await download(p.getByRole('button',{name:'Download as Word (.docx)',exact:true}).first(),'.docx');
+                await download(p.getByRole('button',{name:'PDF',exact:true}).first(),'.pdf');
+                await input.fill('');
+                await p.waitForFunction(()=>[...document.querySelectorAll('textarea')].slice(1).every(e=>!e.value));
+                await p.locator('input[type=file]').first().setInputFiles({name:'synthetic.txt',mimeType:'text/plain',buffer:Buffer.from('d')});
+                await p.waitForFunction(()=>[...document.querySelectorAll('textarea')].some((e,i)=>i>0&&e.value.trim()==='क'));
+                assert.equal(await input.inputValue(),'d');
+                console.log('PASS synthetic TXT upload after clearing');
+                for(const path of ['/','/krutidev-10-to-unicode-converter/','/updesh-converter/','/mangal-to-krutidev-converter/']){
+                  assert.ok(await p.locator('main a').evaluateAll((els,path)=>els.some(e=>new URL(e.href).pathname.replace(/\/$/,'')===path.replace(/\/$/,'')),path),'Missing outgoing '+path);
+                  const back=await ctx.newPage();
+                  await back.goto('https://unicodekruti.com'+path,{waitUntil:'domcontentloaded'});
+                  assert.ok(await back.locator('a').evaluateAll(es=>es.some(e=>new URL(e.href).pathname.replace(/\/$/,'')==='/krutidev-to-unicode-converter')),'Missing backlink '+path);
+                  await back.close();
+                  console.log('PASS two-way link',path);
+                }
+              }
+              const overflow=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
+              console.log('K2U_OVERFLOW',width,overflow);
+              assert.equal(overflow,false);
+              await p.screenshot({path:'k2u-'+width+'.png',fullPage:true});
+              await ctx.close();
+            }
+          } finally {await b.close();}
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: k010-production-screenshots
+          path: k2u-*.png
+          retention-days: 7
