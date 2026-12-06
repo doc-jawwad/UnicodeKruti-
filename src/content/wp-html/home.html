@@ -65,7 +65,7 @@
             </div>
 
 <!-- wp:shortcode -->
-[kdd_verification_banner]
+<div class="verification-banner glass-card"><strong class="verification-banner__title">Conversion mapping and limitations</strong><p class="verification-banner__text">The engine uses the SIL KrutiDev 010 mapping and Remington sequence rules. Regression fixtures cover supported Hindi characters. Review converted text, especially mixed-script input and uncommon sequences. KrutiDev 055 is not supported.</p></div>
 <!-- /wp:shortcode -->
 
 
@@ -127,7 +127,7 @@
 <section class="howto-section section-dark" aria-labelledby="how-to-use" itemscope itemtype="https://schema.org/HowTo">
     <div class="container">
         <h2 id="how-to-use" class="section-heading" itemprop="name">How to Use This <span class="highlight">Unicode to KrutiDev Converter</span></h2>
-        <p class="section-desc" itemprop="description">Three steps. Under 10 seconds total.</p>
+        <p class="section-desc" itemprop="description">Three steps to convert Unicode to KrutiDev.</p>
         <meta itemprop="totalTime" content="PT10S" />
 
         <div class="howto-steps-container">
@@ -138,7 +138,7 @@
                     <div class="howto-step-badge">Step 1</div>
                     <h3 itemprop="name">Paste Your Unicode Hindi Text</h3>
                     <p itemprop="text">Copy Hindi text from any modern source. WhatsApp, Google Docs, an NIC portal, a website, or any app using Mangal, Kokila, or Arial Unicode. Paste it into the left-hand input box. You can also upload a text file or PDF directly using the toolbar.</p>
-                    <p>This Unicode to KrutiDev Converter accepts all Unicode Devanagari input. Mangal, Kokila, Nirmala UI, Arial Unicode, Aparajita, and Gargi all store Hindi using the same code points (U+0900 to U+097F). The source font name does not affect output accuracy.</p>
+                    <p>This Unicode to KrutiDev converter supports common Hindi Devanagari text from Mangal, Kokila, Nirmala UI and other Unicode fonts. Conversion uses the stored text, not its appearance. Review uncommon characters and mixed-script input.</p>
                 </div>
                 <div class="howto-image-col">
                     <div class="mock-browser-window">
@@ -259,7 +259,7 @@
 <section class="content-block section-alt" aria-labelledby="how-it-works-technical">
     <div class="container">
         <h2 id="how-it-works-technical" class="section-heading">How This <span class="highlight">Unicode to KrutiDev Font Converter</span> Works</h2>
-        <p class="section-desc">This Unicode to KrutiDev Converter reads each character's Unicode code point, finds its matching KrutiDev ASCII character in a verified lookup table, and replaces it. The process runs across the entire input in milliseconds.</p>
+        <p class="section-desc">This Unicode to KrutiDev converter maps supported Devanagari characters and sequences to KrutiDev codes, with rules for matra and reph ordering. Processing time depends on text length and your device.</p>
 
         <div class="conversion-flow-diagram">
             <div class="flow-node"><div class="flow-node-title">Step 1</div>Unicode Text Input</div>
@@ -363,7 +363,7 @@
                     <details class="faq-item" style="border-color:var(--border-color);">
                         <summary style="font-size:0.95rem; font-weight:700; padding:0.85rem 1rem;">What is the difference between Mangal and KrutiDev?</summary>
                         <div class="faq-content" style="padding:0 1rem 1rem;">
-                            <p style="font-size:0.9rem; line-height:1.6; margin:0;">Mangal is a Unicode font. It stores Hindi as universal Unicode code points that work on any device without font installation. KrutiDev is a non-Unicode font. It stores Hindi as remapped ASCII characters that only display correctly when the font is active on the device. This tool converts Mangal to KrutiDev in one click.</p>
+                            <p style="font-size:0.9rem; line-height:1.6; margin:0;">Mangal is a Unicode font. It stores Hindi as universal Unicode code points that work on any device without font installation. KrutiDev is a non-Unicode font. It stores Hindi as remapped ASCII characters that only display correctly when the font is active on the device. Paste Mangal text into the tool to convert it automatically.</p>
                         </div>
                     </details>
                     <details class="faq-item" style="border-color:var(--border-color);">
@@ -463,7 +463,7 @@
                         <span class="inline-card-tag" style="background:var(--bg-alt); color:var(--text-dim);">Publishing</span>
                     </div>
                     <h3 style="font-size:1.2rem; font-weight:800; color:var(--text-primary); margin-bottom:0.75rem;">DTP Professionals and Publishers</h3>
-                    <p style="font-size:0.95rem; line-height:1.6; color:var(--text-muted); margin:0;">Hindi newspaper production and book publishing across North India have used KrutiDev in PageMaker and CorelDRAW for decades. Writers submit Unicode text. Print teams need KrutiDev. This converter handles full documents, not just short passages.</p>
+                    <p style="font-size:0.95rem; line-height:1.6; color:var(--text-muted); margin:0;">Hindi newspaper production and book publishing across North India have used KrutiDev in PageMaker and CorelDRAW for decades. Writers submit Unicode text. Print teams need KrutiDev. Convert the text from your document in sections if needed; check its formatting separately.</p>
                 </div>
             </article>
 
@@ -523,7 +523,7 @@
 <section class="content-block section-dark" aria-labelledby="common-errors">
     <div class="container">
         <h2 id="common-errors" class="section-heading">Common Unicode to KrutiDev Conversion Errors <span class="highlight">and Fixes</span></h2>
-        <p class="section-desc">Most failed conversions are font problems after paste, not mapping errors — install Kruti Dev 010 and apply it to the pasted text. The cases below cover the rest.</p>
+        <p class="section-desc">Unexpected output can result from the wrong font, an unsupported character or a different source encoding. Check the font first, then compare the result with the original Hindi.</p>
 
         <div class="myth-card-list">
             <div class="glass-card glass-card--myth">
@@ -677,7 +677,7 @@
             </table>
         </div>
 
-        <p class="section-desc" style="margin-top:1.5rem; margin-bottom:0;">Over 64% of internet users in India access the web on mobile (GSMA Intelligence, India Mobile Economy Report, 2024). This converter is built mobile-first.</p>
+        <p class="section-desc" style="margin-top:1.5rem; margin-bottom:0;">You can convert a short Hindi passage on a phone, but viewing the legacy result in another app requires the appropriate font support.</p>
     </div>
 </section>
 
@@ -729,10 +729,7 @@
             Mapping follows <strong>SIL KrutiDev010.map</strong> glyph identities and Remington/LTRC sequence rules. Accuracy is measured on the verified <code>tests/krutidev010</code> corpus (Z-reph, z-rakar, matras, half-forms, nukta, listed conjuncts). KrutiDev 055 is not converted.
         </p>
         <p>Use this Unicode to KrutiDev converter when you need legacy Hindi for Word or DTP. Apply Kruti Dev 010 to your converted text and review the output before sharing.</p>
-        <blockquote class="u2k10-quote glass-card glass-card--lg" style="margin-top:1.5rem;">
-            <p>&ldquo;Unicode to KrutiDev is the encoding step offices still require. Changing the font in Word is not enough — you must replace the stored code points, which is exactly what this converter does.&rdquo;</p>
-            <cite>Akshay Verma — <a href="/about-us">Software Developer and Hindi Typing Expert</a></cite>
-        </blockquote>
+        
     </div>
 </aside>
 
@@ -746,7 +743,7 @@
 
         <div class="faq-accordion">
             <details class="faq-item">
-                <summary>Is this Unicode to KrutiDev Converter free with no usage limit?</summary>
+                <summary>Is this Unicode to KrutiDev Converter free?</summary>
                 <div class="faq-content">
                     <p>Yes. You can use this Unicode to KrutiDev converter without an account or subscription. It runs in your browser. Very large documents may take longer depending on your device, so convert in smaller sections if needed.</p>
                 </div>
@@ -760,7 +757,7 @@
             <details class="faq-item">
                 <summary>Is Mangal to KrutiDev the same as Unicode to KrutiDev?</summary>
                 <div class="faq-content">
-                    <p>Yes. Mangal is a Unicode font. Text typed in Mangal is Unicode text. This converter produces identical KrutiDev output for Mangal text as it does for any other Unicode Hindi font. Kokila, Nirmala UI, and Arial Unicode also work the same way because they share Devanagari code points. You do not need a separate Mangal to KrutiDev tool for exam or office workflows. Prefer a Windows-focused landing page? Use the <a href="/nirmala-ui-to-krutidev-converter">Nirmala UI to KrutiDev</a> tool.</p>
+                    <p>Yes. Mangal is a Unicode font, so identical Hindi text produces the same conversion result. See the <a href="/mangal-to-krutidev-converter/">Mangal to KrutiDev</a> and <a href="/nirmala-ui-to-krutidev-converter/">Nirmala UI to KrutiDev</a> tools for font-specific workflows.</p>
                 </div>
             </details>
             <details class="faq-item">
@@ -784,31 +781,31 @@
             <details class="faq-item">
                 <summary>Why is my KrutiDev output showing symbols instead of Hindi?</summary>
                 <div class="faq-content">
-                    <p>The Kruti Dev 010 font is not installed on the device reading the text. Download it from our font download page at unicodekruti.com/font-download, install it, open your document in MS Word, select the pasted text, and change the font to Kruti Dev 010. The symbols will immediately display as correct Hindi.</p>
+                    <p>The output uses legacy character codes. Install the supported <a href="/font-download/">Kruti Dev 010 font</a> and apply it to the pasted text in Word. If the result still looks wrong, check the input encoding and unsupported characters.</p>
                 </div>
             </details>
             <details class="faq-item">
                 <summary>Why does KrutiDev text break when I paste it into Gmail or WhatsApp?</summary>
                 <div class="faq-content">
-                    <p>Gmail, WhatsApp, and all web applications use the Unicode standard. They cannot read KrutiDev ASCII-based encoding, so the text shows as random Latin characters. To share Hindi text in these apps, convert KrutiDev to Unicode first using the KrutiDev to Unicode Converter at unicodekruti.com/krutidev-to-unicode-converter/.</p>
+                    <p>Gmail and WhatsApp normally display Unicode text, not legacy KrutiDev glyphs. If Hindi appears as Latin characters, use the <a href="/krutidev-to-unicode-converter/">KrutiDev to Unicode converter</a> before sharing.</p>
                 </div>
             </details>
             <details class="faq-item">
                 <summary>Is my text uploaded to a server when I use this tool?</summary>
                 <div class="faq-content">
-                    <p>Conversion itself runs in your browser. Recent conversions are held in the current page's memory. If you use a share option, the result is passed to the selected sharing service or app. Avoid sharing sensitive documents without authorisation.</p>
+                    <p>Conversion itself runs in your browser. Recent conversions are held in temporary page memory. Sharing passes the result to the selected service or app. Avoid sharing sensitive documents without authorisation.</p>
                 </div>
             </details>
             <details class="faq-item">
                 <summary>What is the difference between changing the font in MS Word and using a Unicode to KrutiDev Converter?</summary>
                 <div class="faq-content">
-                    <p>Changing the font in Word only changes how text looks on screen. The stored encoding stays Unicode. A Unicode to KrutiDev Converter replaces what the computer actually stores — each Unicode code point is replaced with the corresponding KrutiDev ASCII code. Only an encoding converter produces output that legacy government systems and exam software can read.</p>
+                    <p>Changing the font in Word changes its appearance, not the underlying encoding. A Unicode to KrutiDev converter maps supported Hindi characters and sequences to legacy codes. Use the result only where that encoding is required.</p>
                 </div>
             </details>
             <details class="faq-item">
                 <summary><span lang="hi" dir="ltr">यूनिकोड से कृतिदेव कनवर्टर क्या है?</span></summary>
                 <div class="faq-content">
-                    <p><span lang="hi" dir="ltr">यह एक ऑनलाइन टूल है जो मंगल, कोकिला जैसे यूनिकोड फॉन्ट को कृतिदेव 010 में बदलता है। सरकारी दफ्तरों, CPCT और DTP वर्कफ्लो के लिए उपयोगी।</span></p>
+                    <p><span lang="hi" dir="ltr">यह ऑनलाइन टूल यूनिकोड हिंदी टेक्स्ट को कृतिदेव 010 एन्कोडिंग में बदलता है। इसका उपयोग तभी करें जब आपके दस्तावेज़ या सॉफ्टवेयर में कृतिदेव की जरूरत हो।</span></p>
                 </div>
             </details>
             <details class="faq-item">
@@ -820,7 +817,7 @@
             <details class="faq-item">
                 <summary><span lang="hi" dir="ltr">क्या कोई साइनअप या इंस्टॉलेशन जरूरी है?</span></summary>
                 <div class="faq-content">
-                    <p><span lang="hi" dir="ltr">नहीं. यह पूरी तरह मुफ्त है. कोई अकाउंट नहीं, कोई सॉफ्टवेयर नहीं, कोई सीमा नहीं।</span></p>
+                    <p><span lang="hi" dir="ltr">नहीं। यह टूल मुफ्त है और इसे इस्तेमाल करने के लिए अकाउंट या अलग सॉफ्टवेयर की जरूरत नहीं है।</span></p>
                 </div>
             </details>
         </div>
