@@ -322,9 +322,9 @@ export default function U2K10PageBody() {
               .
             </p>
             <p>
-              For government exam typing workflows that still require KrutiDev 010, use the{' '}
-              <Link href="/krutidev-010-to-unicode-converter/">
-                CPCT KrutiDev 010 to Unicode tool
+              To convert existing KrutiDev 010 text back into Unicode, use the{' '}
+              <Link href="/krutidev-to-unicode-converter/">
+                main KrutiDev to Unicode converter
               </Link>
               .
             </p>
@@ -356,8 +356,8 @@ export default function U2K10PageBody() {
             </p>
             <p>
               Need KrutiDev 010 specifically? Use the{' '}
-              <Link href="/krutidev-010-to-unicode-converter/">
-                government KrutiDev 010 → Unicode page
+              <Link href="/krutidev-to-unicode-converter/">
+                main KrutiDev 010 → Unicode converter
               </Link>{' '}
               or the{' '}
               <Link href="/krutidev-10-to-unicode-converter/">

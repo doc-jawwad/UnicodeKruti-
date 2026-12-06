@@ -54,23 +54,6 @@ export const TOOL_ABOUT: Record<string, ToolAboutFacts> = {
     price: 'Free — no signup required',
     processing: 'Runs entirely in your browser (JavaScript)',
   },
-  'krutidev-010': {
-    id: 'krutidev-010',
-    name: 'KrutiDev 010 to Unicode Converter',
-    url: `${SITE_URL}/krutidev-010-to-unicode-converter/`,
-    whatItDoes:
-      'Converts India’s official KrutiDev 010 government Hindi typing standard into Unicode Devanagari that works on every modern device and portal.',
-    whoItServes:
-      'CPCT (Madhya Pradesh), UPSSSC, Rajasthan Patwari, BPSC candidates, and departmental typists who work in KrutiDev 010 daily.',
-    accuracy:
-      'SIL KrutiDev 010 mapping (TECkit) with Remington/LTRC sequence rules; verified against tests/krutidev010 and scripts/fixtures/krutidev010 (11 September 2026). Same table as KrutiDev 10. ASCII digits preserved; Latin letters are encoding, not English. Does not convert KrutiDev 055.',
-    privacy: PRIVACY_DEFAULT,
-    lastUpdated: '11 September 2026',
-    lastUpdatedIso: '2026-09-11',
-    price: 'Free — no signup required',
-    processing: 'Runs entirely in your browser (JavaScript)',
-    maintainedBy: MAINTAINER_DEFAULT,
-  },
   'krutidev-10': {
     id: 'krutidev-10',
     name: 'Kurtidev10 to Unicode Converter',

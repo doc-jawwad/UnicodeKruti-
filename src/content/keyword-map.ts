@@ -5,7 +5,7 @@
  * - Home owns generic Unicode → KrutiDev (defaults to 010)
  * - K2U owns generic KrutiDev → Unicode (hub for all KD→Unicode)
  * - K10 owns “KrutiDev 10 / Kurtidev10 → Unicode” naming searches
- * - K010 owns “KrutiDev 010 → Unicode” government-standard searches
+ * - K2U also owns 010-specific reverse searches; the retired K010 URL redirects to K2U
  * - U2K10 owns “Unicode → KrutiDev 10” (reverse of K10)
  * - Nirmala UI page owns “Nirmala UI → KrutiDev” (Windows font-intent; output 010)
  * - Font owns “KrutiDev font download”
@@ -47,10 +47,14 @@ export const KEYWORD_MAP: KeywordPage[] = [
       'kruti to unicode',
       'krutidev to unicode converter online',
       'krutidev to mangal',
+      'krutidev 010 to unicode',
+      'krutidev 010 to unicode converter',
+      'kruti dev 010 to unicode',
+      'krutidev 010 to mangal',
     ],
     title: 'KrutiDev to Unicode Converter – Free Online | UnicodeKruti',
     h1: 'KrutiDev to Unicode Converter — Free Online Tool',
-    intent: 'Generic legacy Hindi → Unicode (supported 010/10 mapping; route version-specific intent)',
+    intent: 'Generic and 010-labelled legacy Hindi → Unicode (supported 010/10 mapping; route 10-naming intent to K10)',
   },
   {
     path: '/krutidev-10-to-unicode-converter',
@@ -67,18 +71,6 @@ export const KEYWORD_MAP: KeywordPage[] = [
     title: 'Kurtidev10 to Unicode Converter | UnicodeKruti',
     h1: 'Kurtidev10 to Unicode Converter — Kruti Dev 10',
     intent: 'Identify and convert supported Kruti Dev 10 legacy Hindi; naming/source-label workflow, shared 10/010 mapping',
-  },
-  {
-    path: '/krutidev-010-to-unicode-converter',
-    primaryKw: 'krutidev 010 to unicode converter',
-    secondaryKws: [
-      'krutidev 010 to mangal',
-      'cpct krutidev 010 to unicode',
-      'government krutidev 010 converter',
-    ],
-    title: 'KrutiDev 010 to Unicode Converter — Free Online Tool',
-    h1: 'KrutiDev 010 to Unicode Converter',
-    intent: 'Official KrutiDev 010 government standard → Unicode',
   },
   {
     path: '/unicode-to-krutidev-10-converter',

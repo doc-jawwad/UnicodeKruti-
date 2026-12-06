@@ -32,9 +32,8 @@ Accuracy is measured on the Remington/SIL regression corpus (Z-reph, z-rakar, ma
 - [Unicode to KrutiDev Converter](https://unicodekruti.com/): main Unicode → KrutiDev 010 tool
 - [Nirmala UI to KrutiDev Converter](https://unicodekruti.com/nirmala-ui-to-krutidev-converter): Windows default Hindi font conversion
 - [Mangal to KrutiDev Converter](https://unicodekruti.com/mangal-to-krutidev-converter): Mangal → KrutiDev for Word/Windows workflows
-- [KrutiDev to Unicode Converter](https://unicodekruti.com/krutidev-to-unicode-converter): reverse direction (legacy → Unicode)
+- [KrutiDev to Unicode Converter](https://unicodekruti.com/krutidev-to-unicode-converter/): reverse direction, supported KrutiDev 010/10 legacy Hindi → Unicode
 - [KrutiDev 10 to Unicode Converter](https://unicodekruti.com/krutidev-10-to-unicode-converter): Kurtidev10 → Unicode
-- [KrutiDev 010 to Unicode Converter](https://unicodekruti.com/krutidev-010-to-unicode-converter): KrutiDev 010 → Unicode
 - [Unicode to KrutiDev 10 Converter](https://unicodekruti.com/unicode-to-krutidev-10-converter): Unicode → KrutiDev 10
 - [Updesh Font Converter](https://unicodekruti.com/updesh-converter): UP government Updesh workflows
 - [KrutiDev Font Download](https://unicodekruti.com/font-download): TTF files for 010, 10, 055 (install only)

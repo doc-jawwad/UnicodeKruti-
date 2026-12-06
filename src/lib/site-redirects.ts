@@ -30,9 +30,13 @@ export const LEGACY_REDIRECTS: LegacyRedirect[] = [
   legacy('/krutidev-to-unicode', '/krutidev-to-unicode-converter/'),
   legacy('/krutidev-to-unicode/', '/krutidev-to-unicode-converter/'),
 
-  // Short converter slugs → versioned canonical pages
-  legacy('/krutidev-010-to-unicode', '/krutidev-010-to-unicode-converter/'),
-  legacy('/krutidev-010-to-unicode/', '/krutidev-010-to-unicode-converter/'),
+  // Retired 010 alias and its historical paths → main reverse converter
+  legacy('/krutidev-010-to-unicode-converter', '/krutidev-to-unicode-converter/'),
+  legacy('/krutidev-010-to-unicode-converter/', '/krutidev-to-unicode-converter/'),
+
+  // Short converter slugs → canonical pages
+  legacy('/krutidev-010-to-unicode', '/krutidev-to-unicode-converter/'),
+  legacy('/krutidev-010-to-unicode/', '/krutidev-to-unicode-converter/'),
   legacy('/krutidev-10-to-unicode', '/krutidev-10-to-unicode-converter/'),
   legacy('/krutidev-10-to-unicode/', '/krutidev-10-to-unicode-converter/'),
   legacy('/unicode-to-krutidev-10', '/unicode-to-krutidev-10-converter/'),
@@ -77,16 +81,16 @@ export const LEGACY_REDIRECTS: LegacyRedirect[] = [
   legacy('/cookies/', '/cookie-policy/'),
 
   // Known blog posts → live tools (blog router not shipped yet)
-  legacy('/blog/krutidev-for-government-exams', '/krutidev-010-to-unicode-converter/'),
-  legacy('/blog/krutidev-for-government-exams/', '/krutidev-010-to-unicode-converter/'),
+  legacy('/blog/krutidev-for-government-exams', '/krutidev-to-unicode-converter/'),
+  legacy('/blog/krutidev-for-government-exams/', '/krutidev-to-unicode-converter/'),
   legacy('/blog/what-is-kruti-dev-font', '/font-download/'),
   legacy('/blog/what-is-kruti-dev-font/', '/font-download/'),
   legacy('/blog/kruti-dev-hindi-typing-chart-pdf', '/font-download/'),
   legacy('/blog/kruti-dev-hindi-typing-chart-pdf/', '/font-download/'),
-  legacy('/blog/krutidev-010-vs-krutidev-10-difference', '/krutidev-010-to-unicode-converter/'),
+  legacy('/blog/krutidev-010-vs-krutidev-10-difference', '/krutidev-to-unicode-converter/'),
   legacy(
     '/blog/krutidev-010-vs-krutidev-10-difference/',
-    '/krutidev-010-to-unicode-converter/'
+    '/krutidev-to-unicode-converter/'
   ),
 ];
 
