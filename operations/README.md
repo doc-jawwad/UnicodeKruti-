@@ -23,3 +23,5 @@ This parent website repository is public. Do not put private GSC query exports, 
 5. Keep detailed records in the private child repository; keep this file as the public pointer only.
 
 The website build must not require submodule contents. The tracker is for project continuity and is not a runtime dependency.
+
+Bootstrap task: [GitHub issue #54](https://github.com/doc-jawwad/UnicodeKruti-/issues/54).
