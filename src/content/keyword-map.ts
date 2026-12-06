@@ -40,13 +40,17 @@ export const KEYWORD_MAP: KeywordPage[] = [
     path: '/krutidev-to-unicode-converter',
     primaryKw: 'krutidev to unicode converter',
     secondaryKws: [
+      // Same-intent variants/supporting concepts; no independent exact quota targets proposed.
+      'krutidev to unicode',
+      'kruti dev to unicode',
+      'convert krutidev to unicode',
+      'kruti to unicode',
+      'krutidev to unicode converter online',
       'krutidev to mangal',
-      'non unicode to unicode hindi',
-      'krutidev unicode converter online',
     ],
-    title: 'KrutiDev to Unicode — Gmail & NIC Ready | UnicodeKruti',
+    title: 'KrutiDev to Unicode Converter – Free Online | UnicodeKruti',
     h1: 'KrutiDev to Unicode Converter — Free Online Tool',
-    intent: 'KrutiDev → Unicode hub (all versions; links out to 10 / 010 pages)',
+    intent: 'Generic legacy Hindi → Unicode (supported 010/10 mapping; route version-specific intent)',
   },
   {
     path: '/krutidev-10-to-unicode-converter',
