@@ -249,7 +249,7 @@ export const ALL_ROUTES = [
     title: 'KrutiDev 10 to Unicode Converter',
     priority: 0.8,
     changeFrequency: 'monthly' as const,
-    lastModified: '2026-07-27',
+    lastModified: '2026-12-06',
   },
   {
     href: '/unicode-to-krutidev-10-converter/',
@@ -389,7 +389,7 @@ export const SITEMAP_ROUTES = [
     title: 'KrutiDev 10 to Unicode Converter',
     priority: 0.9,
     changeFrequency: 'monthly' as const,
-    lastModified: '2026-09-10',
+    lastModified: '2026-12-06',
   },
   {
     href: '/krutidev-010-to-unicode-converter',

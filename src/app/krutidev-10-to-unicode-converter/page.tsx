@@ -18,17 +18,24 @@ export default function KrutiDev10Page() {
     path: k10Meta.path,
     pageName: k10Meta.title,
     pageDescription: k10Meta.description,
-    appName: 'KrutiDev 10 to Unicode Converter',
+    appName: 'Kurtidev10 to Unicode Converter',
+    includeReviewer: false,
     howToName: 'How to Convert KrutiDev 10 Text to Unicode',
     toc: k10Toc,
     faqs: k10Faqs,
     faqsHindi: k10FaqsHindi,
     howToSteps: k10HowToSteps,
-    howToTotalTime: 'PT10S',
+    appDescription: 'Browser-based conversion of supported Kruti Dev 10 legacy Hindi to Unicode Devanagari.',
+    featureList: ['Local browser conversion', 'Copy and download converted text', 'Supported 10/010 mapping'],
     datePublished: k10Meta.datePublished,
     dateModified: k10Meta.dateModified,
     breadcrumbs: schemaBreadcrumbs(K10_CRUMB, k10Meta.path),
   });
+
+  for (const node of schema['@graph']) {
+    if (node['@type'] === 'HowTo') delete node.totalTime;
+    if (node['@type'] === 'WebApplication') delete node.author;
+  }
 
   return (
     <>

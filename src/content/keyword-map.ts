@@ -54,16 +54,19 @@ export const KEYWORD_MAP: KeywordPage[] = [
   },
   {
     path: '/krutidev-10-to-unicode-converter',
-    primaryKw: 'krutidev 10 to unicode converter',
+    primaryKw: 'kurtidev10 to unicode',
     secondaryKws: [
-      'kurtidev10 to unicode',
+      // Same-intent variants and supporting concepts, not independent exact quota targets.
+      'kurtidev10 to unicode converter',
+      'krutidev 10 to unicode converter',
       'kruti dev 10 to unicode',
       'k10 to unicode',
-      'krutidev10 to mangal',
+      'kurti dev10 to unicode',
+      'kurtidev10 to mangal',
     ],
-    title: 'KrutiDev 10 to Unicode — Kurtidev10, Instant | UnicodeKruti',
-    h1: 'Kurtidev10 to Unicode Converter — KrutiDev 10',
-    intent: 'Kurtidev10 / KrutiDev 10 naming searches → Unicode',
+    title: 'Kurtidev10 to Unicode Converter | UnicodeKruti',
+    h1: 'Kurtidev10 to Unicode Converter — Kruti Dev 10',
+    intent: 'Identify and convert supported Kruti Dev 10 legacy Hindi; naming/source-label workflow, shared 10/010 mapping',
   },
   {
     path: '/krutidev-010-to-unicode-converter',
