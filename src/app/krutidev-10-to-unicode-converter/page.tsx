@@ -24,11 +24,16 @@ export default function KrutiDev10Page() {
     faqs: k10Faqs,
     faqsHindi: k10FaqsHindi,
     howToSteps: k10HowToSteps,
-    howToTotalTime: 'PT10S',
+    appDescription: 'Browser-based conversion of supported Kruti Dev 10 legacy Hindi to Unicode Devanagari.',
+    featureList: ['Local browser conversion', 'Copy and download converted text', 'Supported 10/010 mapping'],
     datePublished: k10Meta.datePublished,
     dateModified: k10Meta.dateModified,
     breadcrumbs: schemaBreadcrumbs(K10_CRUMB, k10Meta.path),
   });
+
+  for (const node of schema['@graph']) {
+    if (node['@type'] === 'HowTo') delete node.totalTime;
+  }
 
   return (
     <>

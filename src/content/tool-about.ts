@@ -73,15 +73,15 @@ export const TOOL_ABOUT: Record<string, ToolAboutFacts> = {
   },
   'krutidev-10': {
     id: 'krutidev-10',
-    name: 'KrutiDev 10 to Unicode Converter',
+    name: 'Kurtidev10 to Unicode Converter',
     url: `${SITE_URL}/krutidev-10-to-unicode-converter/`,
     whatItDoes:
-      'Converts KrutiDev 10 / Kurtidev10 / Kruti Dev 10 Hindi into Unicode Devanagari. Same mapping as KrutiDev 010 — built for Kurtidev10 search naming.',
+      'Converts supported Kruti Dev 10 legacy Hindi to Unicode Devanagari. Check the source font and a short sample first.',
     whoItServes:
       'Users searching for Kurtidev10, coaching centres, and offices that label their font as KrutiDev 10 rather than 010.',
     accuracy:
-      'Same mapping as KrutiDev 010. 100% of the verified Remington/SIL regression corpus (reph, rakar, matras, half-forms, conjuncts). ASCII digits stay Latin; % after a digit is a colon (SIL).',
-    privacy: PRIVACY_DEFAULT,
+      'The 10 and 010 modes use the same supported mapping. Regression fixtures cover examples of Hindi sequences; review the output against the original.',
+    privacy: 'Conversion runs in the browser. Recent conversions can remain in page memory. Sharing and exporting are separate actions.',
     lastUpdated: '27 July 2026',
     lastUpdatedIso: '2026-07-27',
     price: 'Free — no signup required',

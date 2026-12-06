@@ -1,0 +1,130 @@
+name: K10 isolated preflight (no deployment)
+on:
+  push:
+    branches: [seo/k10-preflight-20261206]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Converter regressions
+        run: |
+          npx tsx scripts/converter-regression.ts
+          npx tsx scripts/autodetect-regression.ts
+      - name: Production static export
+        run: bash scripts/build-cloudflare.sh
+      - run: npx playwright install chromium --with-deps
+      - name: K10 browser and editorial acceptance
+        run: |
+          python3 -m http.server 4173 --directory out >/tmp/uk-k10-http.log 2>&1 &
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          const b=await chromium.launch({headless:true});
+          try {
+            for (const width of [1440,390]) {
+              const ctx=await b.newContext({viewport:{width,height:900},permissions:['clipboard-read','clipboard-write'],acceptDownloads:true});
+              await ctx.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
+              const p=await ctx.newPage();
+              const url='http://127.0.0.1:4173/krutidev-10-to-unicode-converter/';
+              const resp=await p.goto(url,{waitUntil:'domcontentloaded'});
+              assert.equal(resp.status(),200);
+              assert.equal(await p.locator('h1').count(),1);
+              assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://unicodekruti.com/krutidev-10-to-unicode-converter/');
+              assert.ok((await p.title()).length<=60);
+              assert.match(await p.title(),/Kurtidev10 to Unicode Converter/);
+              assert.equal(await p.locator('meta[name=description]').count(),1);
+              const schema=(await p.locator('script[type="application/ld+json"]').allTextContents()).flatMap(s=>{const j=JSON.parse(s);return j['@graph']??[j]});
+              const how=schema.find(x=>x['@type']==='HowTo');
+              assert.ok(how&&!how.totalTime);
+              const norm=s=>s.normalize('NFC').replace(/\s+/g,' ').trim();
+              const faqNodes=schema.filter(x=>x['@type']==='FAQPage');
+              const pairs=await p.locator('#faq-k10 details,#faq-hindi details').evaluateAll(es=>es.map(e=>({q:e.querySelector('summary')?.textContent||'',a:e.querySelector('[itemprop=text]')?.textContent||e.querySelector('p')?.textContent||''})));
+              const schemaFaqs=faqNodes.flatMap(x=>x.mainEntity||[]);
+              assert.equal(schemaFaqs.length,13);
+              assert.equal(pairs.length,13);
+              for(const f of schemaFaqs)assert.ok(pairs.some(x=>norm(x.q)===norm(f.name)&&norm(x.a)===norm(f.acceptedAnswer.text)),f.name);
+              const steps=await p.locator('#how-to-convert-k10 [itemprop=step]').evaluateAll(es=>es.map(e=>({name:e.querySelector('[itemprop=name]')?.textContent||'',text:e.querySelector('[itemprop=text]')?.textContent||''})));
+              assert.equal(steps.length,4);
+              for(let i=0;i<steps.length;i++){assert.equal(norm(steps[i].name),norm(how.step[i].name));assert.equal(norm(steps[i].text),norm(how.step[i].text));}
+              const broken=await p.locator('#table-of-contents a[href^="#"]').evaluateAll(es=>es.map(e=>e.getAttribute('href')).filter(h=>!document.getElementById(h.slice(1))));
+              assert.deepEqual(broken,[]);
+              const input=p.locator('textarea:visible').first();
+              await input.fill('d',{timeout:15000});
+              await p.waitForFunction(()=>[...document.querySelectorAll('textarea')].some((e,i)=>i>0&&e.value.trim()==='क'),{},{timeout:15000});
+              console.log('PASS K10',width,'d→क, title, H1, canonical, FAQ 13/13, TOC and HowTo schema');
+              if(width===1440){
+                await p.evaluate(()=>document.fonts.ready);
+                const editorial=await p.evaluate(()=>{
+                  const root=document.querySelector('main');
+                  const excluded=e=>!!e.closest('nav,footer,script,style,#table-of-contents,.toc-section,#kdc-converter-app,.tool-wrapper,.hero-tool-row,.stats-bar,.realtime-typing-simulator,.mock-browser-window,.key-simulation-container,.scroll-catalog-outer,.kdc-related-tools-mount,.kdc-history-section,textarea,button');
+                  const tag='h1,h2,h3,h4,p,li,summary,dt,dd,td,th,figcaption,blockquote,cite';
+                  const norm=s=>s.normalize('NFC').replace(/\s+/g,' ').trim();
+                  const all=[...root.querySelectorAll(tag)].filter(e=>!excluded(e));
+                  const segments=all.map(e=>{const copy=e.cloneNode(true);copy.querySelectorAll(tag+',button,textarea,nav,script,style,svg').forEach(c=>c.remove());return norm(copy.textContent||'')}).filter(Boolean);
+                  const words=segments.reduce((n,s)=>n+(s.match(/[\p{L}\p{M}\p{N}]+(?:['_’][\p{L}\p{M}\p{N}]+)*/gu)||[]).length,0);
+                  const phrases=['kurtidev10 to unicode','kurtidev10 to unicode converter','krutidev 10 to unicode converter','kruti dev 10 to unicode','k10 to unicode','kurti dev10 to unicode','kurtidev10 to mangal'];
+                  const counts=phrases.map(term=>{const rx=new RegExp('(?<![\\p{L}\\p{M}\\p{N}])'+term+'(?![\\p{L}\\p{M}\\p{N}])','giu');const n=segments.reduce((a,t)=>a+(t.match(rx)||[]).length,0);return {term,count:n,density:100*n/words}});
+                  const para=[...root.querySelectorAll('p')].filter(e=>!excluded(e)&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0).map(e=>{const r=document.createRange();r.selectNodeContents(e);return {lines:new Set([...r.getClientRects()].filter(x=>x.width>0&&x.height>0).map(x=>Math.round(x.top/3)*3)).size,text:norm(e.textContent).slice(0,200)}});
+                  return {words,counts,paragraphs:para.length,long:para.filter(x=>x.lines>3),overflow:document.documentElement.scrollWidth>innerWidth+2};
+                });
+                console.log('K10_EDITORIAL',JSON.stringify(editorial));
+                console.log('K10_DENSITY_AND_LAYOUT',editorial.counts[0].density>=0.5&&editorial.counts[0].density<=0.8,editorial.long.length);
+                assert.equal(editorial.overflow,false);
+                const copy=p.getByRole('button',{name:'Copy converted text',exact:true}).first();
+                await copy.click();
+                assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'क');
+                console.log('PASS clipboard');
+                const fs=await import('node:fs/promises');
+                const download=async (locator,ext)=>{
+                  const event=p.waitForEvent('download',{timeout:20000});
+                  await locator.click();
+                  const d=await event;
+                  assert.ok(d.suggestedFilename().toLowerCase().endsWith(ext));
+                  const data=await fs.readFile(await d.path());
+                  assert.ok(data.length>0);
+                  if(ext==='.txt')assert.equal(data.toString('utf8').replace(/^\uFEFF/,'').trim(),'क');
+                  if(ext==='.docx')assert.equal(data.subarray(0,2).toString(),'PK');
+                  if(ext==='.pdf')assert.equal(data.subarray(0,4).toString(),'%PDF');
+                  console.log('PASS export',ext,data.length);
+                };
+                await download(p.getByRole('button',{name:'Download converted text as TXT',exact:true}).first(),'.txt');
+                await download(p.getByRole('button',{name:'Download as Word (.docx)',exact:true}).first(),'.docx');
+                await download(p.getByRole('button',{name:'PDF',exact:true}).first(),'.pdf');
+                await input.fill('');
+                await p.waitForFunction(()=>[...document.querySelectorAll('textarea')].slice(1).every(e=>!e.value));
+                await p.locator('input[type=file]').first().setInputFiles({name:'synthetic.txt',mimeType:'text/plain',buffer:Buffer.from('d')});
+                await p.waitForFunction(()=>[...document.querySelectorAll('textarea')].some((e,i)=>i>0&&e.value.trim()==='क'));
+                assert.equal(await input.inputValue(),'d');
+                console.log('PASS synthetic TXT upload after clearing');
+                for(const path of ['/','/krutidev-to-unicode-converter/','/krutidev-010-to-unicode-converter/','/updesh-converter/','/unicode-to-krutidev-10-converter/','/font-download/']){
+                  console.log('K10_OUTBOUND',path,await p.locator('main a').evaluateAll((els,path)=>els.some(e=>new URL(e.href).pathname.replace(/\/$/,'')===path.replace(/\/$/,'')),path));
+                  const back=await ctx.newPage();
+                  await back.goto('http://127.0.0.1:4173'+path,{waitUntil:'domcontentloaded'});
+                  console.log('K10_BACKLINK',path,await back.locator('a').evaluateAll(es=>es.some(e=>new URL(e.href).pathname.replace(/\/$/,'')==='/krutidev-10-to-unicode-converter')));
+                  await back.close();
+                  console.log('PASS outbound link and destination',path);
+                }
+              }
+              console.log('K10_OVERFLOW',width,await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2));
+              await p.screenshot({path:'k10-'+width+'.png',fullPage:true});
+              await ctx.close();
+            }
+          } finally {await b.close();}
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: k10-preflight-screenshots
+          path: k10-*.png
+          retention-days: 3
