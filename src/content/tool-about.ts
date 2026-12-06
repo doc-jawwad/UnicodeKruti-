@@ -43,17 +43,16 @@ export const TOOL_ABOUT: Record<string, ToolAboutFacts> = {
     name: 'KrutiDev to Unicode Converter',
     url: `${SITE_URL}/krutidev-to-unicode-converter/`,
     whatItDoes:
-      'Converts legacy KrutiDev Hindi (ASCII-looking text) into clean, Mangal-compatible Unicode Devanagari for WhatsApp, Gmail, Google Docs, and NIC portals.',
+      'Converts supported legacy KrutiDev Hindi into Unicode Devanagari for Word, messaging and other Unicode-aware applications.',
     whoItServes:
-      'Government offices migrating to Unicode, court and secretariat staff, exam coaches, and anyone stuck with unreadable KrutiDev documents.',
+      'People who need to recover readable Hindi from older documents or publishing workflows.',
     accuracy:
-      'Regression-tested Remington KrutiDev 010 / 10 mapping (SIL + LTRC): Z-reph, z-rakar, 12 matras, half-forms, nukta, and common conjuncts. KrutiDev 055 is not converted. Mixed Latin letters in KrutiDev ASCII are encoding keys, not English.',
-    privacy: PRIVACY_DEFAULT,
-    lastUpdated: '27 July 2026',
-    lastUpdatedIso: '2026-07-27',
+      'Uses the supported 010/10 mapping and sequence rules. Repository fixtures cover matras, reph, rakar, nukta and joined letters. Review mixed-script input and unsupported encodings; 055 is not supported.',
+    privacy: 'Conversion runs locally in the browser. Sharing or exporting is a separate action.',
+    lastUpdated: '6 December 2026',
+    lastUpdatedIso: '2026-12-06',
     price: 'Free — no signup required',
     processing: 'Runs entirely in your browser (JavaScript)',
-    maintainedBy: MAINTAINER_DEFAULT,
   },
   'krutidev-010': {
     id: 'krutidev-010',
