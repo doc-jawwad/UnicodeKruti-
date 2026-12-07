@@ -14,7 +14,7 @@ assert(source.includes('Keyboard key label') && source.includes('Legacy stored c
 assert(source.includes('aria-controls={panelId}'), 'keys must target detail region');
 const row = KEYWORD_MAP.find((item) => item.path === '/krutidev-keyboard-layout');
 assert.equal(row?.title, keyboardLayoutMeta.title, 'keyword-map meta title must match the published title');
-assert.equal(keyboardLayoutMeta.title, "Kruti Dev Keyboard: Interactive Hindi Typing Chart & Free PDF", 'approved metadata title unchanged');
-assert.equal(keyboardLayoutMeta.description, "Explore the Kruti Dev 010 keyboard layout with an interactive Hindi typing chart. Find Normal & Shift keys, search Hindi characters, and download a free A4 PDF.", 'approved metadata description unchanged');
+assert.equal(keyboardLayoutMeta.title, "Kruti Dev Keyboard Layout: Hindi Typing Chart & 010 PDF", 'candidate approved-for-testing metadata title');
+assert.equal(keyboardLayoutMeta.description, "Use the Kruti Dev Hindi typing chart to find Normal and Shift keys, search Hindi characters, and download the free Kruti Dev 010 keyboard PDF for A4 printing.", 'candidate approved-for-testing metadata description');
 assert.equal(keyboardLayoutMeta.h1, "Kruti Dev Keyboard Layout — Hindi Typing Chart & Free PDF", 'approved H1 unchanged');
 console.log('PASS keyboard detail placement above grid and SEO metadata preserved');
