@@ -1,0 +1,155 @@
+name: Updesh production verification (read-only)
+on:
+  push:
+    branches: [seo/updesh-production-qa-20261207]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Existing mapping regressions
+        run: npx tsx scripts/updesh-regression.ts
+      - run: npx playwright install chromium --with-deps
+      - name: Verify actual deployed Updesh page and converter
+        run: |
+          # Bounded check of the specific release marker; no deployment or configuration writes.
+          for i in $(seq 1 45); do
+            if curl -fsS --max-time 8 https://unicodekruti.com/updesh-converter/ | grep -q 'Supported mapping and test evidence'; then break; fi
+            sleep 5
+          done
+          curl -fsS --max-time 15 https://unicodekruti.com/updesh-converter/ | grep -q 'Supported mapping and test evidence'
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs/promises';
+          const origin='https://unicodekruti.com';
+          const paths=['/updesh-converter/'];
+          const terms=['updesh font converter','updesh converter','updes converter','updesh to unicode','updes to unicode','updesh to krutidev','up government updesh converter','unicode converter updes','updesh hindi converter','updes font converter','updesh hindi to unicode','unicode to updesh'];
+          const browser=await chromium.launch({headless:true});
+          const all=[];
+          try {
+            const ctx=await browser.newContext({viewport:{width:1440,height:900},permissions:['clipboard-read','clipboard-write'],acceptDownloads:true,serviceWorkers:'block'});
+            await ctx.route('**/*',r=>new URL(r.request().url()).hostname==='unicodekruti.com'?r.continue():r.abort());
+            const p=await ctx.newPage();
+            for(const path of paths){
+              const response=await p.goto(origin+path,{waitUntil:'domcontentloaded',timeout:30000});
+              assert.equal(response.status(),200,path);
+              await p.evaluate(()=>document.fonts.ready);
+              const d=await p.evaluate(({terms})=>{
+                const norm=s=>(s||'').normalize('NFC').replace(/\s+/g,' ').trim();
+                const root=document.querySelector('main')||document.body;
+                const excluded=e=>!!e.closest('nav,footer,script,style,#table-of-contents,.toc-section,#kdc-converter-app,#updesh-converter-app,.tool-wrapper,.hero-tool-row,.stats-bar,.realtime-typing-simulator,.mock-browser-window,.key-simulation-container,.scroll-catalog-outer,.kdc-related-tools-mount,.kdc-history-section,textarea,button');
+                const tag='h1,h2,h3,h4,p,li,summary,dt,dd,td,th,figcaption,blockquote,cite';
+                const all=[...root.querySelectorAll(tag)].filter(e=>!excluded(e));
+                const segments=all.map(e=>{const c=e.cloneNode(true);c.querySelectorAll(tag+',button,textarea,nav,script,style,svg').forEach(x=>x.remove());return {tag:e.tagName,section:e.closest('section')?.id||'',text:norm(c.textContent)}}).filter(x=>x.text);
+                const words=segments.reduce((n,s)=>n+(s.text.match(/[\p{L}\p{M}\p{N}]+(?:['_’][\p{L}\p{M}\p{N}]+)*/gu)||[]).length,0);
+                const counts=terms.map(term=>{const rx=new RegExp('(?<![\\p{L}\\p{M}\\p{N}])'+term+'(?![\\p{L}\\p{M}\\p{N}])','giu');const hits=segments.map(s=>({...s,count:(s.text.match(rx)||[]).length})).filter(s=>s.count);const count=hits.reduce((n,s)=>n+s.count,0);return {term,count,density:100*count/words,locations:hits.map(s=>[s.tag,s.section,s.count])}});
+                const paras=[...root.querySelectorAll('p')].filter(e=>!excluded(e)&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0).map(e=>{const r=document.createRange();r.selectNodeContents(e);return {lines:new Set([...r.getClientRects()].filter(x=>x.width>0&&x.height>0).map(x=>Math.round(x.top/3)*3)).size,text:norm(e.textContent).slice(0,220),section:e.closest('section')?.id||''}});
+                const links=[...root.querySelectorAll('a[href]')].map(e=>({text:norm(e.textContent),href:e.href}));
+                const schemas=[...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(e=>{try{const j=JSON.parse(e.textContent);return j['@graph']??[j]}catch{return []}});
+                return {title:document.title,description:document.querySelector('meta[name=description]')?.content,canonical:document.querySelector('link[rel=canonical]')?.href,h1:[...root.querySelectorAll('h1')].map(e=>norm(e.textContent)),headings:segments.filter(s=>/^H[1-4]$/.test(s.tag)),words,counts,paras,long:paras.filter(x=>x.lines>3),segments,updeshCopy:segments.filter(s=>/updesh?|upds|up government|uttar pradesh/i.test(s.text)),links:links.filter(x=>x.href.startsWith(location.origin)),schemaTypes:schemas.map(s=>s['@type']),faqSchema:schemas.filter(s=>s['@type']==='FAQPage').flatMap(s=>s.mainEntity||[]),faqVisible:[...root.querySelectorAll('#faq details,#faq-main details')].map(e=>({q:norm(e.querySelector('summary')?.textContent),a:norm(e.querySelector('[itemprop=text]')?.textContent||e.querySelector('p')?.textContent)})),brokenToc:[...root.querySelectorAll('#table-of-contents a[href^="#"]')].map(e=>e.hash).filter(h=>!document.getElementById(h.slice(1))),overflow:document.documentElement.scrollWidth>innerWidth+2};
+              },{terms});
+              all.push({path,status:response.status(),...d});
+              console.log('PAGE_AUDIT',JSON.stringify({path,title:d.title,h1:d.h1,canonical:d.canonical,words:d.words,updeshCopy:d.updeshCopy.map(s=>({tag:s.tag,section:s.section,text:s.text})).slice(0,path==='/updesh-converter/'?0:25),updeshLinks:d.links.filter(l=>/updesh|updes\b/i.test(l.href+' '+l.text)),counts:d.counts.map(({term,count,density})=>({term,count,density})),longCount:d.long.length,overflow:d.overflow}));
+              if(path==='/updesh-converter/'){
+                assert.ok(d.words>0);
+                const primary=d.counts.find(x=>x.term==='updesh font converter'),secondary=d.counts.find(x=>x.term==='updesh converter');
+                assert.ok(primary.density>=0.5&&primary.density<=0.8,JSON.stringify(primary));
+                assert.ok(secondary.density>=0.4&&secondary.density<=0.5,JSON.stringify(secondary));
+                assert.ok(secondary.locations.some(x=>x[0]==='H2'));
+                assert.equal(d.long.length,0);assert.equal(d.brokenToc.length,0);assert.equal(d.h1.length,1);
+                assert.equal(d.canonical,'https://unicodekruti.com/updesh-converter/');
+                assert.equal(d.faqVisible.length,10);assert.equal(d.faqSchema.length,10);
+                assert.ok(d.faqSchema.every(f=>d.faqVisible.some(v=>v.q===f.name&&v.a===f.acceptedAnswer?.text)));
+                const exact=txt=>(txt.normalize('NFC').replace(/\s+/g,' ').match(/(?<![\p{L}\p{M}\p{N}])updesh font converter(?![\p{L}\p{M}\p{N}])/giu)||[]).length;
+                const placements=await p.evaluate(()=>[document.querySelector('#tldr-block')?.textContent||'',document.querySelector('#key-takeaways-block p')?.textContent||'']);
+                console.log('PLACEMENT_CHECK',JSON.stringify({placements,counts:placements.map(exact)}));
+                assert.deepEqual(placements.map(exact),[1,1]);
+                const meta=await p.evaluate(()=>({title:document.title,desc:document.querySelector('meta[name=description]')?.content,og:document.querySelector('meta[property="og:image"]')?.content,alt:document.querySelector('meta[name="twitter:image:alt"]')?.content,robots:document.querySelector('meta[name=robots]')?.content}));
+                assert.ok(meta.title.length<=60);assert.ok(meta.alt);assert.ok(meta.og);assert.ok(!/noindex/i.test(meta.robots||''));
+                const img=await p.request.get(origin+new URL(meta.og).pathname);
+                assert.equal(img.status(),200);
+                const how=await p.evaluate(()=>{const text=s=>s.replace(/\s+/g,' ').trim();const graph=[...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(e=>{const j=JSON.parse(e.textContent);return j['@graph']??[j]});const how=graph.find(n=>n['@type']==='HowTo');const steps=[...document.querySelectorAll('#how-to-use .howto-row')].map(e=>({name:text(e.querySelector('h3').textContent),text:[...e.querySelectorAll('p')].map(x=>text(x.textContent)).join(' ')}));return {pass:how.step.length===steps.length&&how.step.every((s,i)=>s.name===steps[i].name&&s.text===steps[i].text),ids:graph.map(x=>x['@id']).filter(Boolean)}});
+                assert.ok(how.pass);assert.equal(new Set(how.ids).size,how.ids.length);
+                const neutral=await p.evaluate(()=>({text:document.querySelector('main')?.textContent||document.body.textContent,schemas:[...document.querySelectorAll('script[type="application/ld+json"]')].map(e=>JSON.parse(e.textContent))}));
+                assert.ok(!/Akshay Verma|Hindi Typing Expert/i.test(neutral.text));
+                const nodes=neutral.schemas.flatMap(s=>s['@graph']??[s]);
+                assert.ok(!JSON.stringify(neutral.schemas).includes('Akshay Verma'));assert.ok(!nodes.some(n=>n['@type']==='Article'||n['@type']==='Person'));
+                assert.ok(nodes.some(n=>n['@type']==='WebApplication'));assert.ok(nodes.some(n=>n['@type']==='WebPage'&&n.dateModified==='2026-12-07'));
+                const sm=await p.request.get(origin+'/sitemap.xml');assert.equal(sm.status(),200);
+                const xml=await sm.text();const entry=[...xml.matchAll(/<url>[\s\S]*?<\/url>/g)].map(m=>m[0]).find(m=>m.includes('<loc>https://unicodekruti.com/updesh-converter/</loc>'));assert.ok(entry);assert.ok(entry.includes('2026-12-07'));
+                console.log('PASS NEUTRAL_ATTRIBUTION_SITEMAP',JSON.stringify({schemaTypes:nodes.map(n=>n['@type']),entry}));
+
+                for(const path of ['/','/krutidev-to-unicode-converter/','/krutidev-10-to-unicode-converter/','/nirmala-ui-to-krutidev-converter/']){
+                  assert.ok(d.links.some(x=>new URL(x.href).pathname===path),'outbound '+path);
+                  const res=await p.request.get(origin+path);assert.equal(res.status(),200);
+                  const html=await res.text();assert.match(html,/href="(?:https:\/\/unicodekruti\.com)?\/updesh-converter\/?"/,'inbound '+path);
+                }
+                console.log('PASS CANDIDATE_EDITORIAL',JSON.stringify({primary,secondary,placements:placements.map(exact),meta,howToParity:how.pass,reciprocalLinks:4}));
+
+                console.log('UPDESH_LAYOUT',JSON.stringify({paragraphs:d.paras.length,long:d.long,brokenToc:d.brokenToc,schemaTypes:d.schemaTypes,faqVisible:d.faqVisible.length,faqSchema:d.faqSchema.length,faqMismatches:d.faqSchema.filter(f=>!d.faqVisible.some(v=>v.q===f.name&&v.a===f.acceptedAnswer?.text)).map(f=>f.name)}));
+              }
+            }
+            for(const path of ['/krutidev-010-to-unicode-converter/','/updes-converter/']){
+              const r=await p.request.get(origin+path,{maxRedirects:0});
+              console.log('ALIAS',path,r.status(),r.headers().location);
+            }
+            await fs.writeFile('updesh-live-copy.json',JSON.stringify(all,null,2));
+            for(const width of [1440,390]){
+              await p.setViewportSize({width,height:900});
+              await p.goto(origin+'/updesh-converter/',{waitUntil:'domcontentloaded'});
+              const input=p.locator('#kdc-source-input'),output=p.locator('#kdc-target-output');
+              await input.waitFor({timeout:15000});
+              assert.equal(await output.getAttribute('readonly'),'');
+              const check=async(src,expected)=>{await input.fill(src);await p.waitForFunction(e=>document.querySelector('#kdc-target-output').value===e,expected,{timeout:10000});console.log('PASS LIVE_FIXTURE',width,JSON.stringify(src),JSON.stringify(expected));};
+              await check('d','क');
+              await check('ueLrs Hkkjr','नमस्ते भारत');
+              await p.getByRole('button',{name:'Switch to Unicode to Updesh',exact:true}).click();
+              await check('क','d');
+              await check('कार्य','dk;Z');
+              await p.getByRole('button',{name:'Clear input',exact:true}).click();
+              await p.waitForFunction(()=>!document.querySelector('#kdc-target-output').value);
+              console.log('PASS CLEAR',width);
+              if(width===1440){
+                await p.getByRole('button',{name:'Switch to Updesh to Unicode',exact:true}).click();
+                await p.locator('input[type=file]').first().setInputFiles({name:'synthetic.txt',mimeType:'text/plain',buffer:Buffer.from('d')});
+                await p.waitForFunction(()=>document.querySelector('#kdc-target-output').value==='क');
+                await p.getByRole('button',{name:'Copy converted text',exact:true}).first().click();
+                assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'क');
+                console.log('PASS TXT_UPLOAD_CLIPBOARD');
+                for(const [name,ext] of [['Download converted text as TXT','.txt'],['Download as Word (.docx)','.docx'],['Download converted text as PDF','.pdf']]){
+                  const d=p.waitForEvent('download',{timeout:20000});
+                  await p.getByRole('button',{name,exact:true}).first().click();
+                  const a=await d;const bytes=await fs.readFile(await a.path());
+                  assert.ok(a.suggestedFilename().endsWith(ext));assert.ok(bytes.length>0);
+                  if(ext==='.txt')assert.equal(bytes.toString('utf8').replace(/^\uFEFF/,'').trim(),'क');
+                  if(ext==='.docx')assert.equal(bytes.subarray(0,2).toString(),'PK');
+                  if(ext==='.pdf')assert.equal(bytes.subarray(0,4).toString(),'%PDF');
+                  console.log('PASS EXPORT',ext,bytes.length);
+                }
+                console.log('STORAGE_KEYS',await p.evaluate(()=>({local:Object.keys(localStorage),session:Object.keys(sessionStorage),historyItems:document.querySelectorAll('.kdc-history-item').length})));
+              }
+              console.log('LIVE_OVERFLOW',width,await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2));
+              await p.screenshot({path:'updesh-'+width+'.png',fullPage:true});
+            }
+            await ctx.close();
+          } finally {await browser.close();}
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: updesh-production-qa
+          path: |
+            updesh-live-copy.json
+            updesh-*.png
+          retention-days: 7
