@@ -23,7 +23,14 @@ export const metadata: Metadata = {
   ...baseMetadata,
   title: { absolute: keyboardLayoutMeta.title },
   openGraph: { ...baseMetadata.openGraph, title: keyboardLayoutMeta.title },
-  twitter: { ...baseMetadata.twitter, title: keyboardLayoutMeta.title },
+  twitter: {
+    ...baseMetadata.twitter,
+    title: keyboardLayoutMeta.title,
+    images: [{
+      url: 'https://unicodekruti.com/og/unicode-to-krutidev.webp',
+      alt: 'UnicodeKruti — Unicode ↔ KrutiDev tools',
+    }],
+  },
 };
 
 export default function KrutiDevKeyboardLayoutPage() {
