@@ -1,7 +1,7 @@
 export const nirmalaUiMeta = {
   title: 'Nirmala UI to KrutiDev Converter — Free Online Tool',
   description:
-    'Convert Nirmala UI to KrutiDev 010 free online. Paste Unicode Hindi, copy the legacy output and apply Kruti Dev 010 in Word. No signup required.',
+    'Convert Nirmala UI to KrutiDev 010 online. Paste Unicode Hindi, copy the legacy output and apply KrutiDev 010 in Word. Free, no signup.',
   path: '/nirmala-ui-to-krutidev-converter',
   datePublished: '2026-09-10',
   dateModified: '2026-12-07',
@@ -61,7 +61,7 @@ export const nirmalaUiFaqs = [
   {
     question: 'Is Nirmala UI a Unicode font?',
     answer:
-      'Yes. Nirmala UI is a Microsoft font family with Devanagari support. Microsoft lists Tiro Typeworks designers. Unicode Hindi text uses character codes independently of its display font.',
+      'Yes. Nirmala UI is a Microsoft font family with Devanagari support. Microsoft lists Tiro Typeworks among its designers. Hindi text displayed in Nirmala UI is already Unicode, so a Nirmala UI to Unicode conversion is not needed. To display existing Unicode Hindi in Nirmala UI, select that font in your app.',
   },
   {
     question: 'How do I convert Nirmala UI to KrutiDev 010?',
@@ -116,7 +116,7 @@ export const nirmalaUiFaqsHindi = [
   {
     question: 'क्या निर्मला UI यूनिकोड है?',
     answer:
-      'हाँ। निर्मला UI पूरी तरह यूनिकोड फॉन्ट है। इसमें हिंदी अक्षर U+0900 से U+097F कोड पॉइंट्स पर स्टोर होते हैं।',
+      'हाँ। निर्मला UI देवनागरी का समर्थन करने वाला यूनिकोड फॉन्ट है। इसमें दिखने वाला हिंदी टेक्स्ट पहले से यूनिकोड होता है; उसे अलग से यूनिकोड में बदलने की ज़रूरत नहीं है।',
   },
   {
     question: 'निर्मला UI को कृतिदेव में कैसे बदलें?',

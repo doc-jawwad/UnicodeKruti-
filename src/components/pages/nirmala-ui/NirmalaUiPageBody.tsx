@@ -386,11 +386,11 @@ export default function NirmalaUiPageBody() {
                 Conjuncts like क्ष or ज्ञ are wrong
               </h3>
               <p className="myth-card-text">
-                Check whether the original is Unicode or legacy text. Use the{' '}
+                If you mean KrutiDev to Nirmala UI, use the{' '}
                 <Link href="/krutidev-to-unicode-converter/">
                   KrutiDev to Unicode Converter
-                </Link>{' '}for supported KrutiDev 010/10 input. Devlys and
-                Chanakya are not guaranteed to use this mapping.
+                </Link>{' '}first. Its Unicode output can be displayed in Nirmala UI.
+                Devlys and Chanakya are not guaranteed to use this mapping.
               </p>
             </div>
 
