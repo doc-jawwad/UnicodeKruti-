@@ -91,18 +91,14 @@ export const TOOL_ABOUT: Record<string, ToolAboutFacts> = {
     id: 'updesh',
     name: 'Updesh Font Converter',
     url: `${SITE_URL}/updesh-converter/`,
-    whatItDoes:
-      'Converts Hindi text between Updesh encoding and Unicode in both directions. Updesh uses the same Remington ASCII map as KrutiDev 010 for UP government and UPDES NIC workflows.',
-    whoItServes:
-      'UP government typists, UPSSSC and UPPSC candidates, UP district court staff, Rajbhasha compliance officers, and Hindi DTP professionals.',
-    accuracy:
-      'SIL / Remington KrutiDev 010 map (Z-reph, z-rakar, sihaari reorder). Latin Remington keys are not passed through as English in Updesh → Unicode. 055 and Chandni are not converted.',
-    privacy: PRIVACY_DEFAULT,
-    lastUpdated: '11 September 2026',
-    lastUpdatedIso: '2026-09-11',
+    whatItDoes: 'Converts supported KrutiDev 010 text and Unicode Hindi in both directions using the shared mapping.',
+    whoItServes: 'People converting legacy Hindi documents or preparing supported text for another application.',
+    accuracy: 'KrutiDev 010 mapping and sequence rules. Check source font and output, particularly mixed-language input, punctuation and shaping.',
+    privacy: 'Conversion runs in the browser; recent snippets stay in page memory. Sharing is a separate action.',
+    lastUpdated: '7 December 2026',
+    lastUpdatedIso: '2026-12-07',
     price: 'Free — no signup required',
     processing: 'Runs entirely in your browser (JavaScript)',
-    maintainedBy: MAINTAINER_DEFAULT,
   },
   'nirmala-ui-to-krutidev': {
     id: 'nirmala-ui-to-krutidev',

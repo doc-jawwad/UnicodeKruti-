@@ -251,7 +251,7 @@ export const ALL_ROUTES = [
     title: 'Updesh Font Converter',
     priority: 0.8,
     changeFrequency: 'monthly' as const,
-    lastModified: '2026-09-03',
+    lastModified: '2026-12-07',
   },
   {
     href: '/mangal-to-krutidev-converter/',
@@ -391,7 +391,7 @@ export const SITEMAP_ROUTES = [
     title: 'Updesh Font Converter',
     priority: 0.8,
     changeFrequency: 'monthly' as const,
-    lastModified: '2026-09-10',
+    lastModified: '2026-12-07',
   },
   {
     href: '/font-download',
