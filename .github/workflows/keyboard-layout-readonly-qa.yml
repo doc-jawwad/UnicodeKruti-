@@ -1,4 +1,4 @@
-name: Keyboard layout draft preflight (local only)
+name: Keyboard layout final candidate regression (local only)
 on:
   push:
     branches: [seo/keyboard-layout-readonly-qa-20261207]
@@ -17,6 +17,15 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - name: Verify unchanged protected source and assets
+        run: |
+          git fetch --no-tags --depth=1 origin 88d56d7fd1d25a135e0826a66777fb7b5af8e2b1
+          git diff --exit-code FETCH_HEAD HEAD -- src/lib/keyboard-map.ts src/lib/converter src/lib/keyboard.ts src/components/pages/keyboard-layout/KeyboardWidget.tsx src/components/pages/keyboard-layout/KeySearch.tsx src/components/pages/keyboard-layout/KeyTables.tsx src/components/pages/keyboard-layout/keyboard-layout.css public/downloads/kruti-dev-010-keyboard-layout-a4.pdf scripts/build-keyboard-pdf.ts scripts/keyboard-pdf public/fonts
+          sha256sum public/downloads/kruti-dev-010-keyboard-layout-a4.pdf
+      - run: npm run test:keyboard
+      - run: npx tsx scripts/keyboard-detail-placement.test.ts
+      - name: New editorial mapping claim fixtures
+        run: npx tsx -e "import assert from 'node:assert/strict'; import {convertText} from './src/lib/converter/engine'; for(const [s,t] of [['-','.'],['A','।'],['a','ं'],['¡','ँ']]) assert.equal(convertText(s,'kd-to-uni'),t); console.log('PASS four decoder claim fixtures')"
       - run: bash scripts/build-cloudflare.sh
       - run: npx playwright install chromium --with-deps
       - name: Verify draft rendered output locally
@@ -32,8 +41,8 @@ jobs:
           const origin='http://127.0.0.1:4173';
           const paths=['/krutidev-keyboard-layout/'];
           const terms=['kruti dev keyboard','kruti dev keyboard layout','kruti dev hindi typing chart','krutidev keyboard chart','kruti dev 010 keyboard layout','kruti dev keyboard layout pdf','kruti dev 010 keyboard pdf','hindi typing chart kruti dev','kruti dev chart','kruti dev typing chart','krutidev hindi typing chart','kruti dev hindi typing code chart','full stop in kruti dev 010','chandra bindu in kruti dev','kruti dev shortcut key chart pdf','kruti dev keyboard chart','kruti dev keyboard pdf','kruti dev font chart pdf','krutidev typing chart','kruti dev 010 keyboard chart','kruti dev 010 keyboard layout chart','kruti dev hindi typing keyboard','krutidev keyboard','kruti dev 010 keyboard','kruti dev code chart','hindi typing shortcut key a to z'];
-          const b=await chromium.launch({headless:true});const ctx=await b.newContext({viewport:{width:1440,height:900},serviceWorkers:'block',acceptDownloads:true});
-          await ctx.route('**/*',r=>{const u=new URL(r.request().url());return /google-analytics|googletagmanager|doubleclick|adsystem|facebook|clarity\\.ms/.test(u.hostname)?r.abort():r.continue()});
+          const b=await chromium.launch({headless:true});const ctx=await b.newContext({viewport:{width:1440,height:900},serviceWorkers:'block',acceptDownloads:true,permissions:['clipboard-read','clipboard-write']});
+          await ctx.route('**/*',r=>{const u=new URL(r.request().url());return u.hostname==='127.0.0.1'?r.continue():r.abort()});
           const p=await ctx.newPage(),all=[];
           const capture=async()=>p.evaluate(({terms})=>{
             const norm=s=>(s||'').normalize('NFC').replace(/\s+/g,' ').trim();
@@ -57,6 +66,45 @@ jobs:
             console.log('DRAFT_EDITORIAL',JSON.stringify(result));
             await fs.writeFile('keyboard-live-audit.json',JSON.stringify({all,editorial:result},null,2));
             assert.ok(result.primaryPass&&result.secondaryPass,'CL-030 density');assert.deepEqual(result.placements,[1,1]);assert.ok(secondary.locations.some(x=>x[0]==='H2'));assert.equal(d.long.length,0,'Desktop paragraph length');
+
+            const checks=[];const ok=(name,condition)=>{assert.ok(condition,name);checks.push(name);console.log('REGRESSION_PASS',name)};
+            await p.goto(origin+paths[0],{waitUntil:'networkidle'});
+            const widget=p.locator('.kbd-widget'),panel=widget.locator('.kbd-detail'),shift=widget.locator('.kbd-shift'),input=p.locator('#kbd-search-input');
+            const waitText=async(loc,t)=>{await loc.getByText(t,{exact:true}).first().waitFor({state:'visible',timeout:10000})};
+            const key=async(stored)=>{await widget.locator('.kbd-key').filter({has: p.locator('.kbd-key__phys').getByText(stored,{exact:true})}).click()};
+            const choose=async(stored)=>{await widget.locator('.kbd-key__phys').getByText(stored,{exact:true}).click()};
+            ok('47 keys in normal layer',await widget.locator('.kbd-key').count()===47);
+            await choose('d');await waitText(panel,'क');ok('normal d → क',await panel.locator('.kbd-detail__dev').innerText()==='क');
+            await shift.click();await p.waitForFunction(()=>document.querySelector('.kbd-widget').dataset.shift==='on');
+            await waitText(panel,'क्');ok('selection updates to Shift+D',await panel.locator('.kbd-detail__dev').innerText()==='क्');
+            for(const char of ['
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: keyboard-live-audit
+          path: |
+            keyboard-live-audit.json
+            keyboard-live-*.png
+          retention-days: 7
+, '%']){await choose(char);await waitText(panel,'Unresolved');ok('unresolved '+char+' no Unicode copy',await panel.getByRole('button',{name:/Copy Unicode character/}).count()===0)}
+            await shift.click();await p.waitForFunction(()=>document.querySelector('.kbd-widget').dataset.shift==='off');
+            await p.keyboard.down('Shift');await p.waitForFunction(()=>document.querySelector('.kbd-widget').dataset.shift==='on');await p.keyboard.up('Shift');await p.waitForFunction(()=>document.querySelector('.kbd-widget').dataset.shift==='off');ok('physical browser Shift keydown/up',true);
+            await choose('f');await panel.locator('.kbd-detail__warn').waitFor();ok('context key f warning', (await panel.innerText()).includes('before the consonant'));
+            await choose('d');await panel.getByRole('button',{name:'Copy Unicode character: क',exact:true}).click();ok('detail Unicode clipboard',await p.evaluate(()=>navigator.clipboard.readText())==='क');
+            await panel.getByRole('button',{name:'Copy legacy stored character: d',exact:true}).click();ok('detail legacy clipboard',await p.evaluate(()=>navigator.clipboard.readText())==='d');
+            for(const [q,stored] of [['क','d'],['Shift+D','D'],['ka','d'],['reph','Z'],['halant','~'],['ि','f'],['full stop','-']]){await input.fill(q);await p.locator('.kbd-search__stored').first().waitFor();await p.waitForFunction(s=>document.querySelector('.kbd-search__stored')?.textContent===s,stored);ok('search '+q+' → '+stored,true)}
+            await input.fill('Shift+D');await p.waitForFunction(()=>document.querySelector('.kbd-search__stored')?.textContent==='D');const first=p.locator('.kbd-search__item').first();
+            for(const [label,value] of [[/Copy keyboard key label/,'Shift + D'],[/Copy legacy stored character/,'D'],[/Copy Unicode character/,'क्']]){const btn=first.getByRole('button',{name:label});const expected=(await btn.getAttribute('aria-label')).split(': ').slice(1).join(': ');await btn.click();ok('search clipboard '+label,await p.evaluate(()=>navigator.clipboard.readText())===expected && (label.source.includes('keyboard')?expected.replace(/\s/g,'')==='Shift+D':expected===value))}
+            await input.fill('zzzz-no-match-1234');await p.getByText('No match. Try another spelling or the Hindi character.',{exact:true}).waitFor();ok('no match feedback',true);
+            await input.fill('');await p.waitForFunction(()=>!document.querySelector('.kbd-search__item'));ok('clear search',true);
+            const f=p.locator('#faq details').first();await f.locator('summary').click();ok('FAQ opens',await f.evaluate(e=>e.open));await f.locator('summary').click();ok('FAQ closes',!(await f.evaluate(e=>e.open)));
+            const crypto=await import('node:crypto');const sha=x=>crypto.createHash('sha256').update(x).digest('hex');const source=await fs.readFile('public/downloads/kruti-dev-010-keyboard-layout-a4.pdf');ok('served PDF exact source SHA256',sha(bytes)===sha(source));
+            for(const link of await p.locator('a[download][href="/downloads/kruti-dev-010-keyboard-layout-a4.pdf"]').all()){const [dl]=await Promise.all([p.waitForEvent('download'),link.click()]);assert.equal(await dl.failure(),null);const file=await fs.readFile(await dl.path());ok('PDF download '+dl.suggestedFilename(),sha(file)===sha(source));await dl.delete()}
+            const meta=await p.evaluate(()=>({title:document.title,description:document.querySelector('meta[name=description]')?.content,canonical:document.querySelector('link[rel=canonical]')?.href,robots:document.querySelector('meta[name=robots]')?.content,ogTitle:document.querySelector('meta[property="og:title"]')?.content,ogDescription:document.querySelector('meta[property="og:description"]')?.content,twitterTitle:document.querySelector('meta[name="twitter:title"]')?.content,schemas:[...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(e=>{const j=JSON.parse(e.textContent);return j['@graph']??[j]})}));
+            ok('metadata social title and description match',meta.ogTitle===meta.title&&meta.twitterTitle===meta.title&&meta.ogDescription===meta.description);const webPage=meta.schemas.find(x=>x['@type']==='WebPage');ok('WebPage schema description and PDF URL',webPage.description===meta.description&&webPage.associatedMedia.contentUrl==='https://unicodekruti.com/downloads/kruti-dev-010-keyboard-layout-a4.pdf');ok('existing schema scope preserved',!meta.schemas.some(x=>['FAQPage','Person','Review','Rating','WebApplication'].includes(x['@type'])));
+            await p.setViewportSize({width:390,height:900});await p.reload({waitUntil:'networkidle'});await choose('d');await waitText(panel,'क');ok('mobile key interaction',true);await input.fill('क');await p.waitForFunction(()=>document.querySelector('.kbd-search__stored')?.textContent==='d');ok('mobile search',true);ok('mobile no page overflow',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));await p.screenshot({path:'keyboard-live-mobile-interactive.png',fullPage:true});
+            console.log('FINAL_REGRESSION',JSON.stringify({checks,count:checks.length,pdfSHA256:sha(source),bytes:source.length,metadata:{title:meta.title,description:meta.description,canonical:meta.canonical,robots:meta.robots,schemaTypes:meta.schemas.map(s=>s['@type'])}}));
           }finally{await b.close()}
           JS
       - uses: actions/upload-artifact@v4
