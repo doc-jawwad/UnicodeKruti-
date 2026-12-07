@@ -86,16 +86,11 @@ export const KEYWORD_MAP: KeywordPage[] = [
   },
   {
     path: '/font-download',
-    primaryKw: 'krutidev font download',
-    secondaryKws: [
-      'krutidev 010 download',
-      'kruti dev 010 ttf',
-      'download krutidev font windows',
-      'krutidev 055 download',
-    ],
-    title: 'KrutiDev Font Download Free — 010, 055, Windows & Mac TTF',
-    h1: 'Download KrutiDev Font Free — TTF Files for Windows and Mac',
-    intent: 'TTF install / font file downloads (not conversion)',
+    primaryKw: 'kruti dev font download',
+    secondaryKws: ['kruti dev 010 font'],
+    title: 'Kruti Dev Font Download: 010, 011, 016 & 055 Hindi TTF',
+    h1: 'Kruti Dev Font Download – Free Hindi TTF Fonts (010, 011 & More)',
+    intent: 'TTF file download and installation, including MS Word, PC, and qualified Android use; not conversion or keyboard chart intent',
   },
   {
     path: '/updesh-converter',

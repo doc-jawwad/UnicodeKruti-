@@ -13,7 +13,7 @@ const FONT_CRUMB = 'Kruti Dev Font Download';
 
 const PAGE_TITLE = 'Kruti Dev Font Download: 010, 011, 016 & 055 Hindi TTF';
 const PAGE_DESCRIPTION =
-  'Download Kruti Dev 010, 011, 016 & 055 Hindi TTFs. Preview 15 fonts, select your version, and follow simple Windows and MS Word installation steps.';
+  'Kruti Dev font download for MS Word: choose the Kruti Dev 010 font or another of 15 Hindi TTFs. Preview files and check Windows, Mac and Android guidance.';
 
 const baseMetadata = buildPageMetadata({
   title: PAGE_TITLE,
@@ -40,6 +40,7 @@ export const metadata: Metadata = {
   twitter: {
     ...baseMetadata.twitter,
     title: PAGE_TITLE,
+    images: [{ url: 'https://unicodekruti.com/og/font-download.png', alt: 'UnicodeKruti — Kruti Dev font download' }],
   },
 };
 
@@ -66,10 +67,13 @@ export default function FontDownloadPage() {
               aria-label="Quick summary"
               className="hero-subtitle"
             >
-              This Kruti Dev font download page lists 15 Hindi TTF font files, each with its own
-              download button and a live preview. Kruti Dev is a legacy, non-Unicode font, so text
-              typed in it looks like Hindi only where a matching font is available. If you need Hindi
-              that works on phones and websites, use the{' '}
+              This Kruti Dev font download page lists 15 Hindi TTF files with individual download
+              buttons and live previews. Choose the version your document needs, then follow the
+              installation steps below.
+            </p>
+            <p className="hero-subtitle">
+              Kruti Dev is a legacy, non-Unicode font. Text typed in it looks like Hindi only where a
+              matching font is available. For Hindi that works on phones and websites, use the{' '}
               <Link href="/krutidev-to-unicode-converter/">Kruti Dev to Unicode converter</Link>{' '}
               instead.
             </p>

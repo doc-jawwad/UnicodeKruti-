@@ -36,7 +36,7 @@ function ExtLink({
   );
 }
 
-/** SSR body for /font-download — frozen Gate 3 approved article (post-grid sections). */
+/** SSR body for /font-download — scoped CL-025 editorial refresh candidate. */
 export default function FontDownloadPageBody() {
   return (
     <>
@@ -55,7 +55,7 @@ export default function FontDownloadPageBody() {
                 Kruti Dev 010 Font Download
               </a>
               <a href="#all-versions" className="toc-link-item">
-                Kruti Dev All Font Download – Available Versions
+                Kruti Dev Font Download – All Available Versions
               </a>
               <a href="#marathi" className="toc-link-item">
                 Kruti Dev Marathi Font Download
@@ -64,7 +64,7 @@ export default function FontDownloadPageBody() {
                 How to Install Kruti Dev Fonts on Windows 10 and 11, Mac &amp; MS Word
               </a>
               <a href="#android" className="toc-link-item">
-                Kruti Dev 010 on Android: Download, Viewing &amp; Limitations
+                Kruti Dev 010 Font Download for Android Mobile: Viewing and Limits
               </a>
               <a href="#troubleshooting" className="toc-link-item">
                 Fix Common Kruti Dev Font Download and Installation Problems
@@ -73,7 +73,7 @@ export default function FontDownloadPageBody() {
                 Kruti Dev Font Files vs Unicode Fonts and Keyboard PDFs
               </a>
               <a href="#faq" className="toc-link-item">
-                Frequently Asked Questions About Kruti Dev Font Downloads
+                Kruti Dev Font Download FAQs
               </a>
               <a href="#related-resources" className="toc-link-item">
                 Related Hindi Typing and Converter Resources
@@ -92,18 +92,20 @@ export default function FontDownloadPageBody() {
             <p>
               Every card shows a short sample phrase set in that font, so you can compare letter
               shapes with your document before you download anything. In our check of all 15 font
-              files, each one displayed the sample as नमस्ते भारत. Previews load as each card scrolls
-              into view, so on a slow connection give a card a moment before deciding that a font
-              looks wrong.
+              files, each one displayed the sample as नमस्ते भारत.
+            </p>
+            <p>
+              Previews load as each card scrolls into view, so on a slow connection give a card a
+              moment before deciding that a font looks wrong.
             </p>
           </div>
 
           <h3 className="section-subheading" id="download-individual">
-            Download Individual Kruti Dev TTF Files
+            Kruti Dev Font Download: Individual TTF Files
           </h3>
           <div className="content-prose content-prose--left">
             <p>
-              Each button saves a single .ttf (TrueType) file, so there is nothing to unzip. The file
+              Each Kruti Dev font download saves a single .ttf (TrueType) file, so there is nothing to unzip. The file
               name and the font name are not always the same. For example, the file K24.ttf declares
               the font name Kruti Dev 024. Apps usually list a font by its font name, which is why
               the version table below shows both.
@@ -119,9 +121,11 @@ export default function FontDownloadPageBody() {
             <p>
               For a Kruti Dev 010 font download, use the first card in the grid. The file is
               KRDEV010.ttf, and the font name it declares is Kruti Dev 010, Regular. If no particular
-              version has been specified, 010 is a useful starting point. If a document, teacher or
-              official instruction names a different number, download that number instead, because
-              each version is a separate font file.
+              version has been specified, the Kruti Dev 010 font is a useful starting point.
+            </p>
+            <p>
+              If a document, teacher or official instruction names a different number, download
+              that number instead, because each version is a separate font file.
             </p>
             <p>
               <a href="#download-krutidev-010" className="btn-primary font-dl-secondary-010">
@@ -138,19 +142,25 @@ export default function FontDownloadPageBody() {
           </div>
 
           <h3 className="section-subheading" id="krutidev-010-pc-word">
-            Kruti Dev 010 Hindi Font for PC and MS Word
+            Kruti Dev Font Download for MS Word (010 and Other Versions)
           </h3>
           <div className="content-prose content-prose--left">
             <p>
-              To use the Kruti Dev 010 Hindi font on your PC, install it in Windows first. After
-              that, it should appear in Word&apos;s font list. Microsoft explains that{' '}
+              If you need the Kruti Dev 010 font for MS Word, install the matching TTF file in
+              Windows first. After that, it should appear in Word&apos;s font list.
+            </p>
+            <p>
+              Microsoft explains that{' '}
               <ExtLink href={EXT.officeCustomFonts}>
                 custom fonts display as intended only on computers where they are installed
               </ExtLink>
-              , and that other computers may show the text in a default font instead. So when you
-              send a Word file typed in Kruti Dev 010, the receiving computer generally needs the
-              same font to show the intended Hindi. Before you share widely, test a PDF of the
-              document on another device, or send a Unicode copy. The installation steps are in the{' '}
+              , and that other computers may show the text in a default font instead. If you send
+              a Word file typed in the Kruti Dev 010 font, the receiving computer generally needs
+              the same font to show the intended Hindi.
+            </p>
+            <p>
+              Before you share widely, test a PDF of the document on another device, or send a
+              Unicode copy. The installation steps are in the{' '}
               <a href="#install">Windows, Mac and Word</a> section below.
             </p>
           </div>
@@ -160,13 +170,18 @@ export default function FontDownloadPageBody() {
           </h3>
           <div className="content-prose content-prose--left">
             <p>
-              Many people search for &ldquo;Kruti Dev 10&rdquo; when looking for the font named Kruti
-              Dev 010, and similar short labels are used for 11, 16 and 55. This page hosts one file
-              per version. Most file names here include the zero, such as KRDEV010.ttf, but some do
-              not, such as K24.ttf. The font name embedded in every file uses the three-digit form,
-              such as Kruti Dev 010 or Kruti Dev 024. Files labelled &ldquo;Kruti Dev 10&rdquo; on
-              other websites have not been checked against ours, so match the exact font name your
-              document already uses in Word.
+              Many people search for &ldquo;Kruti Dev 10&rdquo; when looking for the Kruti Dev 010
+              font, and similar short labels are used for 11, 16 and 55. This page hosts one file
+              per version.
+            </p>
+            <p>
+              Most file names here include the zero, such as KRDEV010.ttf, but some do not, such as
+              K24.ttf. The font name embedded in every file uses the three-digit form, such as
+              Kruti Dev 010 or Kruti Dev 024.
+            </p>
+            <p>
+              Files labelled &ldquo;Kruti Dev 10&rdquo; on other websites have not been checked
+              against ours, so match the exact font name your document already uses in Word.
             </p>
             <p>These are search labels, not a claim that separately sourced files are identical.</p>
           </div>
@@ -226,10 +241,10 @@ export default function FontDownloadPageBody() {
 
       <section className="content-block section-alt" id="all-versions">
         <div className="container">
-          <h2 className="section-heading">Kruti Dev All Font Download – Available Versions</h2>
+          <h2 className="section-heading">Kruti Dev Font Download – All Available Versions</h2>
           <div className="content-prose content-prose--left">
             <p>
-              These are all the Kruti Dev fonts you can download here: 15 files in total. The table
+              This Kruti Dev font download collection contains 15 files. The table
               shows each file name next to the font name the file declares, which is the name to look
               for in Word or Font Book.
             </p>
@@ -323,7 +338,10 @@ export default function FontDownloadPageBody() {
               For a Kruti Dev 011 font download (often searched as &ldquo;Kruti Dev 11&rdquo;), use
               the KRDEV011.ttf card. It is a separate file with its own font name, not a renamed copy
               of 010. Its internal data records a bold weight value even though its style label says
-              Regular, so compare the preview with your document. One practical difference: 011
+              Regular, so compare the preview with your document.
+            </p>
+            <p>
+              One practical difference: 011
               declares restricted embedding, and Microsoft explains that{' '}
               <ExtLink href={EXT.officeEmbed}>
                 Office cannot embed a font when its creator does not permit it
@@ -377,7 +395,7 @@ export default function FontDownloadPageBody() {
           </h3>
           <div className="content-prose content-prose--left">
             <p>
-              No. This page doesn&apos;t offer a ZIP of all fonts. Every version downloads as its own
+              No. This Kruti Dev font download page doesn&apos;t offer a ZIP of all fonts. Each version downloads as its own
               TTF file of roughly 57 to 67 KB, so you can simply download the few you need.
             </p>
             <p>
@@ -408,7 +426,10 @@ export default function FontDownloadPageBody() {
             <p>
               For the Kruti Dev 055 Marathi font download, use the KRDEV055.ttf card. The font name
               it declares is Kruti Dev 055, which some people search for as &ldquo;Kruti Dev 55
-              Marathi&rdquo;. Inside the file, its technical PostScript name mentions &ldquo;050
+              Marathi&rdquo;.
+            </p>
+            <p>
+              Inside the file, its technical PostScript name mentions &ldquo;050
               Wide&rdquo;. That detail may explain why 050 and 055 get mixed up, but it does not show
               that a separate Kruti Dev 050 file would look or behave the same.
             </p>
@@ -445,7 +466,7 @@ export default function FontDownloadPageBody() {
           </h2>
           <div className="content-prose content-prose--left">
             <p>
-              To install a Kruti Dev font on Windows 10 or 11, right-click the downloaded .ttf file
+              After a Kruti Dev font download, right-click the downloaded .ttf file on Windows 10 or 11
               and choose Install. The steps below cover Windows first, then Microsoft Word, then Mac.
             </p>
           </div>
@@ -463,7 +484,7 @@ export default function FontDownloadPageBody() {
             </p>
             <ol className="content-numbered-list">
               <li>
-                Download the version you need from the grid above. Your browser normally saves the
+                Choose the version you need in the grid above to begin your Kruti Dev font download. Your browser normally saves the
                 .ttf file in your Downloads folder.
               </li>
               <li>
@@ -487,10 +508,10 @@ export default function FontDownloadPageBody() {
           </div>
 
           <h3 className="section-subheading" id="install-word">
-            Use Kruti Dev Font in Microsoft Word
+            Use the Kruti Dev 010 Font in Microsoft Word
           </h3>
           <div className="content-prose content-prose--left">
-            <p>Once Windows lists the font, it should be available in Word.</p>
+            <p>Once Windows lists the Kruti Dev 010 font, it should be available in Word.</p>
             <ol className="content-numbered-list">
               <li>
                 If Word was open while you installed the font, close it completely and open it again.
@@ -508,7 +529,10 @@ export default function FontDownloadPageBody() {
             </ol>
             <p>
               When you share the document, the other computer generally needs the same font to
-              reproduce your Hindi. Embedding is not reliable with these files: 011 declares
+              reproduce your Hindi.
+            </p>
+            <p>
+              Embedding is not reliable with these files: 011 declares
               restricted embedding, and the other files carry non-standard embedding data. For fonts
               that cannot be embedded, Word&apos;s PDF options include{' '}
               <ExtLink href={EXT.wordPdf}>
@@ -553,14 +577,17 @@ export default function FontDownloadPageBody() {
       <section className="content-block section-dark" id="android">
         <div className="container">
           <h2 className="section-heading">
-            Kruti Dev 010 on Android: Download, Viewing &amp; Limitations
+            Kruti Dev 010 Font Download for Android Mobile: Viewing and Limits
           </h2>
           <div className="content-prose content-prose--left">
             <p>
               If you searched for a Kruti Dev 010 font download for Android mobile, you can download
               the TTF file on your phone, but downloading it does not by itself make the font
               available in your apps. Font support on Android varies with the phone maker and with
-              each app. When your goal is simply to read a Kruti Dev document on your phone,
+              each app.
+            </p>
+            <p>
+              When your goal is simply to read a Kruti Dev document on your phone,
               converting the text to Unicode is usually the more dependable route.
             </p>
           </div>
@@ -575,7 +602,10 @@ export default function FontDownloadPageBody() {
               example,{' '}
               <ExtLink href={EXT.wpsAndroid}>WPS Office&apos;s help (2023)</ExtLink> describes
               copying font files into a &ldquo;Fonts&rdquo; folder in the phone&apos;s internal
-              storage for use in WPS. We have not tested these Kruti Dev files with that method, so
+              storage for use in WPS.
+            </p>
+            <p>
+              We have not tested these Kruti Dev files with that method, so
               treat it as something to try, and check the current help pages for your app and phone.
             </p>
             <p>
@@ -616,7 +646,7 @@ export default function FontDownloadPageBody() {
           </h2>
           <div className="content-prose content-prose--left">
             <p>
-              Most Kruti Dev problems come from one of three causes: searching for the wrong name,
+              If your Kruti Dev font download or installation does not work, check three common causes: searching for the wrong name,
               the font not being applied to the text, or opening the file on a device that does not
               have the font.
             </p>
@@ -630,7 +660,7 @@ export default function FontDownloadPageBody() {
             <ul className="content-bullet-list">
               <li>Close Word completely and open it again.</li>
               <li>
-                Search for the font name (Kruti Dev 010), not the file name (KRDEV010).
+                For the Kruti Dev 010 font, search for Kruti Dev 010, not the file name KRDEV010.
               </li>
               <li>
                 Confirm the font appears under Settings &gt; Personalization &gt; Fonts. If it
@@ -654,8 +684,10 @@ export default function FontDownloadPageBody() {
             <p>
               This happens when Kruti Dev text is opened without the matching font. Kruti Dev fonts
               draw Hindi shapes over ordinary Latin keyboard characters, and none of the 15 files
-              here contains any character from the Unicode Devanagari block. So your document
-              actually stores Latin letters: the word भारत, for example, is stored as{' '}
+              here contains any character from the Unicode Devanagari block.
+            </p>
+            <p>
+              So your document actually stores Latin letters: the word भारत, for example, is stored as{' '}
               <code>Hkkjr</code>. Fix it one of two ways:
             </p>
             <ul className="content-bullet-list">
@@ -756,10 +788,12 @@ export default function FontDownloadPageBody() {
 
           <div className="content-prose content-prose--left">
             <p>
-              So a search for a &ldquo;Kruti Dev 010 font download PDF&rdquo; is usually a search for
-              the{' '}
-              <Link href="/krutidev-keyboard-layout/">keyboard chart</Link>, not the font file. If
-              you have Mangal or Nirmala UI text and need it in Kruti Dev, the{' '}
+              A keyboard chart PDF cannot replace the TTF file in a Kruti Dev 010 font download.
+              For key positions, use the{' '}
+              <Link href="/krutidev-keyboard-layout/">keyboard chart</Link> instead.
+            </p>
+            <p>
+              If you have Mangal or Nirmala UI text and need it in Kruti Dev, the{' '}
               <Link href="/mangal-to-krutidev-converter/">Mangal to Kruti Dev converter</Link> and
               the{' '}
               <Link href="/nirmala-ui-to-krutidev-converter/">
@@ -774,7 +808,7 @@ export default function FontDownloadPageBody() {
       <section className="content-block section-alt" id="faq">
         <div className="container">
           <h2 className="section-heading">
-            Frequently Asked Questions About Kruti Dev Font Downloads
+            Kruti Dev Font Download FAQs
           </h2>
           <div className="faq-accordion" style={{ maxWidth: 900, margin: '2rem auto 0' }}>
             {fontDownloadFaqs.map((faq) => (
