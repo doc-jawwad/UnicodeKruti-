@@ -272,7 +272,7 @@ export const ALL_ROUTES = [
     title: 'KrutiDev Font Download',
     priority: 0.9,
     changeFrequency: 'monthly' as const,
-    lastModified: '2026-07-27',
+    lastModified: '2026-12-07',
   },
   {
     href: '/krutidev-keyboard-layout/',
@@ -398,7 +398,7 @@ export const SITEMAP_ROUTES = [
     title: 'KrutiDev Font Download',
     priority: 0.9,
     changeFrequency: 'monthly' as const,
-    lastModified: '2026-09-10',
+    lastModified: '2026-12-07',
   },
   {
     href: '/krutidev-keyboard-layout/',
