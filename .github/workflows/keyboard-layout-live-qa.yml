@@ -55,7 +55,7 @@ jobs:
             const expectedTitle='Kruti Dev Keyboard Layout: Hindi Typing Chart & 010 PDF';
             let ready=false;
             for(let i=0;i<48;i++){
-              try{const q=await p.request.get(origin+paths[0],{headers:{'Cache-Control':'no-cache'},timeout:8000});if(q.ok()&&(await q.text()).includes('<title>'+expectedTitle+'</title>')){ready=true;break}}catch{}
+              try{const q=await p.request.get(origin+paths[0],{headers:{'Cache-Control':'no-cache'},timeout:8000});if(q.ok()&&(await q.text()).replace(/&amp;/g,'&').includes('<title>'+expectedTitle+'</title>')){ready=true;break}}catch{}
               await new Promise(r=>setTimeout(r,10000));
             }
             assert.ok(ready,'Release not yet visible on canonical live URL');
