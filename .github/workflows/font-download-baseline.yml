@@ -1,0 +1,80 @@
+name: Font download CL-025 live audit (read-only)
+on:
+  push:
+    branches: [seo/font-download-baseline-qa-20261207]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install chromium --with-deps
+      - name: Measure live font-download and actual competing internal URLs
+        run: |
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs/promises';
+          const origin='https://unicodekruti.com';
+          const paths=['/','/updesh-converter/','/krutidev-to-unicode-converter/','/krutidev-10-to-unicode-converter/','/nirmala-ui-to-krutidev-converter/','/unicode-to-krutidev-10-converter/','/mangal-to-krutidev-converter/','/font-download/','/krutidev-keyboard-layout/'];
+          const terms=['kruti dev font download','kruti dev 010 font','kruti dev font','krutidev font download','kruti dev 010 font download','kruti dev font download for ms word','kruti dev 010 font download for android mobile','kruti dev 011 font download','kruti dev 016 font download','kruti dev 055 marathi font download'];
+          const browser=await chromium.launch({headless:true});
+          const all=[];
+          try {
+            const ctx=await browser.newContext({viewport:{width:1440,height:900},permissions:['clipboard-read','clipboard-write'],acceptDownloads:true,serviceWorkers:'block'});
+            await ctx.route('**/*',r=>new URL(r.request().url()).hostname==='unicodekruti.com'?r.continue():r.abort());
+            const p=await ctx.newPage();
+            for(const path of paths){
+              const response=await p.goto(origin+path,{waitUntil:'domcontentloaded',timeout:30000});
+              assert.equal(response.status(),200,path);
+              await p.evaluate(()=>document.fonts.ready);
+              const d=await p.evaluate(({terms})=>{
+                const norm=s=>(s||'').normalize('NFC').replace(/\s+/g,' ').trim();
+                const root=document.querySelector('main')||document.body;
+                const excluded=e=>!!e.closest('nav,footer,script,style,#table-of-contents,.toc-section,#kdc-converter-app,#updesh-converter-app,.tool-wrapper,.hero-tool-row,.stats-bar,.realtime-typing-simulator,.mock-browser-window,.key-simulation-container,.scroll-catalog-outer,.kdc-related-tools-mount,.kdc-history-section,.font-pack__grid,.font-card,textarea,button');
+                const tag='h1,h2,h3,h4,p,li,summary,dt,dd,td,th,figcaption,blockquote,cite';
+                const all=[...root.querySelectorAll(tag)].filter(e=>!excluded(e)&&!(e.closest('#download-collection')&&!e.matches('.font-pack__heading,.font-pack__intro'))&&!e.matches('.screen-reader-text'));
+                const segments=all.map(e=>{const c=e.cloneNode(true);c.querySelectorAll(tag+',button,textarea,nav,script,style,svg').forEach(x=>x.remove());return {tag:e.tagName,section:e.closest('section')?.id||'',text:norm(c.textContent)}}).filter(x=>x.text);
+                const words=segments.reduce((n,s)=>n+(s.text.match(/[\p{L}\p{M}\p{N}]+(?:['_’][\p{L}\p{M}\p{N}]+)*/gu)||[]).length,0);
+                const counts=terms.map(term=>{const rx=new RegExp('(?<![\\p{L}\\p{M}\\p{N}])'+term+'(?![\\p{L}\\p{M}\\p{N}])','giu');const hits=segments.map(s=>({...s,count:(s.text.match(rx)||[]).length})).filter(s=>s.count);const count=hits.reduce((n,s)=>n+s.count,0);return {term,count,density:100*count/words,locations:hits.map(s=>[s.tag,s.section,s.count])}});
+                const paras=[...root.querySelectorAll('p')].filter(e=>!excluded(e)&&!(e.closest('#download-collection')&&!e.matches('.font-pack__intro'))&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0).map(e=>{const r=document.createRange();r.selectNodeContents(e);return {lines:new Set([...r.getClientRects()].filter(x=>x.width>0&&x.height>0).map(x=>Math.round(x.top/3)*3)).size,text:norm(e.textContent).slice(0,220),section:e.closest('section')?.id||''}});
+                const links=[...root.querySelectorAll('a[href]')].map(e=>({text:norm(e.textContent),href:e.href}));
+                const schemas=[...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(e=>{try{const j=JSON.parse(e.textContent);return j['@graph']??[j]}catch{return []}});
+                return {title:document.title,description:document.querySelector('meta[name=description]')?.content,canonical:document.querySelector('link[rel=canonical]')?.href,h1:[...root.querySelectorAll('h1')].map(e=>norm(e.textContent)),headings:segments.filter(s=>/^H[1-4]$/.test(s.tag)),words,counts,paras,long:paras.filter(x=>x.lines>3),segments,updeshCopy:segments.filter(s=>/updesh?|upds|up government|uttar pradesh/i.test(s.text)),links:links.filter(x=>x.href.startsWith(location.origin)),schemaTypes:schemas.map(s=>s['@type']),faqSchema:schemas.filter(s=>s['@type']==='FAQPage').flatMap(s=>s.mainEntity||[]),faqVisible:[...root.querySelectorAll('#faq details,#faq-main details')].map(e=>({q:norm(e.querySelector('summary')?.textContent),a:norm(e.querySelector('.faq-content')?.textContent||e.querySelector('[itemprop=text]')?.textContent||e.querySelector('p')?.textContent)})),brokenToc:[...root.querySelectorAll('#table-of-contents a[href^="#"]')].map(e=>e.hash).filter(h=>!document.getElementById(h.slice(1))),overflow:document.documentElement.scrollWidth>innerWidth+2};
+              },{terms});
+              all.push({path,status:response.status(),...d});
+              console.log('PAGE_AUDIT',JSON.stringify({path,title:d.title,h1:d.h1,canonical:d.canonical,words:d.words,downloadCopy:d.segments.filter(s=>/font download|download.*font|install.*font/i.test(s.text)).slice(0,path==='/font-download/'?0:12),downloadLinks:d.links.filter(l=>l.href.includes('/font-download/')),counts:d.counts.map(({term,count,density})=>({term,count,density})),longCount:d.long.length,overflow:d.overflow}));
+              if(path==='/font-download/'){
+                console.log('FONT_LAYOUT',JSON.stringify({paragraphs:d.paras.length,long:d.long,brokenToc:d.brokenToc,schemaTypes:d.schemaTypes,faqVisible:d.faqVisible.length,faqSchema:d.faqSchema.length,faqMismatches:d.faqSchema.filter(f=>!d.faqVisible.some(v=>v.q===f.name&&v.a===f.acceptedAnswer?.text)).map(f=>f.name)}));
+              }
+            }
+            await fs.writeFile('font-live-copy.json',JSON.stringify(all,null,2));
+            for(const width of [1440,390]){
+              await p.setViewportSize({width,height:900});
+              const response=await p.goto(origin+'/font-download/',{waitUntil:'domcontentloaded'});
+              assert.equal(response.status(),200);
+              await p.evaluate(()=>document.fonts.ready);
+              const check=await p.evaluate(()=>({h1:document.querySelectorAll('main h1').length,overflow:document.documentElement.scrollWidth>innerWidth+2,links:[...document.querySelectorAll('#download-collection a[href]')].map(e=>({href:e.getAttribute('href'),text:e.textContent.trim()})),buttons:[...document.querySelectorAll('#download-collection button')].map(e=>({label:e.getAttribute('aria-label'),text:e.textContent.trim()})),faq:document.querySelectorAll('#faq details').length}));
+              console.log('FONT_UI',width,JSON.stringify(check));
+              await p.screenshot({path:'font-'+width+'.png',fullPage:true});
+            }
+            await ctx.close();
+          } finally {await browser.close();}
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: font-readonly-baseline
+          path: |
+            font-live-copy.json
+            font-*.png
+          retention-days: 7
