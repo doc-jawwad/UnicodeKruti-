@@ -55,7 +55,6 @@ export default function UpdeshConverterPage() {
 
             <p
               id="tldr-block"
-              itemProp="speakable"
               role="note"
               aria-label="Quick summary"
               className="hero-subtitle"
@@ -90,9 +89,7 @@ export default function UpdeshConverterPage() {
                 <polyline points="22 4 12 14.01 9 11.01" />
               </svg>
               <strong className="verification-banner__title">
-                Verified by{' '}
-                <Link href="/about-us/">Akshay Verma</Link>, Software Developer
-                and Hindi Typing Expert.
+                Supported mapping and test evidence
               </strong>
             </div>
             <p className="verification-banner__text">
@@ -204,7 +201,7 @@ export default function UpdeshConverterPage() {
 <tr><td>Input</td><td>Supported legacy text or Unicode Hindi; TXT and selectable PDF</td></tr>
 <tr><td>Output</td><td>Unicode Devanagari or supported legacy character sequence</td></tr>
 <tr><td>Processing</td><td>Conversion in the browser</td></tr>
-<tr><td>Cost</td><td>Free; no account required</td></tr></tbody></table></div><div className="content-prose content-prose--left"><p>Verified by <Link href="/about-us/">Akshay Verma</Link>, Software Developer and Hindi Typing Expert.</p></div>
+<tr><td>Cost</td><td>Free; no account required</td></tr></tbody></table></div><div className="content-prose content-prose--left"><p>Check important output against the original document. Regression tests cover supported sequences, not every possible document.</p></div>
         </div>
       </section>
 
@@ -368,7 +365,7 @@ export default function UpdeshConverterPage() {
         </div>
       </section>
 
-      <section className="content-block section-dark" id="key-takeaways"><div className="container"><aside id="key-takeaways-block" aria-label="Key takeaways" className="glass-card glass-card--lg"><h2 className="section-heading">Key Takeaways</h2><p>This Updesh font converter supports both directions using the site's KrutiDev 010 mapping. Check the source font, test a small sample and review the result before using it.</p><ul className="quick-answer-list quick-answer-list--stacked"><li>Use a Unicode-capable font for Unicode output or KrutiDev 010 for supported legacy output.</li><li>Keep a copy of the original when mixed-language text, punctuation or unusual shaping is involved.</li><li>Recent conversion snippets stay in page memory; external sharing is optional.</li></ul><p>Verified by <Link href="/about-us/">Akshay Verma</Link>, Software Developer and Hindi Typing Expert.</p></aside></div></section>
+      <section className="content-block section-dark" id="key-takeaways"><div className="container"><aside id="key-takeaways-block" aria-label="Key takeaways" className="glass-card glass-card--lg"><h2 className="section-heading">Key Takeaways</h2><p>This Updesh font converter supports both directions using the site's KrutiDev 010 mapping. Check the source font, test a small sample and review the result before using it.</p><ul className="quick-answer-list quick-answer-list--stacked"><li>Use a Unicode-capable font for Unicode output or KrutiDev 010 for supported legacy output.</li><li>Keep a copy of the original when mixed-language text, punctuation or unusual shaping is involved.</li><li>Recent conversion snippets stay in page memory; external sharing is optional.</li></ul><p>Keep the original text and review important output before use.</p></aside></div></section>
 
       <section className="content-block section-dark" id="related-resources">
         <div className="container">

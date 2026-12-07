@@ -1,4 +1,4 @@
-// Isolated Updesh draft. Existing author attribution preserved pending issue #43; do not publish this draft until resolved.
+// Updesh converter: neutral site attribution; supported tool and visible content only.
 export const updeshJsonLdSchemas = {
   "@context": "https://schema.org",
   "@graph": [
@@ -10,11 +10,14 @@ export const updeshJsonLdSchemas = {
       "description": "Convert Updesh or Updes-labelled Hindi text using the KrutiDev 010 mapping. Switch between legacy text and Unicode, check the output, copy or download.",
       "inLanguage": "en-IN",
       "isPartOf": {
-        "@id": "https://unicodekruti.com/#website"
-      }
+        "@type": "WebSite",
+        "name": "UnicodeKruti",
+        "url": "https://unicodekruti.com/"
+      },
+      "dateModified": "2026-12-07"
     },
     {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "@id": "https://unicodekruti.com/updesh-converter/#webapp",
       "name": "Updesh Font Converter",
       "alternateName": [
@@ -30,11 +33,10 @@ export const updeshJsonLdSchemas = {
         "priceCurrency": "INR"
       },
       "description": "Convert Updesh or Updes-labelled Hindi text using the KrutiDev 010 mapping. Switch between legacy text and Unicode, check the output, copy or download.",
-      "author": {
-        "@type": "Person",
-        "name": "Akshay Verma",
-        "jobTitle": "Software Developer and Hindi Typing Expert",
-        "url": "https://unicodekruti.com/about-us/"
+      "publisher": {
+        "@type": "Organization",
+        "name": "UnicodeKruti",
+        "url": "https://unicodekruti.com/"
       }
     },
     {
@@ -144,30 +146,6 @@ export const updeshJsonLdSchemas = {
           }
         }
       ]
-    },
-    {
-      "@type": "Article",
-      "headline": "Updesh Font Converter – Updesh to Unicode and Back",
-      "description": "Convert Updesh or Updes-labelled Hindi text using the KrutiDev 010 mapping. Switch between legacy text and Unicode, check the output, copy or download.",
-      "url": "https://unicodekruti.com/updesh-converter/",
-      "inLanguage": "en-IN",
-      "datePublished": "2026-09-03",
-      "dateModified": "2026-09-03",
-      "author": {
-        "@type": "Person",
-        "name": "Akshay Verma",
-        "jobTitle": "Software Developer and Hindi Typing Expert",
-        "url": "https://unicodekruti.com/about-us/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "UnicodeKruti",
-        "url": "https://unicodekruti.com",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://unicodekruti.com/images/logo.webp"
-        }
-      }
     },
     {
       "@type": "BreadcrumbList",
