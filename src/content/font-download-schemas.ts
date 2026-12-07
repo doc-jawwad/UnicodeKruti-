@@ -14,7 +14,7 @@ const FAQ_HI_ID = `${PAGE_URL}#faq-hi`;
 
 const PAGE_NAME = 'Kruti Dev Font Download: 010, 011, 016 & 055 Hindi TTF';
 const PAGE_DESCRIPTION =
-  'Download Kruti Dev 010, 011, 016 & 055 Hindi TTFs. Preview 15 fonts, select your version, and follow simple Windows and MS Word installation steps.';
+  'Kruti Dev font download for MS Word: choose the Kruti Dev 010 font or another of 15 Hindi TTFs. Preview files and check Windows, Mac and Android guidance.';
 
 /**
  * /font-download — Organisation / WebSite / WebPage / BreadcrumbList + FAQPage
