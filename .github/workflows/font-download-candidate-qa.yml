@@ -1,4 +1,4 @@
-name: Font download candidate preflight (local only)
+name: Font download production closure (read only)
 on:
   push:
     branches: [seo/font-download-candidate-qa-20261207]
@@ -17,28 +17,25 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - name: Build candidate static export
-        run: bash scripts/build-cloudflare.sh
       - run: npx playwright install chromium --with-deps
-      - name: Measure local candidate editorial and structure
+      - name: Verify published font-download page
         run: |
-          CLOUDFLARE_SEND_METRICS=false npx --yes wrangler@4.171.0 dev --local --ip 127.0.0.1 --port 4173 --config wrangler.recovery.jsonc >/tmp/font-wrangler.log 2>&1 &
-          trap 'kill $(jobs -p) 2>/dev/null || true' EXIT
-          for i in $(seq 1 90); do if curl -fsS --max-time 2 http://127.0.0.1:4173/sitemap.xml >/dev/null; then break; fi; sleep 2; done
-          curl -fsS --max-time 10 http://127.0.0.1:4173/sitemap.xml >/dev/null || { tail -n 80 /tmp/font-wrangler.log; exit 1; }
           node --input-type=module <<'JS'
           import {chromium} from 'playwright';
           import assert from 'node:assert/strict';
           import fs from 'node:fs/promises';
-          const origin='http://127.0.0.1:4173';
+          const origin='https://unicodekruti.com';
           const paths=['/font-download/'];
-          const terms=['kruti dev font download','kruti dev 010 font','kruti dev font','krutidev font download','kruti dev 010 font download','kruti dev font download for ms word','kruti dev 010 font download for android mobile','kruti dev 011 font download','kruti dev 016 font download','kruti dev 055 marathi font download'];
+          const terms=['kruti dev font download','kruti dev 010 font','kruti dev font','krutidev font download','kruti dev 010 font download','kruti dev font download for ms word','kruti dev 010 font download for android mobile','kruti dev 011 font download','kruti dev 016 font download','kruti dev 055 marathi font download','kruti dev 010 font download for mobile'];
           const browser=await chromium.launch({headless:true});
           const all=[];
           try {
             const ctx=await browser.newContext({viewport:{width:1440,height:900},permissions:['clipboard-read','clipboard-write'],acceptDownloads:true,serviceWorkers:'block'});
-            await ctx.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
+            await ctx.route('**/*',r=>new URL(r.request().url()).hostname==='unicodekruti.com'?r.continue():r.abort());
             const p=await ctx.newPage();
+            // Bounded freshness check; do not accept an older cached release.
+            const expectedDescription='Kruti Dev font download for MS Word: choose the Kruti Dev 010 font or another of 15 Hindi TTFs. Preview files and check Windows, Mac and Android guidance.';
+            for(let i=0;i<30;i++){const res=await p.goto(origin+'/font-download/',{waitUntil:'domcontentloaded'});if(res.status()===200&&await p.locator('meta[name=description]').getAttribute('content')===expectedDescription&&await p.locator('main').innerText().then(s=>s.includes('a Kruti Dev 010 font download for mobile may not be')))break;await new Promise(r=>setTimeout(r,5000));}
             for(const path of paths){
               const response=await p.goto(origin+path,{waitUntil:'domcontentloaded',timeout:30000});
               assert.equal(response.status(),200,path);
@@ -95,13 +92,32 @@ jobs:
               assert.deepEqual(check.links.filter(l=>l.href?.startsWith('/fonts/')).map(l=>l.href).sort(),expected);
               await p.screenshot({path:'font-'+width+'.png',fullPage:true});
             }
+            const pageUrl=origin+'/font-download/';
+            const response=await p.goto(pageUrl,{waitUntil:'domcontentloaded'});
+            const heads=await p.evaluate(()=>({robots:document.querySelector('meta[name=robots]')?.content||'',googlebot:document.querySelector('meta[name=googlebot]')?.content||'',og:Object.fromEntries([...document.querySelectorAll('meta[property^="og:"]')].map(e=>[e.getAttribute('property'),e.content])),twitter:Object.fromEntries([...document.querySelectorAll('meta[name^="twitter:"]')].map(e=>[e.name,e.content])),schemas:[...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(e=>{const j=JSON.parse(e.textContent);return j['@graph']??(Array.isArray(j)?j:[j])}).map(s=>({type:s['@type'],id:s['@id']}))}));
+            assert.ok(!/noindex|nosnippet/i.test([heads.robots,heads.googlebot,response.headers()['x-robots-tag']||''].join(' ')));
+            assert.equal(heads.og['og:url'],pageUrl);assert.equal(heads.og['og:title'],d.title);assert.equal(heads.og['og:description'],d.description);assert.ok(heads.og['og:image']);assert.ok(heads.twitter['twitter:image:alt']);
+            const image=await p.request.get(heads.og['og:image']);assert.equal(image.status(),200);assert.ok((image.headers()['content-type']||'').startsWith('image/'));
+            const robots=await p.request.get(origin+'/robots.txt');assert.equal(robots.status(),200);const rt=await robots.text();assert.ok(!/Disallow:\s*\/font-download(?:\/|\s|$)/i.test(rt));assert.ok(rt.includes(origin+'/sitemap.xml'));
+            const sitemap=await p.request.get(origin+'/sitemap.xml');assert.equal(sitemap.status(),200);const xml=await sitemap.text();const block=(xml.match(/<url>[\s\S]*?<\/url>/g)||[]).find(x=>x.includes('<loc>'+pageUrl+'</loc>'));assert.ok(block&&block.includes('2026-12-07'));
+            console.log('LIVE_HEAD_SITEMAP',JSON.stringify({heads,robots:rt,sitemapEntry:block,imageStatus:image.status(),xRobots:response.headers()['x-robots-tag']||null}));
+            const inbound=[],outbound=[];
+            const sources=['/','/updesh-converter/','/krutidev-10-to-unicode-converter/','/nirmala-ui-to-krutidev-converter/','/unicode-to-krutidev-10-converter/','/mangal-to-krutidev-converter/','/krutidev-keyboard-layout/'];
+            for(const path of sources){const res=await p.goto(origin+path,{waitUntil:'domcontentloaded'});assert.equal(res.status(),200);const links=await p.evaluate(url=>[...document.querySelectorAll('main a[href]')].filter(a=>a.href===url).map(a=>a.textContent.trim()),pageUrl);assert.ok(links.length,path+' inbound');inbound.push({source:origin+path,target:pageUrl,anchors:links,status:200});}
+            for(const l of d.links.filter(x=>{const u=new URL(x.href);return u.origin===origin&&u.pathname!== '/font-download/'&&!u.pathname.startsWith('/fonts/')&&x.text.trim()})){const res=await p.request.get(l.href);assert.equal(res.status(),200,l.href);outbound.push({source:pageUrl,target:l.href,anchor:l.text,status:res.status()});}
+            assert.ok(outbound.length);console.log('LIVE_LINKS',JSON.stringify({inbound,outbound}));
+            await p.goto(pageUrl,{waitUntil:'networkidle'});const faq=p.locator('#faq details').first();await faq.locator('summary').click();assert.ok(await faq.evaluate(e=>e.open));await faq.locator('summary').click();assert.ok(!(await faq.evaluate(e=>e.open)));
+            // Representative existing download interaction; temporary browser file only, no upload or redistribution.
+            const downloadLink=p.locator('#download-collection a[href="/fonts/KRDEV010.ttf"]');
+            const [download]=await Promise.all([p.waitForEvent('download',{timeout:15000}),downloadLink.click()]);assert.equal(download.suggestedFilename(),'KRDEV010.ttf');assert.equal(await download.failure(),null);const bytes=await fs.readFile(await download.path());assert.ok(bytes.length>1000);assert.equal(bytes.readUInt32BE(0),0x00010000);await download.delete();console.log('LIVE_DOWNLOAD',JSON.stringify({name:'KRDEV010.ttf',bytes:bytes.length,ttfHeader:true,success:true,faqToggle:true,analyticsExternalRequestsBlocked:true}));
+            console.log('LIVE_BANK_TERMS',JSON.stringify(d.counts.filter(x=>['kruti dev font download','kruti dev 010 font','kruti dev font download for ms word','kruti dev 010 font download for android mobile','kruti dev 010 font download for mobile'].includes(x.term))));
             await ctx.close();
           } finally {await browser.close();}
           JS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: font-candidate-preflight
+          name: font-production-closure
           path: |
             font-candidate-copy.json
             font-*.png
