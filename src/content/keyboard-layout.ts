@@ -8,12 +8,12 @@ export const KEYBOARD_LAYOUT_PATH = '/krutidev-keyboard-layout';
 export const KEYBOARD_PDF_PATH = '/downloads/kruti-dev-010-keyboard-layout-a4.pdf';
 
 export const keyboardLayoutMeta = {
-  title: 'Kruti Dev Keyboard: Interactive Hindi Typing Chart & Free PDF',
+  title: 'Kruti Dev Keyboard Layout: Hindi Typing Chart & 010 PDF',
   description:
-    'Explore the Kruti Dev 010 keyboard layout with an interactive Hindi typing chart. Find Normal & Shift keys, search Hindi characters, and download a free A4 PDF.',
+    'Use the Kruti Dev Hindi typing chart to find Normal and Shift keys, search Hindi characters, and download the free Kruti Dev 010 keyboard PDF for A4 printing.',
   h1: 'Kruti Dev Keyboard Layout — Hindi Typing Chart & Free PDF',
   breadcrumbLabel: 'Kruti Dev Keyboard Layout',
-  tldr: 'If you type Hindi in Kruti Dev 010, you press ordinary English keys and the font draws Hindi letters. This guide shows which key gives which character on the Kruti Dev keyboard, with Normal and Shift keys, matras and half letters.',
+  tldr: 'Use this Kruti Dev keyboard layout to find Normal and Shift keys, matras and half letters. Search for a Hindi character or download the printable A4 chart. The map is decoder-derived; physical typing in Word has not yet been verified.',
   /**
    * Draft / preview content dates (ISO). PDF footer generation label stays in
    * `MAPPING_META.generated` / `generatedLabel` (real PDF build date — do not invent).
@@ -21,15 +21,15 @@ export const keyboardLayoutMeta = {
    * `dateModified` to the actual release calendar dates — do not invent a ship date here.
    */
   datePublished: '2026-10-19',
-  dateModified: '2026-10-19',
+  dateModified: '2026-12-07',
 } as const;
 
 export type KeyboardFaq = { question: string; answer: string };
 
 export const keyboardLayoutFaqs: KeyboardFaq[] = [
   {
-    question: 'How do I download and print the PDF?',
-    answer: 'Use the download button in the PDF section, and print the chart on A4.',
+    question: 'Where can I download the Kruti Dev 010 keyboard PDF?',
+    answer: 'Use Download PDF in the PDF section and print the chart on A4. It shows the Normal and Shift layers; it does not install a font or keyboard software.',
   },
   {
     question: 'Which key types ि?',
@@ -47,9 +47,9 @@ export const keyboardLayoutFaqs: KeyboardFaq[] = [
       'Do not assume so. CPCT lists Remington (Gail) and InScript in Unicode, while Kruti Dev 010 is a legacy font.',
   },
   {
-    question: 'Can I view the chart on my phone?',
+    question: 'Can I use the KrutiDev keyboard chart on my phone?',
     answer:
-      "The key tables are ordinary page text, so you can read them on a phone and use your browser's Find in page.",
+      "Yes. The Kruti Dev keyboard layout tables are ordinary page text, so you can read them on a phone and use Find in page or the Hindi character search.",
   },
   {
     question: 'Do I need the font installed?',

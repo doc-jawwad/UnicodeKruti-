@@ -279,7 +279,7 @@ export const ALL_ROUTES = [
     title: 'Kruti Dev Keyboard Layout',
     priority: 0.8,
     changeFrequency: 'monthly' as const,
-    lastModified: '2026-10-19',
+    lastModified: '2026-12-07',
   },
   {
     href: '/about-us/',
@@ -405,7 +405,7 @@ export const SITEMAP_ROUTES = [
     title: 'Kruti Dev Keyboard Layout',
     priority: 0.8,
     changeFrequency: 'monthly' as const,
-    lastModified: '2026-10-19',
+    lastModified: '2026-12-07',
   },
   {
     href: '/about-us',
