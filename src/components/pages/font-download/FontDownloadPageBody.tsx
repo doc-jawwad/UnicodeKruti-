@@ -90,8 +90,8 @@ export default function FontDownloadPageBody() {
           </h3>
           <div className="content-prose content-prose--left">
             <p>
-              Every card shows a short sample phrase set in that font, so you can compare letter
-              shapes with your document before you download anything. In our check of all 15 font
+              Before starting your Kruti Dev font download, compare the sample phrase on each card with
+              your document. In our check of all 15 font
               files, each one displayed the sample as नमस्ते भारत.
             </p>
             <p>
@@ -518,9 +518,9 @@ export default function FontDownloadPageBody() {
               </li>
               <li>Select your text, or place the cursor where you want to type.</li>
               <li>
-                On the <strong>Home</strong> tab, click the Font box and type the font name, for
-                example Kruti Dev 010. Use the font name from the version table, not the file name
-                such as KRDEV010.
+                On the <strong>Home</strong> tab, click the Font box and select the Kruti Dev 010 font or
+                the version you installed. Use the font name from the version table, not the file
+                name such as KRDEV010.
               </li>
               <li>
                 Start typing. Kruti Dev uses its own key positions, so the keys you press will not
@@ -547,7 +547,7 @@ export default function FontDownloadPageBody() {
           </h3>
           <div className="content-prose content-prose--left">
             <p>
-              On a Mac, you install fonts with Font Book, following{' '}
+              For a Kruti Dev font download on Mac, install the TTF file with Font Book, following{' '}
               <ExtLink href={EXT.appleFontBook}>Apple&apos;s instructions</ExtLink>.
             </p>
             <ol className="content-numbered-list">
@@ -587,8 +587,8 @@ export default function FontDownloadPageBody() {
               each app.
             </p>
             <p>
-              When your goal is simply to read a Kruti Dev document on your phone,
-              converting the text to Unicode is usually the more dependable route.
+              If you only need to read a document, a Kruti Dev 010 font download for mobile may not be
+              necessary. Converting the text to Unicode is usually more dependable.
             </p>
           </div>
 
@@ -716,9 +716,9 @@ export default function FontDownloadPageBody() {
                 that version.
               </li>
               <li>
-                <strong>Windows reports a problem with the file.</strong> The download may be
-                incomplete, for example after an interrupted connection. Download the file again from
-                this page and retry.
+                <strong>Windows reports a problem with the file.</strong> A Kruti Dev font download may be
+                incomplete after an interrupted connection. Download the file again from this page
+                and retry.
               </li>
               <li>
                 <strong>Windows indicates the font is already installed.</strong> First check which

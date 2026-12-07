@@ -79,6 +79,9 @@ jobs:
             const primary=d.counts.find(x=>x.term==='kruti dev font download'),secondary=d.counts.find(x=>x.term==='kruti dev 010 font');
             const target={primary:{...primary,min:Math.ceil(d.words*5/1000),max:Math.floor(d.words*8/1000),pass:primary.density>=0.5&&primary.density<=0.8},secondary:{...secondary,min:Math.ceil(d.words*4/1000),max:Math.floor(d.words*5/1000),pass:secondary.density>=0.4&&secondary.density<=0.5},longParagraphs:d.long.length,placement:placements.map(exact),twitter};
             console.log('FONT_EDITORIAL_RESULT',JSON.stringify(target));
+            assert.ok(target.primary.pass,'Primary density outside CL-030 range');
+            assert.ok(target.secondary.pass,'Secondary density outside CL-030 range');
+            assert.equal(target.longParagraphs,0,'Desktop paragraph layout regression');
             console.log('STRUCTURAL_CHECKS_PASS',JSON.stringify({origin,title:d.title,canonical:d.canonical,faqCount:d.faqVisible.length,brokenToc:d.brokenToc.length}));
             for(const width of [1440,390]){
               await p.setViewportSize({width,height:900});
