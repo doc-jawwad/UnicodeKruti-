@@ -1,0 +1,147 @@
+name: Keyboard layout production G5 verification (read only)
+on:
+  push:
+    branches: [seo/keyboard-layout-final-live-qa-20261207]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Verify unchanged protected source and assets
+        run: |
+          git fetch --no-tags --depth=1 origin 88d56d7fd1d25a135e0826a66777fb7b5af8e2b1
+          git diff --exit-code FETCH_HEAD HEAD -- src/lib/keyboard-map.ts src/lib/converter src/lib/keyboard.ts src/components/pages/keyboard-layout/KeyboardWidget.tsx src/components/pages/keyboard-layout/KeySearch.tsx src/components/pages/keyboard-layout/KeyTables.tsx src/components/pages/keyboard-layout/keyboard-layout.css public/downloads/kruti-dev-010-keyboard-layout-a4.pdf scripts/build-keyboard-pdf.ts scripts/keyboard-pdf public/fonts
+          sha256sum public/downloads/kruti-dev-010-keyboard-layout-a4.pdf
+      - run: npm run test:keyboard
+      - run: npx tsx scripts/keyboard-detail-placement.test.ts
+      - name: New editorial mapping claim fixtures
+        run: npx tsx -e "import assert from 'node:assert/strict'; import {convertText} from './src/lib/converter/engine'; for(const [s,t] of [['-','.'],['A','।'],['a','ं'],['¡','ँ']]) assert.equal(convertText(s,'kd-to-uni'),t); console.log('PASS four decoder claim fixtures')"
+      - run: npx playwright install chromium --with-deps
+      - name: Verify actual deployed page
+        run: |
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import fs from 'node:fs/promises';
+          import assert from 'node:assert/strict';
+          const origin='https://unicodekruti.com';
+          const paths=['/krutidev-keyboard-layout/'];
+          const terms=['kruti dev keyboard','kruti dev keyboard layout','kruti dev hindi typing chart','krutidev keyboard chart','kruti dev 010 keyboard layout','kruti dev keyboard layout pdf','kruti dev 010 keyboard pdf','hindi typing chart kruti dev','kruti dev chart','kruti dev typing chart','krutidev hindi typing chart','kruti dev hindi typing code chart','full stop in kruti dev 010','chandra bindu in kruti dev','kruti dev shortcut key chart pdf','kruti dev keyboard chart','kruti dev keyboard pdf','kruti dev font chart pdf','krutidev typing chart','kruti dev 010 keyboard chart','kruti dev 010 keyboard layout chart','kruti dev hindi typing keyboard','krutidev keyboard','kruti dev 010 keyboard','kruti dev code chart','hindi typing shortcut key a to z'];
+          const b=await chromium.launch({headless:true});const ctx=await b.newContext({viewport:{width:1440,height:900},serviceWorkers:'block',acceptDownloads:true,permissions:['clipboard-read','clipboard-write']});
+          await ctx.route('**/*',r=>{const u=new URL(r.request().url());return u.origin===origin?r.continue():r.abort()});
+          const p=await ctx.newPage(),all=[];
+          const capture=async()=>p.evaluate(({terms})=>{
+            const norm=s=>(s||'').normalize('NFC').replace(/\s+/g,' ').trim();
+            const root=document.querySelector('main')||document.body;
+            const excluded=e=>!!e.closest('nav,footer,script,style,.toc-section,#table-of-contents,button,textarea,input,select,#keyboard-chart,#key-search,.tool-wrapper,.hero-tool-row,.stats-bar,#kdc-converter-app,#updesh-converter-app,.font-pack__grid,.font-card,.kbd-hero__actions,.kbd-sources');
+            const tag='h1,h2,h3,h4,p,li,summary,dt,dd,td,th,figcaption,blockquote,cite';
+            const all=[...root.querySelectorAll(tag)].filter(e=>!excluded(e)&&!e.matches('.screen-reader-text'));
+            const segments=all.map(e=>{const c=e.cloneNode(true);c.querySelectorAll(tag+',button,textarea,nav,script,style,svg').forEach(x=>x.remove());return {tag:e.tagName,section:e.closest('section')?.id||'',text:norm(c.textContent)}}).filter(x=>x.text);
+            const words=segments.reduce((n,s)=>n+(s.text.match(/[\p{L}\p{M}\p{N}]+(?:['_’][\p{L}\p{M}\p{N}]+)*/gu)||[]).length,0);
+            const counts=terms.map(term=>{const rx=new RegExp('(?<![\\p{L}\\p{M}\\p{N}])'+term+'(?![\\p{L}\\p{M}\\p{N}])','giu');const hits=segments.map(s=>({...s,count:(s.text.match(rx)||[]).length})).filter(s=>s.count);const count=hits.reduce((n,s)=>n+s.count,0);return {term,count,density:100*count/words,locations:hits.map(s=>[s.tag,s.section,s.count])}});
+            const paragraphs=[...root.querySelectorAll('p')].filter(e=>!excluded(e)&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0).map(e=>{const r=document.createRange();r.selectNodeContents(e);return {lines:new Set([...r.getClientRects()].filter(x=>x.width>0&&x.height>0).map(x=>Math.round(x.top/3)*3)).size,text:norm(e.textContent),section:e.closest('section')?.id||''}});
+            return {title:document.title,description:document.querySelector('meta[name=description]')?.content,canonical:document.querySelector('link[rel=canonical]')?.href,h1:[...root.querySelectorAll('h1')].map(e=>norm(e.textContent)),headings:segments.filter(s=>/^H[1-4]$/.test(s.tag)),words,counts,paragraphs,long:paragraphs.filter(x=>x.lines>3),segments,links:[...root.querySelectorAll('a[href]')].map(e=>({anchor:norm(e.textContent),url:e.href})),intro:norm(document.querySelector('#tldr-block')?.textContent),ending:norm(document.querySelector('#related-tools .content-prose p:nth-of-type(2)')?.textContent),overflow:document.documentElement.scrollWidth>innerWidth+2,faq:[...root.querySelectorAll('#faq details')].map(e=>({q:norm(e.querySelector('summary')?.textContent),a:norm(e.querySelector('.faq-content')?.textContent)})),schema:[...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(e=>{try{const j=JSON.parse(e.textContent);return j['@graph']??(Array.isArray(j)?j:[j])}catch{return []}}).map(s=>({type:s['@type'],id:s['@id']}))};
+          },{terms});
+          try{
+            const expectedTitle='Kruti Dev Keyboard Layout: Hindi Typing Chart & 010 PDF';
+            let ready=false;
+            for(let i=0;i<48;i++){
+              try{const q=await p.request.get(origin+paths[0],{headers:{'Cache-Control':'no-cache'},timeout:8000});if(q.ok()&&(await q.text()).includes('name="twitter:image:alt"')&&(await q.text()).replace(/&amp;/g,'&').includes('<title>'+expectedTitle+'</title>')){ready=true;break}}catch{}
+              await new Promise(r=>setTimeout(r,10000));
+            }
+            assert.ok(ready,'Release not yet visible on canonical live URL');
+            for(const path of paths){try{const res=await p.goto(origin+path,{waitUntil:'domcontentloaded',timeout:25000});await p.evaluate(()=>document.fonts.ready);const d=await capture();all.push({path,status:res.status(),...d});console.log('LIVE_PAGE',JSON.stringify({path,status:res.status(),title:d.title,description:d.description,canonical:d.canonical,words:d.words,counts:d.counts.map(({term,count,density})=>({term,count,density})),headings:d.headings,paragraphs:d.paragraphs.length,long:d.long,links:d.links.filter(x=>x.url.includes('/krutidev-keyboard-layout/')),faq:d.faq,schema:d.schema,intro:d.intro,ending:d.ending}));if(path===paths[0]){await p.screenshot({path:'keyboard-live-desktop.png',fullPage:true});console.log('KEYBOARD_COPY',JSON.stringify(d.segments));await p.setViewportSize({width:390,height:900});await p.reload({waitUntil:'domcontentloaded'});await p.evaluate(()=>document.fonts.ready);console.log('MOBILE_LAYOUT',JSON.stringify({overflow:await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2)}));await p.screenshot({path:'keyboard-live-mobile.png',fullPage:true});await p.setViewportSize({width:1440,height:900});}}catch(e){console.log('LIVE_PAGE_ERROR',path,String(e).slice(0,200));}}
+            const pdf=await p.request.get(origin+'/downloads/kruti-dev-010-keyboard-layout-a4.pdf');const bytes=await pdf.body();console.log('PDF_HTTP',JSON.stringify({status:pdf.status(),bytes:bytes.length,pdf:bytes.subarray(0,5).toString()==='%PDF-'}));
+            const d=all[0];assert.equal(d.status,200);assert.equal(d.canonical,'https://unicodekruti.com/krutidev-keyboard-layout/');assert.equal(d.h1.length,1);assert.equal(d.faq.length,7);assert.equal(pdf.status(),200);assert.ok(bytes.subarray(0,5).toString()==='%PDF-');
+            const primary=d.counts.find(x=>x.term==='kruti dev keyboard'),secondary=d.counts.find(x=>x.term==='kruti dev keyboard layout');
+            const exact=s=>(s.match(/(?<![\p{L}\p{M}\p{N}])kruti dev keyboard(?![\p{L}\p{M}\p{N}])/giu)||[]).length;
+            const result={primary,secondary,words:d.words,primaryPass:primary.density>=0.5&&primary.density<=0.8,secondaryPass:secondary.density>=0.4&&secondary.density<=0.5,placements:[exact(d.intro),exact(d.ending)],paragraphs:d.paragraphs.length,overlong:d.long};
+            console.log('DRAFT_EDITORIAL',JSON.stringify(result));
+            await fs.writeFile('keyboard-live-audit.json',JSON.stringify({all,editorial:result},null,2));
+            assert.ok(result.primaryPass&&result.secondaryPass,'CL-030 density');assert.deepEqual(result.placements,[1,1]);assert.ok(secondary.locations.some(x=>x[0]==='H2'));assert.equal(d.long.length,0,'Desktop paragraph length');
+
+            const checks=[];const ok=(name,condition)=>{assert.ok(condition,name);checks.push(name);console.log('REGRESSION_PASS',name)};
+            await p.goto(origin+paths[0],{waitUntil:'networkidle'});
+            const widget=p.locator('.kbd-widget'),panel=widget.locator('.kbd-detail'),shift=widget.locator('.kbd-shift'),input=p.locator('#kbd-search-input');
+            const waitText=async(loc,t)=>{await loc.getByText(t,{exact:true}).first().waitFor({state:'visible',timeout:10000})};
+            const choose=async(stored)=>{await widget.locator('.kbd-key__phys').filter({hasText:new RegExp('^'+stored.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&')+'$')}).click()};
+            ok('47 keys in normal layer',await widget.locator('.kbd-key').count()===47);
+            await choose('d');await waitText(panel,'क');ok('normal d → क',await panel.locator('.kbd-detail__dev').innerText()==='क');
+            await shift.click();await p.waitForFunction(()=>document.querySelector('.kbd-widget').dataset.shift==='on');
+            await waitText(panel,'क्');ok('selection updates to Shift+D',await panel.locator('.kbd-detail__dev').innerText()==='क्');
+            for(const char of [String.fromCharCode(36), '%']){await choose(char);await waitText(panel,'Unresolved');ok('unresolved '+char+' no Unicode copy',await panel.getByRole('button',{name:/Copy Unicode character/}).count()===0)}
+            await shift.click();await p.waitForFunction(()=>document.querySelector('.kbd-widget').dataset.shift==='off');
+            await p.keyboard.down('Shift');await p.waitForFunction(()=>document.querySelector('.kbd-widget').dataset.shift==='on');await p.keyboard.up('Shift');await p.waitForFunction(()=>document.querySelector('.kbd-widget').dataset.shift==='off');ok('physical browser Shift keydown/up',true);
+            await choose('f');await panel.locator('.kbd-detail__warn').waitFor();ok('context key f warning', (await panel.innerText()).includes('before the consonant'));
+            await choose('d');await panel.getByRole('button',{name:'Copy Unicode character: क',exact:true}).click();ok('detail Unicode clipboard',await p.evaluate(()=>navigator.clipboard.readText())==='क');
+            await panel.getByRole('button',{name:'Copy legacy stored character: d',exact:true}).click();ok('detail legacy clipboard',await p.evaluate(()=>navigator.clipboard.readText())==='d');
+            for(const [q,stored] of [['क','d'],['Shift+D','D'],['ka','d'],['reph','Z'],['halant','~'],['ि','f'],['full stop','-']]){await input.fill(q);await p.locator('.kbd-search__stored').first().waitFor();await p.waitForFunction(s=>document.querySelector('.kbd-search__stored')?.textContent===s,stored);ok('search '+q+' → '+stored,true)}
+            await input.fill('Shift+D');await p.waitForFunction(()=>document.querySelector('.kbd-search__stored')?.textContent==='D');const first=p.locator('.kbd-search__item').first();
+            for(const [label,value] of [[/Copy keyboard key label/,'Shift + d'],[/Copy legacy stored character/,'D'],[/Copy Unicode character/,'क्']]){const btn=first.getByRole('button',{name:label});const expected=(await btn.getAttribute('aria-label')).split(': ').slice(1).join(': ');assert.equal(expected,value,'clipboard button label');await btn.click();await p.waitForFunction(async v=>await navigator.clipboard.readText()===v,value);ok('search clipboard '+label,await p.evaluate(()=>navigator.clipboard.readText())===value)}
+            await input.fill('zzzz-no-match-1234');await p.getByText('No match. Try another spelling or the Hindi character.',{exact:true}).waitFor();ok('no match feedback',true);
+            await input.fill('');await p.waitForFunction(()=>!document.querySelector('.kbd-search__item'));ok('clear search',true);
+            const f=p.locator('#faq details').first();await f.locator('summary').click();ok('FAQ opens',await f.evaluate(e=>e.open));await f.locator('summary').click();ok('FAQ closes',!(await f.evaluate(e=>e.open)));
+            const crypto=await import('node:crypto');const sha=x=>crypto.createHash('sha256').update(x).digest('hex');const source=await fs.readFile('public/downloads/kruti-dev-010-keyboard-layout-a4.pdf');ok('served PDF exact source SHA256',sha(bytes)===sha(source));
+            for(const link of await p.locator('a[download][href="/downloads/kruti-dev-010-keyboard-layout-a4.pdf"]').all()){const [dl]=await Promise.all([p.waitForEvent('download'),link.click()]);assert.equal(await dl.failure(),null);const file=await fs.readFile(await dl.path());ok('PDF download '+dl.suggestedFilename(),sha(file)===sha(source));await dl.delete()}
+            const meta=await p.evaluate(()=>({title:document.title,description:document.querySelector('meta[name=description]')?.content,canonical:document.querySelector('link[rel=canonical]')?.href,robots:document.querySelector('meta[name=robots]')?.content,ogTitle:document.querySelector('meta[property="og:title"]')?.content,ogDescription:document.querySelector('meta[property="og:description"]')?.content,twitterTitle:document.querySelector('meta[name="twitter:title"]')?.content,schemas:[...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(e=>{const j=JSON.parse(e.textContent);return j['@graph']??[j]})}));
+            ok('metadata social title and description match',meta.ogTitle===meta.title&&meta.twitterTitle===meta.title&&meta.ogDescription===meta.description);const webPage=meta.schemas.find(x=>x['@type']==='WebPage');ok('WebPage schema description and PDF URL',webPage.description===meta.description&&webPage.associatedMedia.contentUrl==='https://unicodekruti.com/downloads/kruti-dev-010-keyboard-layout-a4.pdf');ok('existing schema scope preserved',!meta.schemas.some(x=>['FAQPage','Person','Review','Rating','WebApplication'].includes(x['@type'])));
+            await p.setViewportSize({width:390,height:900});await p.reload({waitUntil:'networkidle'});await choose('d');await waitText(panel,'क');ok('mobile key interaction',true);await input.fill('क');await p.waitForFunction(()=>document.querySelector('.kbd-search__stored')?.textContent==='d');ok('mobile search',true);ok('mobile no page overflow',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));await p.screenshot({path:'keyboard-live-mobile-interactive.png',fullPage:true});
+            await p.setViewportSize({width:1440,height:900});
+            await p.goto(origin+paths[0],{waitUntil:'domcontentloaded'});
+            const shot=p.locator('img[src*="/images/keyboard-layout/kruti-dev-keyboard-shift-layer.png"]');
+            await shot.scrollIntoViewIfNeeded();await p.waitForFunction(()=>[...document.images].some(x=>x.src.includes('/images/keyboard-layout/kruti-dev-keyboard-shift-layer.png')&&x.complete&&x.naturalWidth>0));ok('featured screenshot rendered',true);
+            const tech=await p.evaluate(()=>({
+              url:location.href,lang:document.documentElement.lang,
+              canonicals:[...document.querySelectorAll('link[rel=canonical]')].map(x=>x.href),
+              robots:[...document.querySelectorAll('meta[name=robots],meta[name=googlebot]')].map(x=>x.content),
+              social:Object.fromEntries([...document.querySelectorAll('meta[property^="og:"],meta[name^="twitter:"]')].map(x=>[x.getAttribute('property')||x.name,x.content])),
+              schemas:[...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(e=>{const j=JSON.parse(e.textContent);return j['@graph']??[j]}),
+              images:[...document.querySelectorAll('main img,.kbd-page img')].map(x=>({src:x.currentSrc||x.src,alt:x.alt,width:x.naturalWidth})),
+              links:[...document.querySelectorAll('main a[href],.kbd-page a[href]')].map(x=>({anchor:x.textContent.trim(),url:x.href})),
+              gaScript:[...document.querySelectorAll('script')].some(x=>/googletagmanager|gtag|G-[A-Z0-9]+/.test(x.src+' '+x.textContent)),
+              brokenAnchors:[...document.querySelectorAll('main a[href^="#"],.kbd-page a[href^="#"]')].map(x=>x.getAttribute('href')).filter(x=>x.length>1&&!document.getElementById(decodeURIComponent(x.slice(1)))),
+              mixed:[...document.querySelectorAll('img[src^="http:"],script[src^="http:"],link[href^="http:"]')].map(x=>x.src||x.href)
+            }));
+            ok('twitter image alt and description',tech.social['twitter:image:alt']==='UnicodeKruti — Unicode ↔ KrutiDev tools'&&tech.social['twitter:description']===tech.social['og:description']);
+            ok('canonical and robots head',tech.url===origin+paths[0]&&tech.canonicals.length===1&&tech.canonicals[0]===origin+paths[0]&&!tech.robots.join(' ').match(/\b(noindex|none|nosnippet)\b/i));
+            const canonicalRes=await p.request.get(origin+paths[0],{maxRedirects:0});
+            ok('direct 200 and x-robots eligible',canonicalRes.status()===200&&!((canonicalRes.headers()['x-robots-tag']||'').match(/\b(noindex|none|nosnippet)\b/i)));
+            const robots=await p.request.get(origin+'/robots.txt'),robotText=await robots.text(),sitemap=await p.request.get(origin+'/sitemap.xml'),xml=await sitemap.text();
+            const entry=xml.split('<url>').find(x=>x.includes('<loc>'+origin+paths[0]+'</loc>'));
+            ok('sitemap material lastmod',sitemap.status()===200&&!!entry&&entry.includes('<lastmod>2026-12-07'));
+            ok('robots available with sitemap',robots.status()===200&&robotText.includes(origin+'/sitemap.xml'));
+            ok('no broken page anchors or mixed resources',tech.brokenAnchors.length===0&&tech.mixed.length===0);
+            const assets=[];
+            for(const [kind,url] of [['og',tech.social['og:image']],['twitter',tech.social['twitter:image']],...tech.images.filter(x=>x.src.includes('/images/keyboard-layout/')).map(x=>['feature',x.src])]){if(!url){assets.push({kind,missing:true});continue}const ar=await p.request.get(url);assets.push({kind,url,status:ar.status(),contentType:ar.headers()['content-type']});ok(kind+' image HTTP 200',ar.status()===200&&String(ar.headers()['content-type']).includes('image/'))}
+            const links=[];
+            const out=tech.links.filter(x=>x.url.startsWith(origin+'/')&&!x.url.includes('#')&&!x.url.includes('/downloads/')&&x.url!==origin+paths[0]);
+            for(const link of [...new Map(out.map(x=>[x.url,x])).values()]){const ar=await p.request.get(link.url,{maxRedirects:0});links.push({direction:'outbound',source:origin+paths[0],...link,status:ar.status()});ok('outbound '+link.url,ar.status()===200)}
+            for(const path of ['/font-download/','/','/krutidev-to-unicode-converter/','/krutidev-10-to-unicode-converter/','/unicode-to-krutidev-10-converter/','/mangal-to-krutidev-converter/','/nirmala-ui-to-krutidev-converter/','/updesh-converter/']){
+              const ar=await p.goto(origin+path,{waitUntil:'domcontentloaded'});const found=await p.evaluate(target=>[...document.querySelectorAll('a[href]')].filter(x=>x.href===target).map(x=>({anchor:x.textContent.trim(),context:x.closest('nav,footer')?.tagName||'BODY'})),origin+paths[0]);
+              for(const a of found)links.push({direction:'inbound',source:origin+path,url:origin+paths[0],anchor:a.anchor,context:a.context,status:ar.status()});
+            }
+            ok('contextual reciprocal font-download link',links.some(x=>x.direction==='inbound'&&x.source===origin+'/font-download/'&&x.context==='BODY'&&x.status===200)&&links.some(x=>x.direction==='outbound'&&x.url===origin+'/font-download/'&&x.status===200));
+            const schemaPage=tech.schemas.find(x=>x['@type']==='WebPage');
+            ok('schema material date',String(schemaPage.dateModified).startsWith('2026-12-07'));
+            console.log('G5_TECH',JSON.stringify({tech,assets,links,robots:robotText,sitemapEntry:entry,headers:{xRobots:canonicalRes.headers()['x-robots-tag']||null},privacy:'Third-party requests blocked during synthetic interaction tests; actual analytics ingestion not tested.'}));
+            await fs.writeFile('keyboard-live-audit.json',JSON.stringify({all,editorial:result,tech,assets,links,robots:robotText,sitemapEntry:entry},null,2));
+            console.log('FINAL_REGRESSION',JSON.stringify({checks,count:checks.length,pdfSHA256:sha(source),bytes:source.length,metadata:{title:meta.title,description:meta.description,canonical:meta.canonical,robots:meta.robots,schemaTypes:meta.schemas.map(s=>s['@type'])}}));
+          }finally{await b.close()}
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: keyboard-live-audit
+          path: |
+            keyboard-live-audit.json
+            keyboard-live-*.png
+          retention-days: 7
