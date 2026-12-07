@@ -1,0 +1,60 @@
+name: Keyboard layout live audit (read only)
+on:
+  push:
+    branches: [seo/keyboard-layout-readonly-qa-20261207]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install chromium --with-deps
+      - name: Inspect live rendered page and public competitors
+        run: |
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import fs from 'node:fs/promises';
+          import assert from 'node:assert/strict';
+          const origin='https://unicodekruti.com';
+          const paths=['/krutidev-keyboard-layout/','/','/font-download/','/krutidev-to-unicode-converter/','/krutidev-10-to-unicode-converter/','/unicode-to-krutidev-10-converter/','/mangal-to-krutidev-converter/','/nirmala-ui-to-krutidev-converter/','/updesh-converter/'];
+          const terms=['kruti dev keyboard','kruti dev keyboard layout','kruti dev hindi typing chart','krutidev keyboard chart','kruti dev 010 keyboard layout','kruti dev keyboard layout pdf','kruti dev 010 keyboard pdf','hindi typing chart kruti dev','kruti dev chart','kruti dev typing chart','krutidev hindi typing chart','kruti dev hindi typing code chart','full stop in kruti dev 010','chandra bindu in kruti dev','kruti dev shortcut key chart pdf','kruti dev keyboard chart','kruti dev keyboard pdf','kruti dev font chart pdf','krutidev typing chart','kruti dev 010 keyboard chart','kruti dev 010 keyboard layout chart','kruti dev hindi typing keyboard','krutidev keyboard','kruti dev 010 keyboard','kruti dev code chart','hindi typing shortcut key a to z'];
+          const b=await chromium.launch({headless:true});const ctx=await b.newContext({viewport:{width:1440,height:900},serviceWorkers:'block',acceptDownloads:true});
+          await ctx.route('**/*',r=>{const u=new URL(r.request().url());return /google-analytics|googletagmanager|doubleclick|adsystem|facebook|clarity\\.ms/.test(u.hostname)?r.abort():r.continue()});
+          const p=await ctx.newPage(),all=[];
+          const capture=async()=>p.evaluate(({terms})=>{
+            const norm=s=>(s||'').normalize('NFC').replace(/\s+/g,' ').trim();
+            const root=document.querySelector('main')||document.body;
+            const excluded=e=>!!e.closest('nav,footer,script,style,.toc-section,#table-of-contents,button,textarea,input,select,#keyboard-chart,#key-search,.tool-wrapper,.hero-tool-row,.stats-bar,#kdc-converter-app,#updesh-converter-app,.font-pack__grid,.font-card,.kbd-hero__actions,.kbd-sources');
+            const tag='h1,h2,h3,h4,p,li,summary,dt,dd,td,th,figcaption,blockquote,cite';
+            const all=[...root.querySelectorAll(tag)].filter(e=>!excluded(e)&&!e.matches('.screen-reader-text'));
+            const segments=all.map(e=>{const c=e.cloneNode(true);c.querySelectorAll(tag+',button,textarea,nav,script,style,svg').forEach(x=>x.remove());return {tag:e.tagName,section:e.closest('section')?.id||'',text:norm(c.textContent)}}).filter(x=>x.text);
+            const words=segments.reduce((n,s)=>n+(s.text.match(/[\p{L}\p{M}\p{N}]+(?:['_’][\p{L}\p{M}\p{N}]+)*/gu)||[]).length,0);
+            const counts=terms.map(term=>{const rx=new RegExp('(?<![\\p{L}\\p{M}\\p{N}])'+term+'(?![\\p{L}\\p{M}\\p{N}])','giu');const hits=segments.map(s=>({...s,count:(s.text.match(rx)||[]).length})).filter(s=>s.count);const count=hits.reduce((n,s)=>n+s.count,0);return {term,count,density:100*count/words,locations:hits.map(s=>[s.tag,s.section,s.count])}});
+            const paragraphs=[...root.querySelectorAll('p')].filter(e=>!excluded(e)&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0).map(e=>{const r=document.createRange();r.selectNodeContents(e);return {lines:new Set([...r.getClientRects()].filter(x=>x.width>0&&x.height>0).map(x=>Math.round(x.top/3)*3)).size,text:norm(e.textContent),section:e.closest('section')?.id||''}});
+            return {title:document.title,description:document.querySelector('meta[name=description]')?.content,canonical:document.querySelector('link[rel=canonical]')?.href,h1:[...root.querySelectorAll('h1')].map(e=>norm(e.textContent)),headings:segments.filter(s=>/^H[1-4]$/.test(s.tag)),words,counts,paragraphs,long:paragraphs.filter(x=>x.lines>3),segments,links:[...root.querySelectorAll('a[href]')].map(e=>({anchor:norm(e.textContent),url:e.href})),intro:norm(document.querySelector('#tldr-block')?.textContent),ending:norm(document.querySelector('#related-tools .content-prose p:nth-of-type(2)')?.textContent),overflow:document.documentElement.scrollWidth>innerWidth+2,faq:[...root.querySelectorAll('#faq details')].map(e=>({q:norm(e.querySelector('summary')?.textContent),a:norm(e.querySelector('.faq-content')?.textContent)})),schema:[...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(e=>{try{const j=JSON.parse(e.textContent);return j['@graph']??(Array.isArray(j)?j:[j])}catch{return []}}).map(s=>({type:s['@type'],id:s['@id']}))};
+          },{terms});
+          try{
+            for(const path of paths){try{const res=await p.goto(origin+path,{waitUntil:'domcontentloaded',timeout:25000});await p.evaluate(()=>document.fonts.ready);const d=await capture();all.push({path,status:res.status(),...d});console.log('LIVE_PAGE',JSON.stringify({path,status:res.status(),title:d.title,description:d.description,canonical:d.canonical,words:d.words,counts:d.counts.map(({term,count,density})=>({term,count,density})),headings:d.headings,paragraphs:d.paragraphs.length,long:d.long,links:d.links.filter(x=>x.url.includes('/krutidev-keyboard-layout/')),faq:d.faq,schema:d.schema,intro:d.intro,ending:d.ending}));if(path===paths[0]){await p.screenshot({path:'keyboard-live-desktop.png',fullPage:true});console.log('KEYBOARD_COPY',JSON.stringify(d.segments));await p.setViewportSize({width:390,height:900});await p.reload({waitUntil:'domcontentloaded'});await p.evaluate(()=>document.fonts.ready);console.log('MOBILE_LAYOUT',JSON.stringify({overflow:await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2)}));await p.screenshot({path:'keyboard-live-mobile.png',fullPage:true});await p.setViewportSize({width:1440,height:900});}}catch(e){console.log('LIVE_PAGE_ERROR',path,String(e).slice(0,200));}}
+            const pdf=await p.request.get(origin+'/downloads/kruti-dev-010-keyboard-layout-a4.pdf');const bytes=await pdf.body();console.log('PDF_HTTP',JSON.stringify({status:pdf.status(),bytes:bytes.length,pdf:bytes.subarray(0,5).toString()==='%PDF-'}));
+            const competitors=['https://sarkariexamtyping.com/kruti-dev-keyboard-chart.html','https://mykrutidev.com/kruti-dev-keyboard/','https://krutidevtools.com/keyboard/chart/','https://www.typingwale.com/typing-charts/hindi/krutidev','https://indiantypist.com/keyboards/hi-krutidev-010'];
+            const results=[];for(const url of competitors){try{const res=await p.goto(url,{waitUntil:'domcontentloaded',timeout:15000});if(res.status()>=400){console.log('COMPETITOR_ERROR',url,res.status());continue}const d=await capture();results.push({url,status:res.status(),...d});console.log('COMPETITOR',JSON.stringify({url,status:res.status(),title:d.title,words:d.words,headings:d.headings,faq:d.faq,description:d.description,copy:d.segments.filter(x=>/pdf|print|finger|code|shortcut|chandra|full stop|practice|layout/i.test(x.text)).slice(0,25)}));}catch(e){console.log('COMPETITOR_ERROR',url,String(e).slice(0,200));}}
+            await fs.writeFile('keyboard-live-audit.json',JSON.stringify({all,results},null,2));assert.equal(all.find(x=>x.path===paths[0])?.status,200);
+          }finally{await b.close()}
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: keyboard-live-audit
+          path: |
+            keyboard-live-audit.json
+            keyboard-live-*.png
+          retention-days: 7
