@@ -105,17 +105,16 @@ export const TOOL_ABOUT: Record<string, ToolAboutFacts> = {
     name: 'Nirmala UI to KrutiDev Converter',
     url: `${SITE_URL}/nirmala-ui-to-krutidev-converter/`,
     whatItDoes:
-      'Converts Nirmala UI Unicode Hindi — and Mangal, Kokila, or any standard Unicode Devanagari — into KrutiDev 010 encoding for exams, government templates, and legacy DTP.',
+      'Converts supported Unicode Hindi displayed in Nirmala UI, Mangal or Kokila to legacy KrutiDev 010 encoding.',
     whoItServes:
-      'Windows typists drafting in Nirmala UI, CPCT and state exam candidates, government offices, and DTP operators receiving Unicode Word files.',
+      'Windows typists, users of compatible legacy office templates and DTP operators converting Unicode Word text.',
     accuracy:
-      'Same Unicode→KrutiDev 010 engine as the homepage converter. Uni→KD→Uni is NFC-equal for supported Devanagari.',
-    privacy: PRIVACY_DEFAULT,
-    lastUpdated: '10 September 2026',
-    lastUpdatedIso: '2026-09-10',
+      'Uses the shared 010 mapping and sequence rules. Review mixed-script input, unusual sequences and the output in your target application.',
+    privacy: 'Conversion runs locally in the browser. Recent conversions can remain in page memory. Sharing and exporting are separate actions.',
+    lastUpdated: '7 December 2026',
+    lastUpdatedIso: '2026-12-07',
     price: 'Free — no signup required',
     processing: 'Runs entirely in your browser (JavaScript)',
-    maintainedBy: MAINTAINER_DEFAULT,
   },
 };
 

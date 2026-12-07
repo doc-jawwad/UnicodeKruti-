@@ -1,6 +1,5 @@
 import Link from 'next/link';
-import { nirmalaUiFaqs, nirmalaUiFaqsHindi, nirmalaUiMeta } from '@/content/nirmala-ui';
-import ExpertQuote from '@/components/seo/ExpertQuote';
+import { nirmalaUiFaqs, nirmalaUiFaqsHindi, nirmalaUiHowToDescription, nirmalaUiHowToSteps, nirmalaUiMeta } from '@/content/nirmala-ui';
 import RelatedTools from '@/components/seo/RelatedTools';
 import { externalLinkRel } from '@/lib/seo/external-links';
 
@@ -29,7 +28,7 @@ export default function NirmalaUiPageBody() {
                 Who Uses This Tool?
               </a>
               <a href="#expert-validation" className="toc-link-item">
-                Expert Validation
+                Conversion Method
               </a>
               <a href="#common-errors" className="toc-link-item">
                 Common Errors and Fixes
@@ -49,14 +48,14 @@ export default function NirmalaUiPageBody() {
           </h2>
           <div className="content-prose content-prose--left">
             <p>
-              Nirmala UI is Microsoft&apos;s official Hindi display font. It
-              shipped with Windows 8 in 2012 and has been the default Devanagari
-              font on Windows 10 and Windows 11 ever since.
+              Nirmala UI is a Microsoft font family with Devanagari support.
+              Microsoft lists it among fonts supplied with Windows 10 and 11
+              and available in Office applications.
             </p>
             <p>
-              When you copy Hindi text from a website, a WhatsApp message, a
-              Google Doc, an Excel file, or any NIC government portal on a modern
-              Windows computer, that text is almost always in Nirmala UI.
+              Hindi text copied from a website, WhatsApp, Google Docs or Excel
+              may use Nirmala UI or another Unicode font. The displayed font
+              depends on your application and settings.
             </p>
             <p>
               Nirmala UI stores Hindi using Unicode. Specifically, it uses
@@ -66,14 +65,12 @@ export default function NirmalaUiPageBody() {
             <p>
               KrutiDev does not use Unicode. It maps Hindi letters onto ASCII
               positions in its own encoding. That is why you cannot just switch
-              the font to KrutiDev in MS Word and expect it to work. The text
-              turns into random English symbols because Word is reading Unicode
-              data through a non-Unicode lens.
+              the font to KrutiDev in MS Word and expect it to work. A font
+              change alone does not convert the underlying character codes.
             </p>
             <p>
-              This converter fixes that. It re-maps every character from Unicode
-              to KrutiDev encoding — instantly, in your browser, with nothing
-              uploaded to any server.
+              This converter re-encodes supported Unicode Hindi as legacy
+              KrutiDev 010. Conversion takes place locally in your browser.
             </p>
           </div>
         </div>
@@ -91,11 +88,8 @@ export default function NirmalaUiPageBody() {
             <span className="highlight">KrutiDev</span>
           </h2>
           <p className="section-desc" itemProp="description">
-            Convert Nirmala UI or any Unicode Hindi text to KrutiDev 010 encoding
-            using the UnicodeKruti free online tool. No download or signup
-            required. Done in under 10 seconds.
+            {nirmalaUiHowToDescription}
           </p>
-          <meta itemProp="totalTime" content="PT10S" />
 
           <div className="howto-steps-container">
             <div
@@ -108,10 +102,7 @@ export default function NirmalaUiPageBody() {
                 <div className="howto-step-badge">Step 1</div>
                 <h3 itemProp="name">Copy your Nirmala UI text</h3>
                 <p itemProp="text">
-                  Copy Hindi text from any modern source — a government portal,
-                  WhatsApp, Google Docs, MS Word, or an Excel cell. If your text
-                  shows correctly on a phone without installing a special font,
-                  it is Unicode and this tool will handle it.
+                  {nirmalaUiHowToSteps[0].text}
                 </p>
               </div>
             </div>
@@ -126,9 +117,7 @@ export default function NirmalaUiPageBody() {
                 <div className="howto-step-badge">Step 2</div>
                 <h3 itemProp="name">Paste into the converter</h3>
                 <p itemProp="text">
-                  Paste your text into the input box. Conversion runs live in
-                  your browser as you type or paste — there is no Convert
-                  button. Long documents convert the same way.
+                  {nirmalaUiHowToSteps[1].text}
                 </p>
               </div>
             </div>
@@ -143,17 +132,13 @@ export default function NirmalaUiPageBody() {
                 <div className="howto-step-badge">Step 3</div>
                 <h3 itemProp="name">Copy the KrutiDev 010 output</h3>
                 <p itemProp="text">
-                  Copy the output from the right box. Paste into MS Word. Select
-                  the pasted text and apply KrutiDev 010 from the font list. Your
-                  Hindi will display correctly.
+                  {nirmalaUiHowToSteps[2].text}
                 </p>
               </div>
             </div>
           </div>
 
-          <p className="section-desc" style={{ marginTop: '1.5rem' }}>
-            Total time: under 10 seconds.
-          </p>
+
         </div>
       </section>
 
@@ -168,26 +153,25 @@ export default function NirmalaUiPageBody() {
             </p>
             <p>
               Nirmala UI, Mangal, Kokila, Arial Unicode MS, Aparajita, and Gargi
-              are all different visual styles for the same underlying Unicode
-              data. They all store Hindi using Devanagari code points U+0900 to
-              U+097F.
+              can display Unicode Devanagari. For identical Unicode text, the
+              converter gives the same supported legacy output regardless of
+              which of these fonts displays the input.
             </p>
             <p>
               The font name only changes how text looks on your screen. The data
               underneath is identical.
             </p>
             <p>
-              So converting Nirmala UI to KrutiDev gives the exact same output as
-              converting Mangal to KrutiDev, because both fonts are reading from
-              the same Unicode standard. The sitewide hub for any Unicode source
-              is the{' '}
-              <Link href="/">Unicode to KrutiDev converter</Link>; this page is
-              the Windows Nirmala UI landing for the same 010 mapping. Starting
-              from a Mangal document instead? Use the{' '}
+              For Nirmala to KrutiDev conversion, paste the text rather than
+              changing its font name. The{' '}
+              <Link href="/">Unicode to KrutiDev converter</Link> on our homepage
+              uses the same 010 mapping.
+            </p>
+            <p>
+              Starting from a Mangal document instead? Use the{' '}
               <Link href="/mangal-to-krutidev-converter/">
                 Mangal to KrutiDev converter
-              </Link>
-              .
+              </Link>.
             </p>
           </div>
 
@@ -208,7 +192,7 @@ export default function NirmalaUiPageBody() {
                   <td>
                     <strong>Nirmala UI</strong>
                   </td>
-                  <td>Unicode — Windows default</td>
+                  <td>Unicode — supplied with Windows</td>
                   <td>Yes</td>
                 </tr>
                 <tr>
@@ -271,9 +255,9 @@ export default function NirmalaUiPageBody() {
 
           <div className="content-prose content-prose--left glass-card glass-card--lg glass-card--mt">
             <p>
-              <strong>Simple rule:</strong> if your Hindi text shows correctly on
-              a smartphone without installing any extra font, it is Unicode and
-              this tool converts it.
+              <strong>Simple check:</strong> if Hindi text remains readable when
+              you paste it into a Unicode-aware plain-text editor, it is likely
+              Unicode. Try a short sample and review the result.
             </p>
           </div>
         </div>
@@ -290,15 +274,15 @@ export default function NirmalaUiPageBody() {
           </h3>
           <div className="content-prose content-prose--left">
             <p>
-              Modern NIC portals, Office 365, and government email systems all
-              output text in Nirmala UI or other Unicode fonts. Many departmental
-              workflows still require KrutiDev 010 for file notings, office
-              orders, and older departmental software. This converter handles
-              that switch in one step. For UP Remington / Updesh systems, see the{' '}
-              <Link href="/updesh-converter/">Updesh converter</Link>. For any
-              Unicode source (not only Nirmala UI), the{' '}
-              <Link href="/">Unicode to KrutiDev converter</Link> on the homepage
-              is the general hub.
+              Some older office templates and publishing systems require legacy
+              KrutiDev text. Check the specific recipient's required encoding
+              before converting a document.
+            </p>
+            <p>
+              For supported Updesh-labelled text, see the{' '}
+              <Link href="/updesh-converter/">Updesh converter</Link>. For other
+              Unicode sources, use the{' '}
+              <Link href="/">Unicode to KrutiDev converter</Link> on the homepage.
             </p>
           </div>
 
@@ -307,20 +291,23 @@ export default function NirmalaUiPageBody() {
           </h3>
           <div className="content-prose content-prose--left">
             <p>
-              The CPCT exam (Madhya Pradesh government) and UPSSSC typing test
-              (Uttar Pradesh government) both require KrutiDev 010 with Remington
-              keyboard layout. Students who practise on modern computers in
-              Nirmala UI use this converter to verify their output matches exam
-              software requirements. Need KrutiDev 10 labelling for coaching
-              software? Use the{' '}
+              Madhya Pradesh CPCT specifies Unicode Hindi typing using
+              Remington (GAIL) or InScript. This tool produces legacy KrutiDev
+              output, not the Unicode input required for CPCT.
+            </p>
+            <p>
+              For UPSSSC or RPSC typing tests, check the official notice for
+              your specific recruitment before choosing a font or keyboard.
+              This converter does not simulate exam software.
+            </p>
+            <p>
+              Need KrutiDev 10 for legacy practice material? Use the{' '}
               <Link href="/unicode-to-krutidev-10-converter/">
                 Unicode to KrutiDev 10 converter
-              </Link>
-              . Already have KrutiDev practice files to make readable? Open the{' '}
+              </Link>. To read supported legacy practice files in Unicode, use the{' '}
               <Link href="/krutidev-to-unicode-converter/">
                 KrutiDev 010 to Unicode
-              </Link>{' '}
-              page.
+              </Link>{' '}page.
             </p>
           </div>
 
@@ -339,9 +326,9 @@ export default function NirmalaUiPageBody() {
           <h3 className="section-subheading">MS Word and Excel users</h3>
           <div className="content-prose content-prose--left">
             <p>
-              Hindi text pasted into MS Word or Excel from a modern source
-              defaults to Nirmala UI. Convert it here, paste back, apply KrutiDev
-              010 font, done.
+              If your Word or Excel document uses Nirmala UI for Unicode Hindi,
+              copy the text into this tool. Paste the result back, apply KrutiDev
+              010, and check the text and formatting.
             </p>
           </div>
         </div>
@@ -350,16 +337,16 @@ export default function NirmalaUiPageBody() {
       <section className="content-block section-alt" id="expert-validation">
         <div className="container">
           <h2 className="section-heading">
-            Expert <span className="highlight">Validation</span>
+            Conversion <span className="highlight">Method</span>
           </h2>
           <div className="content-prose content-prose--left">
             <p>
-              Mapping accuracy is verified by Akshay Verma against CPCT practice
-              papers and government document samples. Conversion stays in your
-              browser — pasted text is not uploaded.
+              The shared 010 engine handles supported Hindi sequences, including
+              matras and conjuncts. Try a short sample first and compare the
+              result with the original document.
             </p>
           </div>
-          <ExpertQuote quote="Nirmala UI and Mangal store the same Devanagari code points. If your Windows document reads correctly without KrutiDev installed, paste it here for KrutiDev 010 — you do not need a separate engine per font name." />
+
         </div>
       </section>
 
@@ -388,9 +375,9 @@ export default function NirmalaUiPageBody() {
                 Half-letters or matras look broken
               </h3>
               <p className="myth-card-text">
-                Your source text may contain Zero Width Joiner characters
-                (U+200D) from certain input apps. Try typing fresh using Google
-                Input Tools, which outputs clean Unicode, then convert.
+                Your source may include joining characters or unusual sequences.
+                Try a short freshly typed Unicode sample and compare it with the
+                original. Check the result before using it.
               </p>
             </div>
 
@@ -399,21 +386,20 @@ export default function NirmalaUiPageBody() {
                 Conjuncts like क्ष or ज्ञ are wrong
               </h3>
               <p className="myth-card-text">
-                Standard conjuncts are fully supported. If errors appear, your
-                source text is likely from a non-Unicode font such as Devlys,
-                Chanakya, or KrutiDev. Use the{' '}
+                Check whether the original is Unicode or legacy text. Use the{' '}
                 <Link href="/krutidev-to-unicode-converter/">
                   KrutiDev to Unicode Converter
-                </Link>{' '}
-                for those inputs.
+                </Link>{' '}for supported KrutiDev 010/10 input. Devlys and
+                Chanakya are not guaranteed to use this mapping.
               </p>
             </div>
 
             <div className="glass-card glass-card--myth">
               <h3 className="myth-card-title">PDF text pastes as symbols</h3>
               <p className="myth-card-text">
-                Scanned PDFs have no extractable text. Run OCR on the PDF first,
-                then paste the extracted Unicode text here.
+                A scanned PDF may have no selectable text. Use OCR if needed,
+                check the extracted Hindi, then paste it here. Text-based PDFs
+                can also have broken character mappings.
               </p>
             </div>
           </div>
@@ -494,7 +480,7 @@ export default function NirmalaUiPageBody() {
             </h2>
             <ul className="quick-answer-list quick-answer-list--stacked">
               <li>
-                Nirmala UI is the default Hindi font on Windows 10 and Windows 11
+                Microsoft lists Nirmala UI for Windows 10 and Windows 11
                 (Source:{' '}
                 <a
                   href="https://learn.microsoft.com/en-us/typography/font-list/nirmala-ui"
@@ -508,23 +494,22 @@ export default function NirmalaUiPageBody() {
                 )
               </li>
               <li>
-                The Devanagari Unicode block contains 128 assigned code points
-                (U+0900 to U+097F) shared by all Unicode Hindi fonts including
-                Nirmala UI, Mangal, and Kokila (Source:{' '}
+                The main Devanagari Unicode block spans U+0900 to U+097F
+                (Source:{' '}
                 <a
-                  href="https://www.unicode.org/versions/Unicode15.1.0/"
+                  href="https://www.unicode.org/Public/18.0.0/charts/nameslist/0900/"
                   target="_blank"
                   rel={externalLinkRel(
-                    'https://www.unicode.org/versions/Unicode15.1.0/'
+                    'https://www.unicode.org/Public/18.0.0/charts/nameslist/0900/'
                   )}
                 >
-                  Unicode Consortium, Unicode Standard Version 15.1
+                  Unicode Consortium, Unicode 18.0 Devanagari
                 </a>
                 )
               </li>
               <li>
-                KrutiDev 010 is the mandatory font for CPCT (MP), UPSSSC (UP), and
-                RPSC LDC (Rajasthan) government typing tests as of 2026
+                CPCT specifies Unicode Hindi typing with Remington (GAIL) or
+                InScript. Check the relevant recruitment notice for other exams.
               </li>
             </ul>
           </aside>
@@ -537,7 +522,8 @@ export default function NirmalaUiPageBody() {
             Related Tools <span className="highlight">and Resources</span>
           </h2>
           <p className="section-desc">
-            Tools and guides for Hindi typing and conversion workflows.
+            Use the Nirmala UI to KrutiDev converter for supported legacy Hindi
+            output. Check the required encoding before choosing a related tool.
           </p>
           <RelatedTools currentPath={nirmalaUiMeta.path} variant="section" />
         </div>
@@ -552,13 +538,13 @@ export default function NirmalaUiPageBody() {
           <h2 className="section-heading">References</h2>
           <ol className="content-numbered-list">
             <li>
-              The Unicode Standard, Version 15.1. Unicode Consortium.{' '}
+              Unicode 18.0 Devanagari names list. Unicode Consortium.{' '}
               <a
-                href="https://www.unicode.org/versions/Unicode15.1.0/"
+                href="https://www.unicode.org/Public/18.0.0/charts/nameslist/0900/"
                 target="_blank"
-                rel={externalLinkRel('https://www.unicode.org/versions/Unicode15.1.0/')}
+                rel={externalLinkRel('https://www.unicode.org/Public/18.0.0/charts/nameslist/0900/')}
               >
-                unicode.org/versions/Unicode15.1.0/
+                unicode.org/Public/18.0.0/charts/nameslist/0900/
               </a>
             </li>
             <li>
@@ -595,14 +581,11 @@ export default function NirmalaUiPageBody() {
               </a>
             </li>
             <li>
-              CPCT Exam Guidelines. Madhya Pradesh Professional Examination
-              Board.{' '}
-              <a
-                href="https://peb.mp.gov.in"
-                target="_blank"
-                rel={externalLinkRel('https://peb.mp.gov.in')}
-              >
-                peb.mp.gov.in
+              CPCT rulebook, section 1.4. Madhya Pradesh Agency for Promotion
+              of Information Technology.{' '}
+              <a href="https://cpct.mp.gov.in/per/g01/pub/1172/ASM/WebPortal/1/PDF/CPCT_Rule_book_new1.2.pdf" target="_blank"
+                rel={externalLinkRel('https://cpct.mp.gov.in/per/g01/pub/1172/ASM/WebPortal/1/PDF/CPCT_Rule_book_new1.2.pdf')}>
+                CPCT rulebook (PDF)
               </a>
             </li>
           </ol>
