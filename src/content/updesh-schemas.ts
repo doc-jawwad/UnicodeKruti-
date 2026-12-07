@@ -50,7 +50,7 @@ export const updeshJsonLdSchemas = {
         {
           "@type": "HowToStep",
           "name": "Read the Converted Output",
-          "text": "The Updesh font converter uses the KrutiDev 010 mapping, including supported short-i matra sequences. Output updates as you type or paste. Try d → क in legacy-to-Unicode mode, or क → d in the opposite direction."
+          "text": "The converter uses the KrutiDev 010 mapping, including supported short-i matra sequences. Output updates as you type or paste. Try d → क in legacy-to-Unicode mode, or क → d in the opposite direction. For a longer example, paste ueLrs Hkkjr in legacy-to-Unicode mode to get नमस्ते भारत."
         },
         {
           "@type": "HowToStep",

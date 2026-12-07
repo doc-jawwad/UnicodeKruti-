@@ -100,15 +100,10 @@ export const KEYWORD_MAP: KeywordPage[] = [
   {
     path: '/updesh-converter',
     primaryKw: 'updesh font converter',
-    secondaryKws: [
-      'updes to unicode',
-      'updesh to unicode',
-      'updesh to krutidev',
-      'up government updesh converter',
-    ],
-    title: 'Updesh Font Converter | Updesh to Unicode Free Online',
-    h1: 'Updesh Converter: Turn Garbled Hindi Text Into Unicode',
-    intent: 'Updesh / Updes ↔ Unicode (UP govt Remington layout; same map as KD 010)',
+    secondaryKws: ['updesh converter'],
+    title: 'Updesh Font Converter – Updesh to Unicode Online',
+    h1: 'Updesh Font Converter – Updesh to Unicode and Back',
+    intent: 'Updesh / Updes-labelled bidirectional conversion using the supported KrutiDev 010 mapping; not an official UPDES service',
   },
   {
     path: '/nirmala-ui-to-krutidev-converter',

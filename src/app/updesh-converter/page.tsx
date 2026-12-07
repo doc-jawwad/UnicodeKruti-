@@ -29,6 +29,11 @@ export function generateMetadata(): Metadata {
   return {
     ...pageMetadata,
     title: { absolute: title },
+    twitter: {
+      ...pageMetadata.twitter,
+      card: 'summary_large_image',
+      images: [{ url: 'https://unicodekruti.com/og/updesh-converter.webp', alt: 'UnicodeKruti — Free Updesh Font Converter' }],
+    },
   };
 }
 
@@ -91,7 +96,7 @@ export default function UpdeshConverterPage() {
               </strong>
             </div>
             <p className="verification-banner__text">
-              This Updesh font converter uses the same KrutiDev 010 mapping as our main converters. It does not implement a separate Updesh encoding.
+              This tool uses the same KrutiDev 010 mapping as our main converters. It does not implement a separate Updesh encoding.
             </p>
             <p className="verification-banner__text">
               Repository regression checks cover vowels, matras, conjuncts, reph, rakar, nukta and punctuation. The December 7, 2026 run passed 122 assertions. This is a test-suite result, not a universal accuracy rate.
@@ -171,9 +176,9 @@ export default function UpdeshConverterPage() {
         id="how-to-use"
       >
         <div className="container">
-          <h2 className="section-heading" itemProp="name">How to Use the Updesh Converter in 3 Steps</h2>
+          <h2 className="section-heading">How to Use the Updesh Converter in 3 Steps</h2>
           <div className="howto-steps-container"><div className="howto-row"><div className="howto-content-col"><div className="howto-step-badge">Step 1</div><h3>Choose the Direction and Paste Your Text</h3><p>Choose Updesh to Unicode for supported legacy text, or switch to Unicode to Updesh. Paste your text into the left input box in either direction.</p><p>You can upload a TXT file or try a PDF containing selectable text. The right box is the output.</p></div></div>
-<div className="howto-row"><div className="howto-content-col"><div className="howto-step-badge">Step 2</div><h3>Read the Converted Output</h3><p>The Updesh font converter uses the KrutiDev 010 mapping, including supported short-i matra sequences. Output updates as you type or paste.</p><p>Try d → क in legacy-to-Unicode mode, or क → d in the opposite direction.</p></div></div>
+<div className="howto-row"><div className="howto-content-col"><div className="howto-step-badge">Step 2</div><h3>Read the Converted Output</h3><p>The converter uses the KrutiDev 010 mapping, including supported short-i matra sequences. Output updates as you type or paste.</p><p>Try d → क in legacy-to-Unicode mode, or क → d in the opposite direction.</p><p>For a longer example, paste ueLrs Hkkjr in legacy-to-Unicode mode to get नमस्ते भारत.</p></div></div>
 <div className="howto-row"><div className="howto-content-col"><div className="howto-step-badge">Step 3</div><h3>Copy and Use the Output</h3><p>Review and copy the result into your target application. Use a Unicode-capable font for Unicode output or the matching KrutiDev 010 font for legacy output.</p><p>Download TXT, Word or PDF if useful. Check the result and formatting in your document before sending it.</p></div></div></div>
         </div>
       </section>
@@ -191,9 +196,9 @@ export default function UpdeshConverterPage() {
             What Is the Updesh Font Converter?
           </h2>
           <div className="content-prose content-prose--left"><p>The Updesh font converter is a browser-based tool for supported KrutiDev 010 legacy Hindi text and Unicode Devanagari. Both directions use the same mapping as our main KrutiDev converters.</p>
-<p>Changing a font changes the appearance; converting changes the stored character sequence. Check the source font before using the Updesh font converter.</p>
+<p>Changing a font changes the appearance; converting changes the stored character sequence. Check the source font before converting.</p>
 <p>Unicode output needs a font with Devanagari support. For legacy output, apply the matching KrutiDev 010 font in the destination document.</p></div><div className="table-wrapper glass-card glass-card--lg glass-card--mt"><table className="data-table compare-table"><thead><tr><th>Detail</th><th>Information</th></tr></thead><tbody><tr><td>Tool name</td><td>Updesh Font Converter</td></tr>
-<tr><td>Search spellings</td><td>Updes converter, Updes unicode converter</td></tr>
+<tr><td>Search spellings</td><td>Updes converter, Updes font converter, Updes Unicode converter</td></tr>
 <tr><td>Directions</td><td>Legacy to Unicode; Unicode to legacy</td></tr>
 <tr><td>Supported mapping</td><td>KrutiDev 010</td></tr>
 <tr><td>Input</td><td>Supported legacy text or Unicode Hindi; TXT and selectable PDF</td></tr>
@@ -216,7 +221,7 @@ export default function UpdeshConverterPage() {
             Is Updes the Same as Updesh?
           </h2>
           <div className="content-prose content-prose--left"><p>Updes and Updesh are spellings found in searches for Hindi font conversion. Some searches also refer to the UPDES government website.</p>
-<p>This independent Updesh converter uses the KrutiDev 010 mapping. We have not established that every document labelled Updesh uses this mapping.</p></div><div className="content-prose content-prose--left"><p>If you need the government service itself, look for <a href="https://updes.up.nic.in/">updes.up.nic.in</a>. This tool is not the government service, and we could not verify the current official converter's mapping.</p></div>
+<p>This independent converter uses the KrutiDev 010 mapping. We have not established that every document labelled Updesh uses this mapping.</p></div><div className="content-prose content-prose--left"><p>If you need the government service itself, look for <a href="https://updes.up.nic.in/">updes.up.nic.in</a>. This tool is not the government service, and we could not verify the current official converter's mapping.</p></div>
         </div>
       </section>
 
@@ -231,7 +236,7 @@ export default function UpdeshConverterPage() {
           </h2>
           <div className="content-prose content-prose--left"><p>What people call Updesh in a font-conversion search may refer to legacy KrutiDev text. This tool does not identify an independent Updesh font encoding.</p>
 <p>Open the original editable document and check the font applied to the text. If it is KrutiDev 010, test a short selection with the Updesh font converter before processing the rest.</p>
-<p>Text copied from a legacy font can look like Latin keyboard characters when pasted into another application. A font change alone does not turn those characters into Unicode Hindi.</p></div><div className="table-wrapper glass-card glass-card--lg glass-card--mt"><table className="data-table compare-table"><thead><tr><th>Detail</th><th>What to check</th></tr></thead><tbody><tr><td>Updesh / Updes</td><td>Search or document label; not proof of a distinct encoding</td></tr>
+<p>Text copied from a legacy font can look like Latin keyboard characters when pasted into another application. A font change alone does not turn those characters into Unicode Hindi.</p><p>If the text already reads correctly as Unicode Hindi in another application, you may not need reverse conversion. Try a short sample first.</p></div><div className="table-wrapper glass-card glass-card--lg glass-card--mt"><table className="data-table compare-table"><thead><tr><th>Detail</th><th>What to check</th></tr></thead><tbody><tr><td>Updesh / Updes</td><td>Search or document label; not proof of a distinct encoding</td></tr>
 <tr><td>Supported source</td><td>KrutiDev 010 mapping</td></tr>
 <tr><td>Target</td><td>Unicode Devanagari or the supported legacy mapping</td></tr>
 <tr><td>Display</td><td>Matching font needed for legacy output</td></tr>
@@ -255,7 +260,7 @@ export default function UpdeshConverterPage() {
             <span className="highlight">What Is the Difference?</span>
           </h2>
           <div className="content-prose content-prose--left"><p>Mangal and Nirmala UI support Unicode Devanagari. The same underlying Unicode text can render differently in the two fonts.</p>
-<p>KrutiDev 010 uses a legacy character mapping. The Updesh font converter changes supported text between that mapping and Unicode.</p></div><div className="table-wrapper glass-card glass-card--lg glass-card--mt"><table className="data-table compare-table"><thead><tr><th>Item</th><th>What it is</th><th>Representation</th></tr></thead><tbody><tr><td>Updesh / Updes</td><td>Search or workflow label</td><td>Check the actual source font</td></tr>
+<p>KrutiDev 010 uses a legacy character mapping. The converter changes supported text between that mapping and Unicode.</p></div><div className="table-wrapper glass-card glass-card--lg glass-card--mt"><table className="data-table compare-table"><thead><tr><th>Item</th><th>What it is</th><th>Representation</th></tr></thead><tbody><tr><td>Updesh / Updes</td><td>Search or workflow label</td><td>Check the actual source font</td></tr>
 <tr><td>KrutiDev 010</td><td>Legacy font</td><td>Supported legacy character mapping</td></tr>
 <tr><td>Mangal</td><td>Unicode-capable font</td><td>Unicode Devanagari</td></tr>
 <tr><td>Nirmala UI</td><td>Unicode-capable font</td><td>Unicode Devanagari</td></tr></tbody></table></div><div className="content-prose content-prose--left"><p>See Microsoft documentation for <a href="https://learn.microsoft.com/en-in/typography/font-list/mangal">Mangal</a> and <a href="https://learn.microsoft.com/typography/font-list/nirmala-ui">Nirmala UI</a>. For specifically labelled Nirmala UI documents, use the <Link href="/nirmala-ui-to-krutidev-converter/">Nirmala UI to KrutiDev converter</Link>.</p><p>A font, an encoding and a keyboard layout are different concepts. Verify the required character representation before changing any of them.</p></div>
@@ -328,7 +333,7 @@ export default function UpdeshConverterPage() {
           <h2 id="do-you-need-download-heading" className="section-heading">
             Do You Need to Download the Updesh Converter?
           </h2>
-          <div className="content-prose content-prose--left"><p>You can use the browser-based Updesh converter without installing conversion software. To display legacy output, you may still need the matching font installed.</p></div><div className="content-prose content-prose--left"><p>For that purpose, see the <Link href="/font-download/">KrutiDev font download page</Link>. A font file and a converter are different tools.</p><p>The Updesh font converter keeps recent conversion snippets in current-page memory. Clear All removes the history. Sharing through WhatsApp or Gmail is an optional separate action.</p></div>
+          <div className="content-prose content-prose--left"><p>You can convert text in your browser without installing conversion software. To display legacy output, you may still need the matching font installed.</p></div><div className="content-prose content-prose--left"><p>For that purpose, see the <Link href="/font-download/">KrutiDev font download page</Link>. A font file and a converter are different tools.</p><p>The tool keeps recent conversion snippets in current-page memory. Clear All removes the history. Sharing through WhatsApp or Gmail is an optional separate action.</p></div>
         </div>
       </section>
 
@@ -356,10 +361,10 @@ export default function UpdeshConverterPage() {
       >
         <div className="container">
           <h2 id="common-issues-heading" className="section-heading">Common Issues When Using the Updesh Converter</h2>
-          <div className="myth-card-list"><div className="glass-card glass-card--myth"><h3 className="myth-card-title">Output Shows Latin Characters in MS Word</h3><p className="myth-card-text">If legacy output looks like keyboard characters, apply the matching KrutiDev 010 font. If Unicode output is unreadable, check the source font and direction.</p><p className="myth-card-text">Review a short sample in the Updesh converter rather than assuming every result is correct.</p></div>
-<div className="glass-card glass-card--myth"><h3 className="myth-card-title">Scanned PDF Text Does Not Convert</h3><p className="myth-card-text">A scanned PDF contains an image rather than selectable text. Extract text with an OCR tool first, review the extraction, then convert the appropriate encoding.</p><p className="myth-card-text">PDF extraction can also lose character order or formatting. Keep the original document.</p></div>
+          <div className="myth-card-list"><div className="glass-card glass-card--myth"><h3 className="myth-card-title">Output Shows Latin Characters in MS Word</h3><p className="myth-card-text">If legacy output looks like keyboard characters, apply the matching KrutiDev 010 font. If Unicode output is unreadable, check the source font and direction.</p><p className="myth-card-text">Review a short sample rather than assuming every result is correct.</p></div>
+<div className="glass-card glass-card--myth"><h3 className="myth-card-title">Scanned PDF Text Does Not Convert</h3><p className="myth-card-text">A scanned PDF contains an image rather than selectable text. Extract text with an OCR tool first, review the extraction, then convert the appropriate encoding.</p><p className="myth-card-text">PDF extraction can also lose character order or formatting. Keep the original document.</p><p>For Word files, copy a small selection rather than uploading the whole document. Review the converted text before restoring paragraph formatting in Word.</p></div>
 <div className="glass-card glass-card--myth"><h3 className="myth-card-title">Some Devanagari Sequences Look Wrong</h3><p className="myth-card-text">The Unicode-to-legacy engine removes ZWJ and ZWNJ. These characters can affect shaping; preserve the original and compare the output.</p><p className="myth-card-text">Use a representative test sample before converting a long document.</p></div>
-<div className="glass-card glass-card--myth"><h3 className="myth-card-title">Text From Another Legacy Font Looks Garbled</h3><p className="myth-card-text">The Updesh font converter implements the KrutiDev 010 mapping. Other font families can have different mappings; do not assume compatibility from the label.</p></div></div>
+<div className="glass-card glass-card--myth"><h3 className="myth-card-title">Text From Another Legacy Font Looks Garbled</h3><p className="myth-card-text">The Updesh font converter implements the KrutiDev 010 mapping. KrutiDev 055, Chanakya and other legacy fonts are not verified by this mapping. Do not assume compatibility from the label.</p></div></div>
         </div>
       </section>
 
