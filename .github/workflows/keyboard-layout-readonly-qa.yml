@@ -71,23 +71,12 @@ jobs:
             await p.goto(origin+paths[0],{waitUntil:'networkidle'});
             const widget=p.locator('.kbd-widget'),panel=widget.locator('.kbd-detail'),shift=widget.locator('.kbd-shift'),input=p.locator('#kbd-search-input');
             const waitText=async(loc,t)=>{await loc.getByText(t,{exact:true}).first().waitFor({state:'visible',timeout:10000})};
-            const key=async(stored)=>{await widget.locator('.kbd-key').filter({has: p.locator('.kbd-key__phys').getByText(stored,{exact:true})}).click()};
-            const choose=async(stored)=>{await widget.locator('.kbd-key__phys').getByText(stored,{exact:true}).click()};
+            const choose=async(stored)=>{await widget.locator('.kbd-key__phys').filter({hasText:new RegExp('^'+stored.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&')+'$')}).click()};
             ok('47 keys in normal layer',await widget.locator('.kbd-key').count()===47);
             await choose('d');await waitText(panel,'क');ok('normal d → क',await panel.locator('.kbd-detail__dev').innerText()==='क');
             await shift.click();await p.waitForFunction(()=>document.querySelector('.kbd-widget').dataset.shift==='on');
             await waitText(panel,'क्');ok('selection updates to Shift+D',await panel.locator('.kbd-detail__dev').innerText()==='क्');
-            for(const char of ['
-          JS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: keyboard-live-audit
-          path: |
-            keyboard-live-audit.json
-            keyboard-live-*.png
-          retention-days: 7
-, '%']){await choose(char);await waitText(panel,'Unresolved');ok('unresolved '+char+' no Unicode copy',await panel.getByRole('button',{name:/Copy Unicode character/}).count()===0)}
+            for(const char of [String.fromCharCode(36), '%']){await choose(char);await waitText(panel,'Unresolved');ok('unresolved '+char+' no Unicode copy',await panel.getByRole('button',{name:/Copy Unicode character/}).count()===0)}
             await shift.click();await p.waitForFunction(()=>document.querySelector('.kbd-widget').dataset.shift==='off');
             await p.keyboard.down('Shift');await p.waitForFunction(()=>document.querySelector('.kbd-widget').dataset.shift==='on');await p.keyboard.up('Shift');await p.waitForFunction(()=>document.querySelector('.kbd-widget').dataset.shift==='off');ok('physical browser Shift keydown/up',true);
             await choose('f');await panel.locator('.kbd-detail__warn').waitFor();ok('context key f warning', (await panel.innerText()).includes('before the consonant'));
