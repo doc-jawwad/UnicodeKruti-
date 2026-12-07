@@ -82,7 +82,7 @@ export const nirmalaUiFaqs = [
   {
     question: 'Does this work for CPCT and UPSSSC preparation?',
     answer:
-      'CPCT requires Unicode Hindi typing using Remington (GAIL) or InScript, not this tool's legacy output. Use the official practice resources. For UPSSSC, check your specific recruitment notice.',
+      'CPCT requires Unicode Hindi typing using Remington (GAIL) or InScript, not the legacy output from this tool. Use the official practice resources. For UPSSSC, check your specific recruitment notice.',
   },
   {
     question: "Why can't I just change the font to KrutiDev in MS Word?",
@@ -92,7 +92,7 @@ export const nirmalaUiFaqs = [
   {
     question: 'Can I convert Nirmala UI to Kruti Dev 10?',
     answer:
-      'This site's 10 and 010 modes use the same supported mapping. Check the required font and compare the output in your application.',
+      'The 10 and 010 modes on this site use the same supported mapping. Check the required font and compare the output in your application.',
   },
   {
     question: 'Does this converter work on mobile?',
