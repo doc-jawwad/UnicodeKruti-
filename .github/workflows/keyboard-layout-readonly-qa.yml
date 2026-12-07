@@ -1,4 +1,4 @@
-name: Keyboard layout live audit (read only)
+name: Keyboard layout draft preflight (local only)
 on:
   push:
     branches: [seo/keyboard-layout-readonly-qa-20261207]
@@ -17,15 +17,20 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - run: bash scripts/build-cloudflare.sh
       - run: npx playwright install chromium --with-deps
-      - name: Inspect live rendered page and public competitors
+      - name: Verify draft rendered output locally
         run: |
+          CLOUDFLARE_SEND_METRICS=false npx --yes wrangler@4.171.0 dev --local --ip 127.0.0.1 --port 4173 --config wrangler.recovery.jsonc >/tmp/kbd-wrangler.log 2>&1 &
+          trap 'kill $(jobs -p) 2>/dev/null || true' EXIT
+          for i in $(seq 1 90); do if curl -fsS --max-time 2 http://127.0.0.1:4173/sitemap.xml >/dev/null; then break; fi; sleep 2; done
+          curl -fsS --max-time 10 http://127.0.0.1:4173/sitemap.xml >/dev/null || { tail -n 80 /tmp/kbd-wrangler.log; exit 1; }
           node --input-type=module <<'JS'
           import {chromium} from 'playwright';
           import fs from 'node:fs/promises';
           import assert from 'node:assert/strict';
-          const origin='https://unicodekruti.com';
-          const paths=['/krutidev-keyboard-layout/','/','/font-download/','/krutidev-to-unicode-converter/','/krutidev-10-to-unicode-converter/','/unicode-to-krutidev-10-converter/','/mangal-to-krutidev-converter/','/nirmala-ui-to-krutidev-converter/','/updesh-converter/'];
+          const origin='http://127.0.0.1:4173';
+          const paths=['/krutidev-keyboard-layout/'];
           const terms=['kruti dev keyboard','kruti dev keyboard layout','kruti dev hindi typing chart','krutidev keyboard chart','kruti dev 010 keyboard layout','kruti dev keyboard layout pdf','kruti dev 010 keyboard pdf','hindi typing chart kruti dev','kruti dev chart','kruti dev typing chart','krutidev hindi typing chart','kruti dev hindi typing code chart','full stop in kruti dev 010','chandra bindu in kruti dev','kruti dev shortcut key chart pdf','kruti dev keyboard chart','kruti dev keyboard pdf','kruti dev font chart pdf','krutidev typing chart','kruti dev 010 keyboard chart','kruti dev 010 keyboard layout chart','kruti dev hindi typing keyboard','krutidev keyboard','kruti dev 010 keyboard','kruti dev code chart','hindi typing shortcut key a to z'];
           const b=await chromium.launch({headless:true});const ctx=await b.newContext({viewport:{width:1440,height:900},serviceWorkers:'block',acceptDownloads:true});
           await ctx.route('**/*',r=>{const u=new URL(r.request().url());return /google-analytics|googletagmanager|doubleclick|adsystem|facebook|clarity\\.ms/.test(u.hostname)?r.abort():r.continue()});
@@ -45,9 +50,13 @@ jobs:
           try{
             for(const path of paths){try{const res=await p.goto(origin+path,{waitUntil:'domcontentloaded',timeout:25000});await p.evaluate(()=>document.fonts.ready);const d=await capture();all.push({path,status:res.status(),...d});console.log('LIVE_PAGE',JSON.stringify({path,status:res.status(),title:d.title,description:d.description,canonical:d.canonical,words:d.words,counts:d.counts.map(({term,count,density})=>({term,count,density})),headings:d.headings,paragraphs:d.paragraphs.length,long:d.long,links:d.links.filter(x=>x.url.includes('/krutidev-keyboard-layout/')),faq:d.faq,schema:d.schema,intro:d.intro,ending:d.ending}));if(path===paths[0]){await p.screenshot({path:'keyboard-live-desktop.png',fullPage:true});console.log('KEYBOARD_COPY',JSON.stringify(d.segments));await p.setViewportSize({width:390,height:900});await p.reload({waitUntil:'domcontentloaded'});await p.evaluate(()=>document.fonts.ready);console.log('MOBILE_LAYOUT',JSON.stringify({overflow:await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2)}));await p.screenshot({path:'keyboard-live-mobile.png',fullPage:true});await p.setViewportSize({width:1440,height:900});}}catch(e){console.log('LIVE_PAGE_ERROR',path,String(e).slice(0,200));}}
             const pdf=await p.request.get(origin+'/downloads/kruti-dev-010-keyboard-layout-a4.pdf');const bytes=await pdf.body();console.log('PDF_HTTP',JSON.stringify({status:pdf.status(),bytes:bytes.length,pdf:bytes.subarray(0,5).toString()==='%PDF-'}));
-            const competitors=['https://sarkariexamtyping.com/kruti-dev-keyboard-chart.html','https://mykrutidev.com/kruti-dev-keyboard/','https://krutidevtools.com/keyboard/chart/','https://www.typingwale.com/typing-charts/hindi/krutidev','https://indiantypist.com/keyboards/hi-krutidev-010'];
-            const results=[];for(const url of competitors){try{const res=await p.goto(url,{waitUntil:'domcontentloaded',timeout:15000});if(res.status()>=400){console.log('COMPETITOR_ERROR',url,res.status());continue}const d=await capture();results.push({url,status:res.status(),...d});console.log('COMPETITOR',JSON.stringify({url,status:res.status(),title:d.title,words:d.words,headings:d.headings,faq:d.faq,description:d.description,copy:d.segments.filter(x=>/pdf|print|finger|code|shortcut|chandra|full stop|practice|layout/i.test(x.text)).slice(0,25)}));}catch(e){console.log('COMPETITOR_ERROR',url,String(e).slice(0,200));}}
-            await fs.writeFile('keyboard-live-audit.json',JSON.stringify({all,results},null,2));assert.equal(all.find(x=>x.path===paths[0])?.status,200);
+            const d=all[0];assert.equal(d.status,200);assert.equal(d.canonical,'https://unicodekruti.com/krutidev-keyboard-layout/');assert.equal(d.h1.length,1);assert.equal(d.faq.length,7);assert.equal(pdf.status(),200);assert.ok(bytes.subarray(0,5).toString()==='%PDF-');
+            const primary=d.counts.find(x=>x.term==='kruti dev keyboard'),secondary=d.counts.find(x=>x.term==='kruti dev keyboard layout');
+            const exact=s=>(s.match(/(?<![\p{L}\p{M}\p{N}])kruti dev keyboard(?![\p{L}\p{M}\p{N}])/giu)||[]).length;
+            const result={primary,secondary,words:d.words,primaryPass:primary.density>=0.5&&primary.density<=0.8,secondaryPass:secondary.density>=0.4&&secondary.density<=0.5,placements:[exact(d.intro),exact(d.ending)],paragraphs:d.paragraphs.length,overlong:d.long};
+            console.log('DRAFT_EDITORIAL',JSON.stringify(result));
+            await fs.writeFile('keyboard-live-audit.json',JSON.stringify({all,editorial:result},null,2));
+            assert.ok(result.primaryPass&&result.secondaryPass,'CL-030 density');assert.deepEqual(result.placements,[1,1]);assert.ok(secondary.locations.some(x=>x[0]==='H2'));assert.equal(d.long.length,0,'Desktop paragraph length');
           }finally{await b.close()}
           JS
       - uses: actions/upload-artifact@v4

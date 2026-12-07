@@ -45,15 +45,20 @@ export default function KeyboardLayoutPageBody() {
 
           <div className="content-prose kbd-prose">
             <p>
-              Kruti Dev 010 is a font, not a keyboard. You type on a normal QWERTY keyboard, and the
-              font gives the stored characters Hindi shapes, following the arrangement of a
-              Remington typewriter. The key rows on this page come from the character table our
-              converter uses to read Kruti Dev text.
+              The Kruti Dev keyboard layout follows a Remington-style arrangement on a normal QWERTY
+              keyboard. Kruti Dev 010 is a font, not a separate keyboard.
+            </p>
+            <p>
+              The font gives stored characters Hindi shapes. The key rows come from the character
+              table our converter uses to read Kruti Dev text.
             </p>
             <p>
               That table tells us what each stored character means; it is not the result of typing
-              tests in Word, which are still pending. With that caveat, the home row keys a, s, d,
-              f, g, h, j, k, l and ; correspond to <Hi>ं े क ि ह ी र ा स य</Hi>. The Shift layer
+              tests in Word, which are still pending.
+            </p>
+            <p>
+              With that caveat, the home row keys a, s, d, f, g, h, j, k, l and ; correspond to{' '}
+              <Hi>ं े क ि ह ी र ा स य</Hi>. The Shift layer
               adds half letters such as D for <Hi>क्</Hi> and extra letters such as N for{' '}
               <Hi>छ</Hi>.
             </p>
@@ -79,7 +84,7 @@ export default function KeyboardLayoutPageBody() {
             />
           </figure>
 
-          <h3 className="section-subheading">How to read normal keys, Shift keys and Hindi labels</h3>
+          <h3 className="section-subheading">How to read the Kruti Dev keyboard layout</h3>
           <div className="content-prose kbd-prose">
             <p>
               Every key on this page can be described in four ways, and mixing them up causes
@@ -105,11 +110,11 @@ export default function KeyboardLayoutPageBody() {
         <div className="container">
           <h2 className="section-heading">Download the Kruti Dev Keyboard Chart PDF</h2>
 
-          <h3 className="section-subheading">Print the full A4 Hindi keyboard chart</h3>
+          <h3 className="section-subheading">Kruti Dev 010 Keyboard PDF — Print the A4 Chart</h3>
           <div className="content-prose kbd-prose">
             <p>
-              Download the PDF, open it and print it on A4. Keep the printed sheet next to your
-              keyboard while you work, and use it as a quick reference.
+              Download the Kruti Dev 010 keyboard PDF, open it and print it on A4. Check the print
+              preview so that no keys are cut off. Keep the sheet beside your keyboard.
             </p>
             <p>
               <a className="btn-primary" href={KEYBOARD_PDF_PATH} download>
@@ -121,10 +126,15 @@ export default function KeyboardLayoutPageBody() {
           <h3 className="section-subheading">What the downloadable chart includes</h3>
           <div className="content-prose kbd-prose">
             <p>
-              The chart shows the Normal layer and the Shift layer, with a legend, the mapping
-              status and generation date, this page&apos;s address, and Unicode Devanagari labels set in Noto
-              Sans Devanagari. Use the PDF as a quick reference, and come back to the tables below
-              when you need the exact entry for one character.
+              The printable Kruti Dev keyboard layout shows the Normal and Shift layers, the legend,
+              mapping status, generation date and page address.
+            </p>
+            <p>
+              Unicode Devanagari labels use Noto Sans Devanagari. Use the tables below for individual
+              character entries. This PDF is a key reference, not a font installer or an Alt-code list.
+            </p>
+            <p lang="hi">
+              कृतिदेव 010 कीबोर्ड चार्ट में सामान्य और Shift कुंजियाँ देखें। PDF डाउनलोड करने से फ़ॉन्ट इंस्टॉल नहीं होता।
             </p>
           </div>
         </div>
@@ -132,12 +142,15 @@ export default function KeyboardLayoutPageBody() {
 
       <section className="content-block section-alt" id="key-chart">
         <div className="container">
-          <h2 className="section-heading">Complete Kruti Dev Hindi Typing Key Chart</h2>
+          <h2 className="section-heading">Kruti Dev Hindi Typing Chart — Normal, Shift and Character Codes</h2>
           <div className="content-prose kbd-prose">
             <p>
-              The tables below are decoder-derived: they show how the Kruti Dev character table in
-              our Kruti Dev to Unicode converter reads each stored character. They are not the
-              result of typing on a physical keyboard, and each carries a status line.
+              Use the Kruti Dev keyboard layout above to locate keys; the Kruti Dev Hindi typing chart
+              below shows the stored characters and their decoded Hindi output.
+            </p>
+            <p>
+              The tables are decoder-derived, not the result of typing on a physical keyboard.
+              Each carries a status line.
             </p>
             <p>
               We have also left out Shift+4 and Shift+5 for now, because our table and an external
@@ -149,7 +162,7 @@ export default function KeyboardLayoutPageBody() {
             <KeySearch />
           </div>
 
-          <h3 className="section-subheading">Consonants, vowels and half-letter keys</h3>
+          <h3 className="section-subheading">How to Read the Kruti Dev Hindi Typing Code Chart</h3>
           <div className="content-prose kbd-prose">
             <p>
               Kruti Dev has full letters and half letters. A full letter such as <Hi>क</Hi> is a
@@ -197,10 +210,22 @@ export default function KeyboardLayoutPageBody() {
           <div className="content-prose kbd-prose">
             <p>
               In this font the number keys give the usual digits 0 to 9, not Devanagari digits (
-              <Hi>०१२३</Hi>), so do not expect the top row to type Hindi numerals. A few
-              punctuation marks sit on keys with different printed symbols, which is why a full
-              stop or a comma can seem to &quot;be on the wrong key&quot;. Remember too that
-              Unicode digits and Alt codes are separate things from these keys.
+              <Hi>०१२३</Hi>). Unicode digits and Alt codes are separate from these keys.
+            </p>
+            <p>
+              A few punctuation marks sit on keys with different printed symbols. The table below
+              distinguishes the English key from the decoded output.
+            </p>
+          </div>
+          <h4 className="section-subsubheading">Full Stop in Kruti Dev 010: Period or Hindi Danda?</h4>
+          <div className="content-prose kbd-prose">
+            <p>
+              In our decoder table, the hyphen key <kbd>-</kbd> gives a period (.), while the stored
+              capital <kbd>A</kbd> gives the Hindi danda (<Hi>।</Hi>), also called purna viram.
+            </p>
+            <p>
+              On the assumed QWERTY mapping, that capital A is Shift+A. Confirm both in your own
+              Kruti Dev 010 setup; we have not physically tested them in Word.
             </p>
           </div>
           <PunctuationTable />
@@ -215,7 +240,7 @@ export default function KeyboardLayoutPageBody() {
 
       <section className="content-block section-dark" id="how-to-type">
         <div className="container">
-          <h2 className="section-heading">How to Type Hindi Using the Kruti Dev Keyboard</h2>
+          <h2 className="section-heading">How to Type Hindi Using the Kruti Dev Keyboard Layout</h2>
 
           <h3 className="section-subheading">Set up Kruti Dev 010 in Microsoft Word</h3>
           <div className="content-prose kbd-prose">
@@ -234,9 +259,8 @@ export default function KeyboardLayoutPageBody() {
           <h3 className="section-subheading">Start with the home row and common keys</h3>
           <div className="content-prose kbd-prose">
             <p>
-              Rest your fingers on the home row (<Hi>होम रो</Hi>): a s d f g h j k l ;. Then try
-              this order. The outputs come from the converter table, so confirm them on your own
-              setup:
+              Start with the home row of the Kruti Dev keyboard layout (<Hi>होम रो</Hi>): a s d f g h j k l ;.
+              Try these examples from the converter table and confirm the outputs on your own setup:
             </p>
           </div>
           <ol className="content-numbered-list kbd-list">
@@ -253,8 +277,8 @@ export default function KeyboardLayoutPageBody() {
           </ol>
           <div className="content-prose kbd-prose">
             <p>
-              Do not rush to the Shift layer. Once the home row feels natural, the Shift keys are
-              just the same hand positions with one extra finger.
+              Use the Kruti Dev typing chart to locate each Shift character before trying it. Learn the
+              home row first, then practise the same positions with Shift.
             </p>
           </div>
 
@@ -322,10 +346,24 @@ export default function KeyboardLayoutPageBody() {
               is just a stored letter, and the font decides how it looks.
             </p>
             <p>
-              We have not tested Alt codes on Windows with Kruti Dev 010, and the Alt-code lists we
-              compared disagree with each other and, in at least one case, with the character table
-              our converter uses. For that reason this page does not publish an Alt-code table.
-              Please treat any such list with caution until it has been checked on your own setup.
+              We have not tested Alt codes on Windows with Kruti Dev 010. The lists we compared disagree
+              with each other and, in at least one case, with our converter table.
+            </p>
+            <p>
+              For that reason the Kruti Dev keyboard chart PDF does not contain an Alt-code list.
+              Verify any suggested Alt-code sequence on your own setup.
+            </p>
+          </div>
+
+          <h3 className="section-subheading">Chandra Bindu in Kruti Dev (ँ)</h3>
+          <div className="content-prose kbd-prose">
+            <p>
+              The chandrabindu (<Hi>ँ</Hi>, U+0901) is different from anusvara (<Hi>ं</Hi>), whose
+              stored key is a. Our converter maps the stored character <kbd>¡</kbd> to chandrabindu.
+            </p>
+            <p>
+              The <kbd>¡</kbd> symbol is a stored legacy character, not a verified physical key
+              combination or Windows Alt code. This chart does not give an untested shortcut for it.
             </p>
           </div>
 
@@ -355,10 +393,12 @@ export default function KeyboardLayoutPageBody() {
           <h3 className="section-subheading">Font, encoding and keyboard layout explained</h3>
           <div className="content-prose kbd-prose">
             <p>
-              Three different things are often mixed up here: a font (how letters look), an
-              encoding (how text is stored) and a keyboard layout (which key types what). Kruti Dev
-              010 is a legacy font whose text is stored as English-looking characters, typed on
-              QWERTY in a Remington-style arrangement.
+              Three things are often mixed up: a font (how letters look), an encoding (how text is stored)
+              and a keyboard layout (which key types what).
+            </p>
+            <p>
+              The Kruti Dev keyboard layout follows a Remington-style QWERTY arrangement. Kruti Dev
+              010 is a legacy font whose text is stored as English-looking characters.
             </p>
             <p>
               In Unicode, Hindi is stored as real Devanagari characters; <Hi>ि</Hi>, for example, is
@@ -376,7 +416,10 @@ export default function KeyboardLayoutPageBody() {
           <div className="content-prose kbd-prose">
             <p>
               Follow your own exam notice and admit card, because requirements change by board and
-              by year. As an example of why this matters, the{' '}
+              by year.
+            </p>
+            <p>
+              As an example of why this matters, the{' '}
               <Ext href={KEYBOARD_REFERENCES.cpctFaq}>CPCT FAQ</Ext> we read on 18 October 2026
               lists Remington (Gail) and InScript in Unicode as the available layouts, and does not
               mention Kruti Dev.
@@ -414,9 +457,11 @@ export default function KeyboardLayoutPageBody() {
           <div className="content-prose kbd-prose">
             <p>
               Wrong results often come from the order of the stored characters. If <Hi>ि</Hi> lands
-              on the wrong letter, the f may be after the consonant instead of before it. The reph
-              is placed over what comes before Z, which can be a consonant together with its matra,
-              so check what you typed just before Z.
+              on the wrong letter, the f may be after the consonant instead of before it.
+            </p>
+            <p>
+              The reph is placed over what comes before Z, which can be a consonant together with
+              its matra, so check what you typed just before Z.
             </p>
             <p>
               If half letters or extra letters appear when you did not mean to use Shift, check the
@@ -424,9 +469,9 @@ export default function KeyboardLayoutPageBody() {
               punctuation keys, and we have not tested how it behaves with Kruti Dev in Word.
             </p>
             <p>
-              If symbols seem to be on different keys than the chart shows, your keyboard layout
-              setting may not be US English, and settings differ by system. For <Hi>ट्र</Hi> and{' '}
-              <Hi>ड्र</Hi>, no verified sequence is listed yet.
+              If the Kruti Dev keyboard layout seems wrong, check whether your system is using US English
+              QWERTY; settings differ by system. For <Hi>ट्र</Hi> and <Hi>ड्र</Hi>, no verified
+              sequence is listed yet.
             </p>
           </div>
 
@@ -434,10 +479,12 @@ export default function KeyboardLayoutPageBody() {
           <div className="content-prose kbd-prose">
             <p>
               Typing gives you Kruti Dev text, which stays readable only with the font. A converter
-              gives you either Unicode or Kruti Dev, depending on the direction. The output can
-              also contain special characters that are not meant to be read as keystrokes: the
-              converter stores <Hi>प्रकाश</Hi> as çdk&apos;k, for example. So copy converter output
-              instead of retyping it, and check conjuncts afterwards.
+              gives you either Unicode or Kruti Dev, depending on the direction.
+            </p>
+            <p>
+              Converter output can include special stored characters rather than keystrokes: for
+              example, <Hi>प्रकाश</Hi> is stored as çdk&apos;k. Copy converter output instead of
+              retyping it, and check conjuncts afterwards.
             </p>
           </div>
           <ToolChoiceTable />
@@ -473,7 +520,7 @@ export default function KeyboardLayoutPageBody() {
               For the reverse direction, try the{' '}
               <Link href="/krutidev-to-unicode-converter/">Kruti Dev to Unicode converter</Link>, and
               get the <Link href="/font-download/">Kruti Dev font</Link> if you need it. Keep this
-              Kruti Dev keyboard guide open whenever a matra or half letter refuses to appear.
+              Kruti Dev keyboard layout open whenever a matra or half letter refuses to appear.
             </p>
             <p className="kbd-sources">
               <strong>Sources checked:</strong>{' '}
