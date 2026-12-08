@@ -1,19 +1,19 @@
 export const nirmalaUiMeta = {
   title: 'Nirmala UI to KrutiDev Converter — Free Online Tool',
   description:
-    'Convert Nirmala UI to KrutiDev 010 instantly — free, browser-only, no signup. Works for Mangal, Kokila, and all Unicode Hindi. CPCT, UPSSSC, and UP government ready.',
+    'Convert Nirmala UI to KrutiDev 010 online. Paste Unicode Hindi, copy the legacy output and apply KrutiDev 010 in Word. Free, no signup.',
   path: '/nirmala-ui-to-krutidev-converter',
   datePublished: '2026-09-10',
-  dateModified: '2026-09-11',
+  dateModified: '2026-12-07',
 };
 
 export const nirmalaUiAppDescription =
-  'Free browser-based tool that converts Nirmala UI, Mangal, Kokila, and all Unicode Devanagari Hindi text to KrutiDev 010 encoding. No signup, no install, no character limit. Runs entirely in your browser.';
+  'Free browser-based tool that converts supported Unicode Devanagari Hindi displayed in Nirmala UI, Mangal or Kokila to KrutiDev 010 encoding. No signup required.';
 
 export const nirmalaUiWebPageDescription = nirmalaUiMeta.description;
 
 export const nirmalaUiHowToDescription =
-  'Convert Nirmala UI or any Unicode Hindi text to KrutiDev 010 encoding using the UnicodeKruti free online tool. No download or signup required. Done in under 10 seconds.';
+  'Convert supported Nirmala UI or other Unicode Hindi text to KrutiDev 010 encoding using this free tool. No signup required.';
 
 export const nirmalaUiAlternateNames = [
   'Nirmala to KrutiDev Converter',
@@ -26,8 +26,8 @@ export const nirmalaUiAlternateNames = [
 export const nirmalaUiFeatureList = [
   'Real-time Nirmala UI to KrutiDev conversion',
   'No server upload — browser-only processing',
-  'CPCT and UPSSSC exam ready output',
-  'Supports Nirmala UI, Mangal, Kokila, Arial Unicode',
+  'KrutiDev 010 output for compatible legacy workflows',
+  'Accepts supported Unicode Hindi copied from Nirmala UI, Mangal, Kokila or Arial Unicode MS',
 ] as const;
 
 /** Schema + visible TOC — ids must match section anchors in NirmalaUiPageBody. */
@@ -36,7 +36,7 @@ export const nirmalaUiToc = [
   { id: 'how-to-convert', label: 'How to Convert Nirmala UI to KrutiDev' },
   { id: 'does-font-matter', label: 'Does the Source Font Matter?' },
   { id: 'who-uses', label: 'Who Uses This Tool?' },
-  { id: 'expert-validation', label: 'Expert Validation' },
+  { id: 'expert-validation', label: 'Conversion Method' },
   { id: 'common-errors', label: 'Common Errors and Fixes' },
   { id: 'faq', label: 'Frequently Asked Questions' },
 ];
@@ -45,15 +45,15 @@ export const nirmalaUiToc = [
 export const nirmalaUiHowToSteps = [
   {
     name: 'Copy your Nirmala UI text',
-    text: 'Copy Hindi text from any modern source — a government portal, WhatsApp, Google Docs, MS Word, or an Excel cell. If your text shows correctly on a phone without installing a special font, it is Unicode and this tool will handle it.',
+    text: 'Copy Unicode Hindi text from your Word document, Excel cell, website or messaging app. Try a short sample if you are unsure of its encoding.',
   },
   {
     name: 'Paste into the converter',
-    text: 'Paste your text into the input box. Conversion runs live in your browser as you type or paste — there is no Convert button. Long documents convert the same way.',
+    text: 'Paste your text into the left input box. The right-hand output updates as you type or paste. Check a sample before converting long documents.',
   },
   {
     name: 'Copy the KrutiDev 010 output',
-    text: 'Copy the output from the right box. Paste into MS Word. Select the pasted text and apply KrutiDev 010 from the font list. Your Hindi will display correctly.',
+    text: 'Copy the output from the right box. Paste it into MS Word, select the text and apply KrutiDev 010. Check the Hindi and formatting against the original.',
   },
 ];
 
@@ -61,28 +61,28 @@ export const nirmalaUiFaqs = [
   {
     question: 'Is Nirmala UI a Unicode font?',
     answer:
-      'Yes. Nirmala UI is a Unicode Devanagari font created by Tiro Typeworks and commissioned by Microsoft. It uses the Devanagari Unicode block (U+0900 to U+097F). All Hindi text in Nirmala UI is Unicode text.',
+      'Yes. Nirmala UI is a Microsoft font family with Devanagari support. Microsoft lists Tiro Typeworks among its designers. Hindi text displayed in Nirmala UI is already Unicode, so a Nirmala UI to Unicode conversion is not needed. To display existing Unicode Hindi in Nirmala UI, select that font in your app.',
   },
   {
     question: 'How do I convert Nirmala UI to KrutiDev 010?',
     answer:
-      'Paste your Nirmala UI text into the converter box above. Copy the KrutiDev output. Paste into MS Word and apply KrutiDev 010 font. Done in under 10 seconds.',
+      'Paste your Unicode Hindi text into the converter. Copy the result into MS Word, apply KrutiDev 010 and review the output.',
   },
   {
     question:
       'Is converting Nirmala UI to KrutiDev the same as converting Mangal to KrutiDev?',
     answer:
-      'Yes. Both fonts use the same Unicode Devanagari code points (U+0900 to U+097F). The KrutiDev 010 output is identical regardless of whether the source text is in Nirmala UI, Mangal, Kokila, or Arial Unicode.',
+      'Yes, for identical supported Unicode Hindi text. Nirmala UI and Mangal change the appearance, not the underlying character codes.',
   },
   {
     question: 'Can I convert Kokila or Arial Unicode to KrutiDev here?',
     answer:
-      'Yes. Kokila, Arial Unicode MS, Aparajita, and Gargi are all Unicode Devanagari fonts. Paste text from any of them and the KrutiDev 010 output is identical.',
+      'Yes, if the pasted text is supported Unicode Hindi. For identical input, changing the display font does not change the conversion.',
   },
   {
     question: 'Does this work for CPCT and UPSSSC preparation?',
     answer:
-      'Yes. The KrutiDev 010 output matches what CPCT (MP government) and UPSSSC (UP government) exam software expects. Convert your practice material here, apply the font in Word, and your text is exam-ready.',
+      'CPCT requires Unicode Hindi typing using Remington (GAIL) or InScript, not the legacy output from this tool. Use the official practice resources. For UPSSSC, check your specific recruitment notice.',
   },
   {
     question: "Why can't I just change the font to KrutiDev in MS Word?",
@@ -90,19 +90,19 @@ export const nirmalaUiFaqs = [
       'Changing the font name in Word only changes how characters look on screen. It does not re-encode the text. Nirmala UI uses Unicode code points. KrutiDev expects ASCII-mapped positions. This converter re-encodes the data correctly before you apply the font.',
   },
   {
-    question: 'Does this work for Nirmala UI to KrutiDev 10?',
+    question: 'Can I convert Nirmala UI to Kruti Dev 10?',
     answer:
-      'Yes. KrutiDev 10 and KrutiDev 010 share the same character mapping. Output from this tool works for both versions.',
+      'The 10 and 010 modes on this site use the same supported mapping. Check the required font and compare the output in your application.',
   },
   {
     question: 'Does this converter work on mobile?',
     answer:
-      'Yes. It runs in Chrome, Safari, and Firefox on Android and iPhone. No app download needed.',
+      'The converter is browser-based and does not require an app download. Legacy Hindi display depends on whether the receiving app can use the matching KrutiDev font.',
   },
   {
     question: 'Is my text uploaded to a server?',
     answer:
-      'No. All conversion runs in your browser using JavaScript. Your text is never sent to any server. Government files, legal records, and personal documents stay completely on your device.',
+      'Conversion runs locally in your browser. Recent conversions can remain in page memory. Sharing or exporting the result is a separate action.',
   },
 ];
 
@@ -111,12 +111,12 @@ export const nirmalaUiFaqsHindi = [
   {
     question: 'निर्मला UI क्या है?',
     answer:
-      'निर्मला UI माइक्रोसॉफ्ट का आधिकारिक यूनिकोड हिंदी फॉन्ट है। विंडोज 10 और 11 में यही डिफॉल्ट फॉन्ट है।',
+      'निर्मला UI माइक्रोसॉफ्ट का एक फॉन्ट परिवार है, जिसमें देवनागरी का समर्थन है। यह विंडोज 10 और 11 में उपलब्ध है।',
   },
   {
     question: 'क्या निर्मला UI यूनिकोड है?',
     answer:
-      'हाँ। निर्मला UI पूरी तरह यूनिकोड फॉन्ट है। इसमें हिंदी अक्षर U+0900 से U+097F कोड पॉइंट्स पर स्टोर होते हैं।',
+      'हाँ। निर्मला UI देवनागरी का समर्थन करने वाला यूनिकोड फॉन्ट है। इसमें दिखने वाला हिंदी टेक्स्ट पहले से यूनिकोड होता है; उसे अलग से यूनिकोड में बदलने की ज़रूरत नहीं है।',
   },
   {
     question: 'निर्मला UI को कृतिदेव में कैसे बदलें?',
@@ -126,11 +126,11 @@ export const nirmalaUiFaqsHindi = [
   {
     question: 'क्या यह CPCT और UPSSSC के लिए काम करता है?',
     answer:
-      'हाँ। यह कन्वर्टर CPCT और UPSSSC परीक्षाओं के लिए सही KrutiDev 010 आउटपुट देता है।',
+      'CPCT में यूनिकोड हिंदी टाइपिंग के लिए Remington (GAIL) या InScript की आवश्यकता है। यह टूल पुराना KrutiDev आउटपुट देता है। UPSSSC के लिए संबंधित भर्ती की आधिकारिक सूचना देखें।',
   },
   {
     question: 'क्या मोबाइल पर काम करता है?',
     answer:
-      'हाँ। किसी भी मोबाइल ब्राउज़र में काम करता है। कोई ऐप या इंस्टॉलेशन नहीं चाहिए।',
+      'यह ब्राउज़र में चलता है। KrutiDev टेक्स्ट सही दिखने के लिए संबंधित ऐप में उपयुक्त फॉन्ट चाहिए।',
   },
 ];

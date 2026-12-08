@@ -29,7 +29,7 @@ export default function NirmalaUiToKrutidevTool() {
             <li>Nirmala UI to KrutiDev 010</li>
             <li>Kokila to KrutiDev 010</li>
             <li>Mangal to KrutiDev 010</li>
-            <li>All Unicode Devanagari to KrutiDev 010</li>
+            <li>Supported Unicode Hindi to KrutiDev 010</li>
           </ul>
         }
       />

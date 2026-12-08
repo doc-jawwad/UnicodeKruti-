@@ -265,7 +265,7 @@ export const ALL_ROUTES = [
     title: 'Nirmala UI to KrutiDev Converter',
     priority: 0.8,
     changeFrequency: 'monthly' as const,
-    lastModified: '2026-09-10',
+    lastModified: '2026-12-07',
   },
   {
     href: '/font-download/',
@@ -361,7 +361,7 @@ export const SITEMAP_ROUTES = [
   {
     href: '/nirmala-ui-to-krutidev-converter/',
     title: 'Nirmala UI to KrutiDev Converter',
-    lastModified: '2026-09-10',
+    lastModified: '2026-12-07',
     changeFrequency: 'monthly' as const,
     priority: 0.8,
   },

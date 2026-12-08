@@ -118,12 +118,12 @@ export const CONVERTER_WEB_APP_BY_PATH: Record<
   '/nirmala-ui-to-krutidev-converter': {
     name: 'Nirmala UI to KrutiDev Converter',
     description:
-      'Free browser-based tool that converts Nirmala UI, Mangal, Kokila, and all Unicode Devanagari Hindi to KrutiDev 010 encoding. No signup, no install, no character limit.',
+      'Free browser-based tool that converts supported Unicode Devanagari Hindi displayed in Nirmala UI, Mangal or Kokila to KrutiDev 010 encoding. No signup required.',
     featureList: [
       'Real-time Nirmala UI to KrutiDev conversion',
       'No server upload — browser-only processing',
-      'CPCT and UPSSSC exam ready output',
-      'Supports Nirmala UI, Mangal, Kokila, Arial Unicode',
+      'KrutiDev 010 output for compatible legacy workflows',
+      'Accepts supported Unicode Hindi copied from Nirmala UI, Mangal, Kokila or Arial Unicode MS',
     ],
   },
 };
