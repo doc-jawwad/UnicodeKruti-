@@ -163,8 +163,8 @@ export default function NirmalaUiPageBody() {
               changes its appearance, not its character codes.
             </p>
             <p>
-              For Nirmala to KrutiDev conversion, paste the text rather than
-              changing its font name. The{' '}
+              For the Nirmala UI to KrutiDev conversion, paste the text
+              rather than changing its font name. The{' '}
               <Link href="/">Unicode to KrutiDev converter</Link> on our homepage
               uses the same 010 mapping.
             </p>
