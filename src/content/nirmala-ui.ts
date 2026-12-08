@@ -4,7 +4,7 @@ export const nirmalaUiMeta = {
     'Convert Nirmala UI to KrutiDev 010 online. Paste Unicode Hindi, copy the legacy output and apply KrutiDev 010 in Word. Free, no signup.',
   path: '/nirmala-ui-to-krutidev-converter',
   datePublished: '2026-09-10',
-  dateModified: '2026-12-07',
+  dateModified: '2026-12-08',
 };
 
 export const nirmalaUiAppDescription =
