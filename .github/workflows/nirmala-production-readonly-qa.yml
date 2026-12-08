@@ -14,5 +14,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Verify deployed Cloudflare production page, sitemap and robots
+      - run: npm ci
+      - name: Verify deployed Cloudflare production page, sitemap, robots and browser behaviour
         run: node scripts/nirmala-live-verify.mjs
