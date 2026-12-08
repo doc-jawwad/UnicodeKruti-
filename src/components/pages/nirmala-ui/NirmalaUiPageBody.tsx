@@ -390,8 +390,9 @@ export default function NirmalaUiPageBody() {
                 Conjuncts like क्ष or ज्ञ are wrong
               </h3>
               <p className="myth-card-text">
-                If your input looks like Latin letters or symbols rather than
-                Hindi, it may already use a legacy encoding. This page converts
+                KrutiDev to Nirmala UI is the reverse direction. If your
+                input looks like Latin letters or symbols rather than Hindi,
+                it may already use a legacy encoding. This page converts
                 Unicode Hindi to KrutiDev, so use the{' '}
                 <Link href="/krutidev-to-unicode-converter/">
                   KrutiDev to Unicode Converter
