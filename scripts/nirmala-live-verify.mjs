@@ -58,7 +58,7 @@ try {
   await page.close();
   const home = await browser.newPage();
   await home.goto(base + '/', { waitUntil: 'domcontentloaded', timeout: 45000 });
-  const incoming = await home.locator('a[href]').evaluateAll(links => links.some(a => a.getAttribute('href') === route || a.getAttribute('href') === route.slice(0, -1)));
+  const incoming = await home.locator('a[href]').evaluateAll(links => links.some(a => a.getAttribute('href') === '/nirmala-ui-to-krutidev-converter/' || a.getAttribute('href') === '/nirmala-ui-to-krutidev-converter'));
   check('live homepage links to Nirmala page', incoming);
   await home.close();
 } catch (error) {
