@@ -123,7 +123,7 @@ export const CONVERTER_WEB_APP_BY_PATH: Record<
       'Real-time Nirmala UI to KrutiDev conversion',
       'No server upload — browser-only processing',
       'KrutiDev 010 output for compatible legacy workflows',
-      'Supports Nirmala UI, Mangal, Kokila, Arial Unicode',
+      'Accepts supported Unicode Hindi copied from Nirmala UI, Mangal, Kokila or Arial Unicode MS',
     ],
   },
 };
