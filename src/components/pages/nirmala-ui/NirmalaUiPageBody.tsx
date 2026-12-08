@@ -58,9 +58,9 @@ export default function NirmalaUiPageBody() {
               depends on your application and settings.
             </p>
             <p>
-              Nirmala UI stores Hindi using Unicode. Specifically, it uses
-              Devanagari code points U+0900 to U+097F — the international
-              standard for Hindi characters defined by the Unicode Consortium.
+              Nirmala UI displays Hindi text whose characters are represented
+              using Unicode. The font controls how those characters look on
+              screen; it does not create a separate Nirmala-only text encoding.
             </p>
             <p>
               KrutiDev does not use Unicode. It maps Hindi letters onto ASCII
@@ -149,17 +149,18 @@ export default function NirmalaUiPageBody() {
           </h2>
           <div className="content-prose content-prose--left">
             <p>
-              No. This is the part most people get wrong.
+              Usually, no. The source font controls how Unicode text looks,
+              not which Unicode characters are stored.
             </p>
             <p>
               Nirmala UI, Mangal, Kokila, Arial Unicode MS, Aparajita, and Gargi
-              can display Unicode Devanagari. For identical Unicode text, the
-              converter gives the same supported legacy output regardless of
-              which of these fonts displays the input.
+              can display Unicode Devanagari. For identical supported Unicode
+              Hindi text, the converter receives the same character sequence
+              regardless of which font displays it.
             </p>
             <p>
-              The font name only changes how text looks on your screen. The data
-              underneath is identical.
+              When the underlying text is Unicode, changing its display font
+              changes its appearance, not its character codes.
             </p>
             <p>
               For Nirmala to KrutiDev conversion, paste the text rather than
@@ -192,14 +193,14 @@ export default function NirmalaUiPageBody() {
                   <td>
                     <strong>Nirmala UI</strong>
                   </td>
-                  <td>Unicode — supplied with Windows</td>
+                  <td>Unicode — Microsoft font family</td>
                   <td>Yes</td>
                 </tr>
                 <tr>
                   <td>
                     <strong>Mangal</strong>
                   </td>
-                  <td>Unicode — Windows bundled</td>
+                  <td>Unicode Devanagari font</td>
                   <td>Yes</td>
                 </tr>
                 <tr>
@@ -213,7 +214,7 @@ export default function NirmalaUiPageBody() {
                   <td>
                     <strong>Arial Unicode MS</strong>
                   </td>
-                  <td>Unicode — Office bundled</td>
+                  <td>Unicode font; installation varies</td>
                   <td>Yes</td>
                 </tr>
                 <tr>
@@ -255,9 +256,9 @@ export default function NirmalaUiPageBody() {
 
           <div className="content-prose content-prose--left glass-card glass-card--lg glass-card--mt">
             <p>
-              <strong>Simple check:</strong> if Hindi text remains readable when
-              you paste it into a Unicode-aware plain-text editor, it is likely
-              Unicode. Try a short sample and review the result.
+              <strong>Simple check:</strong> if pasted Hindi remains readable in
+              a Unicode-aware app without the legacy font installed, that is a
+              useful clue it is Unicode. If unsure, test a short sample first.
             </p>
           </div>
         </div>
@@ -316,10 +317,10 @@ export default function NirmalaUiPageBody() {
           </h3>
           <div className="content-prose content-prose--left">
             <p>
-              Newspaper typesetters and printing press operators receive Unicode
-              documents from clients but need KrutiDev 010 for PageMaker and
-              CorelDRAW workflows. This converter bridges that gap without any
-              software installation.
+              Some legacy PageMaker and CorelDRAW workflows still request
+              KrutiDev 010 text. Confirm the recipient's required encoding before
+              converting; this tool changes supported Unicode Hindi into that
+              legacy format.
             </p>
           </div>
 
@@ -386,11 +387,13 @@ export default function NirmalaUiPageBody() {
                 Conjuncts like क्ष or ज्ञ are wrong
               </h3>
               <p className="myth-card-text">
-                If you mean KrutiDev to Nirmala UI, use the{' '}
+                If your input looks like Latin letters or symbols rather than
+                Hindi, it may already use a legacy encoding. This page converts
+                Unicode Hindi to KrutiDev, so use the{' '}
                 <Link href="/krutidev-to-unicode-converter/">
                   KrutiDev to Unicode Converter
-                </Link>{' '}first. Its Unicode output can be displayed in Nirmala UI.
-                Devlys and Chanakya are not guaranteed to use this mapping.
+                </Link>{' '}for supported KrutiDev 010/10 input. Devlys and
+                Chanakya use different mappings and are not guaranteed here.
               </p>
             </div>
 
