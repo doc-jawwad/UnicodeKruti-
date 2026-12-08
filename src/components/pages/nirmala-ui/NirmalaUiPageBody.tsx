@@ -207,7 +207,7 @@ export default function NirmalaUiPageBody() {
                   <td>
                     <strong>Kokila</strong>
                   </td>
-                  <td>Unicode — Windows bundled</td>
+                  <td>Unicode Devanagari font</td>
                   <td>Yes</td>
                 </tr>
                 <tr>
