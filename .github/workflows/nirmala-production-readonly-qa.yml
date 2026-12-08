@@ -8,6 +8,7 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    # Re-run after the final 8 December Cloudflare deployment.
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
