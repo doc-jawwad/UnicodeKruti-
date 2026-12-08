@@ -33,5 +33,39 @@ const entry = nirmalaAt >= 0 && entryEnd > nirmalaAt ? sitemap.text.slice(nirmal
 check('Nirmala sitemap lastmod matches publication date', entry.includes('<lastmod>2026-12-08</lastmod>'), entry || 'entry missing');
 const robots = await get('/robots.txt');
 check('robots HTTP 200 and sitemap declared', robots.response.status === 200 && robots.text.includes('Sitemap: https://unicodekruti.com/sitemap.xml'));
+
+import { chromium } from 'playwright';
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const response = await page.goto(base + route, { waitUntil: 'domcontentloaded', timeout: 45000 });
+  check('live browser page loads', response?.status() === 200, String(response?.status()));
+  const input = page.locator('textarea:visible').first();
+  await input.fill('क');
+  await page.waitForFunction(() => {
+    const areas = [...document.querySelectorAll('textarea')].filter(el => el.offsetParent !== null);
+    return areas.length >= 2 && areas[1].value.trim() === 'd';
+  }, null, { timeout: 10000 });
+  check('live converter smoke test क → d', true);
+  const outbound = await page.locator('main a[href]').evaluateAll(links => links.map(a => a.getAttribute('href')));
+  check('live outbound homepage link', outbound.includes('/'));
+  check('live outbound reverse converter link', outbound.includes('/krutidev-to-unicode-converter/'));
+  check('live outbound Mangal converter link', outbound.includes('/mangal-to-krutidev-converter/'));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(300);
+  const mobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
+  check('live mobile no horizontal overflow', !mobileOverflow);
+  await page.close();
+  const home = await browser.newPage();
+  await home.goto(base + '/', { waitUntil: 'domcontentloaded', timeout: 45000 });
+  const incoming = await home.locator('a[href]').evaluateAll(links => links.some(a => a.getAttribute('href') === route || a.getAttribute('href') === route.slice(0, -1)));
+  check('live homepage links to Nirmala page', incoming);
+  await home.close();
+} catch (error) {
+  check('live browser interaction checks', false, error.message);
+} finally {
+  await browser.close();
+}
+
 console.log('SUMMARY ' + JSON.stringify({ passed: checks.filter(x => x.ok).length, failed: checks.filter(x => !x.ok).length, checks }));
 if (checks.some(x => !x.ok)) process.exitCode = 1;
