@@ -1,0 +1,17 @@
+name: Nirmala production read-only G5 verification
+on:
+  push:
+    branches: [qa/nirmala-live-verify-20261208]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify deployed Cloudflare production page, sitemap and robots
+        run: node scripts/nirmala-live-verify.mjs
