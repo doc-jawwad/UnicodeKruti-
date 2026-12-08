@@ -292,9 +292,12 @@ export default function NirmalaUiPageBody() {
           </h3>
           <div className="content-prose content-prose--left">
             <p>
-              Madhya Pradesh CPCT specifies Unicode Hindi typing using
-              Remington (GAIL) or InScript. This tool produces legacy KrutiDev
-              output, not the Unicode input required for CPCT.
+              The official{' '}
+              <Link href="https://cpct.mp.gov.in/per/g01/pub/1172/ASM/WebPortal/1/PDF/CPCT_Rule_book_new1.2.pdf">
+                CPCT rule book (section 1.4)
+              </Link>{' '}specifies Unicode Hindi typing using Remington (GAIL)
+              or InScript. This tool produces legacy KrutiDev output, not the
+              Unicode input required for CPCT.
             </p>
             <p>
               For UPSSSC or RPSC typing tests, check the official notice for
