@@ -361,7 +361,7 @@ export const SITEMAP_ROUTES = [
   {
     href: '/nirmala-ui-to-krutidev-converter/',
     title: 'Nirmala UI to KrutiDev Converter',
-    lastModified: '2026-12-07',
+    lastModified: '2026-12-08',
     changeFrequency: 'monthly' as const,
     priority: 0.8,
   },
