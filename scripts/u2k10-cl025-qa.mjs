@@ -93,7 +93,7 @@ try {
   check('JSON-LD parses and FAQ schema matches visible question counts', !schemaError && faqSchemas.length >= 2 && faqSchemas.some(x => (x.mainEntity || []).length === 9) && faqSchemas.some(x => (x.mainEntity || []).length === 3), { schemaError, faqCounts: faqSchemas.map(x => (x.mainEntity || []).length) });
   const englishSchema = faqSchemas.find(x => !/hi/i.test(x.inLanguage || ''));
   const hindiSchema = faqSchemas.find(x => /hi/i.test(x.inLanguage || ''));
-  const normalize = value => (value || '').normalize('NFC').replace(/\\s+/gu, ' ').trim();
+  const normalize = value => (value || '').normalize('NFC').replace(/\s+/gu, ' ').trim();
   check('English FAQ visible questions and answers match JSON-LD', !!englishSchema && data.englishFaq.every((item, i) => normalize(item.q) === normalize(englishSchema.mainEntity?.[i]?.name) && normalize(item.a) === normalize(englishSchema.mainEntity?.[i]?.acceptedAnswer?.text)));
   check('Hindi FAQ visible questions and answers match JSON-LD', !!hindiSchema && data.hindiFaq.every((item, i) => normalize(item.q) === normalize(hindiSchema.mainEntity?.[i]?.name) && normalize(item.a) === normalize(hindiSchema.mainEntity?.[i]?.acceptedAnswer?.text)));
   check('HowTo schema has no unsupported one-minute promise', !!howTo && !howTo.totalTime, howTo?.totalTime || null);
@@ -121,7 +121,7 @@ try {
 
   const overlong = data.paragraphs.filter(p => p.lines > 3);
   check('desktop prose paragraphs render within three lines', overlong.length === 0, overlong.slice(0, 12));
-  const h2s = await page.locator('main h2').evaluateAll(nodes => nodes.map(n => (n.textContent || '').replace(/\\s+/g, ' ').trim()));
+  const h2s = await page.locator('main h2').evaluateAll(nodes => nodes.map(n => (n.textContent || '').replace(/\s+/g, ' ').trim()));
   check('legacy guide headings align with the version-specific intent', h2s.includes('When Does a Document Need KrutiDev 10?') && h2s.includes('Who Still Uses KrutiDev 10 Legacy Text?') && h2s.includes('हिंदी में प्रश्न') && !h2s.some(h => /Unicode to KrutiDev 10 Converter|Who Uses a Unicode to KrutiDev 10 Converter/.test(h)), h2s);
 
   await page.setViewportSize({ width: 390, height: 844 });

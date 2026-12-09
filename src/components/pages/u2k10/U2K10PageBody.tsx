@@ -525,8 +525,8 @@ export default function U2K10PageBody() {
                   <span lang="hi" dir="ltr">
                     नहीं। आधिकारिक CPCT नियम पुस्तिका में हिंदी टाइपिंग के लिए Unicode के साथ
                     Remington (GAIL) या Inscript कीबोर्ड लेआउट दिया गया है। यह टूल legacy KrutiDev 10
-                    टेक्स्ट बनाता है, इसलिए इसे CPCT के Unicode typing interface के विकल्प के रूप में
-                    इस्तेमाल न करें। मौजूदा आधिकारिक निर्देश देखें।
+                    टेक्स्ट बनाता है, इसलिए इसे CPCT के Unicode टाइपिंग इंटरफ़ेस के विकल्प के रूप में
+                    इस्तेमाल न करें। परीक्षा के लिए मौजूदा आधिकारिक निर्देश देखें।
                   </span>
                 </p>
               </div>
