@@ -153,7 +153,7 @@ export function buildConverterSchema({
   alternateNames?: string[];
   appDescription?: string;
   howToDescription?: string;
-  howToTotalTime?: string;
+  howToTotalTime?: string | null;
   datePublished?: string;
   dateModified?: string;
   /** WebApplication featureList — defaults from converter-web-app-schema config by path. */
@@ -278,7 +278,7 @@ export function buildConverterSchema({
       '@id': howToId,
       name: howToName,
       description: howToDescription || pageDescription,
-      totalTime: howToTotalTime,
+      ...(howToTotalTime ? { totalTime: howToTotalTime } : {}),
       tool: {
         '@type': 'HowToTool',
         name: appName || resolvedAppName,
