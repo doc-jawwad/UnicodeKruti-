@@ -75,17 +75,16 @@ export const TOOL_ABOUT: Record<string, ToolAboutFacts> = {
     name: 'Unicode to KrutiDev 10 Converter',
     url: `${SITE_URL}/unicode-to-krutidev-10-converter/`,
     whatItDoes:
-      'Converts Unicode Hindi from Mangal, Google Input Tools, or InScript into KrutiDev 10 (Kurtidev10) encoding for exams and legacy DTP software.',
+      'Converts supported Unicode Devanagari text into legacy KrutiDev 10 output for compatible fonts, older documents and DTP workflows.',
     whoItServes:
-      'Exam candidates practising in Unicode who need KrutiDev 10 output, coaching institutes, and reverse-direction DTP workflows.',
+      'People who need KrutiDev 10 output for an existing document, template or DTP workflow that explicitly requires this legacy encoding.',
     accuracy:
-      'Inverse of the same Remington table. Uni→KD→Uni is NFC-equal for supported Devanagari. Reph encodes as Z; original DTP files that used j~ are decode-equivalent, not always byte-equal.',
+      'The repository contains selected conversion regression fixtures, not a population-level accuracy study. Review output against the source, especially for uncommon sequences and mixed-script text.',
     privacy: PRIVACY_DEFAULT,
-    lastUpdated: '27 July 2026',
-    lastUpdatedIso: '2026-07-27',
+    lastUpdated: '9 December 2026',
+    lastUpdatedIso: '2026-12-09',
     price: 'Free — no signup required',
     processing: 'Runs entirely in your browser (JavaScript)',
-    maintainedBy: MAINTAINER_DEFAULT,
   },
   updesh: {
     id: 'updesh',
