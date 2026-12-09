@@ -27,6 +27,7 @@ export const u2k10JsonLdSchemas = buildConverterSchema({
   faqs: u2k10Faqs,
   faqsHindi: u2k10FaqsHindi,
   howToSteps: u2k10HowToSteps,
+  howToTotalTime: null,
   alternateNames: [...u2k10AlternateNames],
   datePublished: u2k10Meta.datePublished,
   dateModified: u2k10Meta.dateModified,
