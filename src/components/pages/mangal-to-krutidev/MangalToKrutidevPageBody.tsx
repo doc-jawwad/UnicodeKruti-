@@ -128,7 +128,7 @@ export default function MangalToKrutidevPageBody() {
           </h2>
           <div className="content-prose content-prose--left">
             <p>
-              Converting Mangal text to Kruti Dev takes three steps: copy, paste
+              A Mangal to KrutiDev conversion takes three steps: copy, paste
               and apply the font. The first two take only a few seconds, but the
               third is where most people get stuck, because the converted text
               looks like Hindi only after the right font is applied. So read all
@@ -139,8 +139,8 @@ export default function MangalToKrutidevPageBody() {
             <p>
               Start with the Hindi text you already have in Word. Select it and
               press Ctrl+C. It might be displayed in Mangal, Nirmala UI or Kokila,
-              but you do not need to check the font first, because the converter
-              works on the characters themselves and not on the font name.
+              but you do not need to check the font first: this Mangal to KrutiDev
+              converter works on the characters themselves, not on the font name.
             </p>
             <p>
               Text that you typed on your phone and pasted into Word works too, as
@@ -153,11 +153,14 @@ export default function MangalToKrutidevPageBody() {
             <h3>Paste the text and convert it instantly</h3>
             <p>
               Click inside the input box of the converter and press Ctrl+V. The
-              conversion happens as you paste, so there is no convert button to
-              press, and the result appears straight away in the output panel. For
-              example, <Hi>भारत</Hi> becomes <code>Hkkjr</code>. If your output
-              looks like random English letters, don&apos;t worry, because that
-              does not mean the conversion has failed.
+              Mangal to KrutiDev conversion happens as you paste, so there is no
+              convert button to press, and the result appears straight away in
+              the output panel.
+            </p>
+            <p>
+              For example, <Hi>भारत</Hi> becomes <code>Hkkjr</code>. If your
+              output looks like random English letters, don&apos;t worry, because
+              that does not mean the conversion has failed.
             </p>
             <p>
               Those characters are your Hindi in KrutiDev form. They will show as
@@ -168,20 +171,29 @@ export default function MangalToKrutidevPageBody() {
 
             <h3>Copy your result and apply KrutiDev 010</h3>
             <p>
-              Copy the output and paste it where you need it, such as Word,
-              PageMaker or CorelDRAW. After that, select only the pasted text and
-              set its font to Kruti Dev 010. Hindi letters should appear. If they
-              do not, the font may be missing on that computer, it may not have
-              been applied to the pasted text, or the program may have replaced it
-              when you pasted. The Fix section below separates these cases.
+              After a Mangal to KrutiDev conversion, copy the output and paste it
+              where you need it, such as Word, PageMaker or CorelDRAW.
             </p>
             <p>
-              The converter can also give you the result as a Word, PDF or TXT
-              download. Open any download on the computer where you will use it
-              and check the text there. The PDF we tested was a picture of the
-              converted text, not an editable text PDF, so do not expect to select
-              or search the Hindi in it. If you need text you can edit, use the
-              Word or TXT download instead.
+              After that, select only the pasted text and set its font to Kruti
+              Dev 010. Hindi letters should appear.
+            </p>
+            <p>
+              If they do not, the font may be missing on that computer, it may
+              not have been applied to the pasted text, or the program may have
+              replaced it when you pasted. The Fix section below separates these
+              cases.
+            </p>
+            <p>
+              You can also download your Mangal to KrutiDev output as a Word, PDF
+              or TXT file. Open any download on the computer where you will use
+              it and check the text there.
+            </p>
+            <p>
+              The PDF we tested was a picture of the converted text, not an
+              editable text PDF. Do not expect to select or search the Hindi in
+              it. If you need text you can edit, use the Word or TXT download
+              instead.
             </p>
           </div>
         </div>
@@ -196,9 +208,10 @@ export default function MangalToKrutidevPageBody() {
           <div className="content-prose content-prose--left">
             <p>
               Both fonts put Hindi on your screen, so they can look similar, but
-              they work in different ways. The real difference is in what is stored
-              in your file, not only in how the letters look. That is why changing
-              the font does not behave the way most people expect.
+              they work in different ways. A Mangal to KrutiDev conversion changes
+              the stored character sequence, not merely the font used to display
+              it. That is why changing the font does not behave the way most people
+              expect.
             </p>
 
             <h3>Unicode Hindi vs legacy KrutiDev text</h3>
@@ -213,7 +226,10 @@ export default function MangalToKrutidevPageBody() {
               </a>{' '}
               describes how Indic scripts such as Devanagari are encoded. Each
               letter and sign, such as <Hi>क</Hi>, <Hi>ि</Hi> and <Hi>्</Hi>, has
-              its own standard code. Mangal is a Microsoft font, listed on{' '}
+              its own standard code.
+            </p>
+            <p>
+              Mangal is a Microsoft font, listed on{' '}
               <a
                 href={MS_MANGAL}
                 target="_blank"
@@ -283,12 +299,18 @@ export default function MangalToKrutidevPageBody() {
               can the font draw them as Hindi.
             </p>
             <p>
-              When something looks wrong, keep three problems apart, because each
-              has a different fix. A source problem means the Unicode itself is
-              wrong. A conversion problem means the Unicode is right but the output
-              is wrong. A display problem means the output is right but the program
-              shows it wrongly. So check the source in Mangal first, then the
-              converted text, and then the destination program.
+              When something looks wrong, keep three problems apart, because
+              each has a different fix. A source problem means the Unicode itself
+              is wrong.
+            </p>
+            <p>
+              A conversion problem means the Unicode is right but the output is
+              wrong. A display problem means the output is right but the program
+              shows it wrongly.
+            </p>
+            <p>
+              So check the source in Mangal first, then the converted text, and
+              then the destination program.
             </p>
             <p>
               Also remember that this changes the encoding, not the language, so it
@@ -307,9 +329,9 @@ export default function MangalToKrutidevPageBody() {
           </h2>
           <div className="content-prose content-prose--left">
             <p>
-              Each example below shows what goes in, how it is stored in Unicode,
-              and what it tests, so you can see why some words need more care than
-              others.
+              The Mangal to KrutiDev examples below show what goes in, how it is
+              stored in Unicode, and what it tests, so you can see why some words
+              need more care than others.
             </p>
 
             <h3>Simple Hindi words — original and converted output</h3>
@@ -332,9 +354,10 @@ export default function MangalToKrutidevPageBody() {
             </p>
             <p>
               KrutiDev is glyph-based, so it needs ready-made shapes for
-              half-letters and joined characters, and a converter must choose the
-              right one each time. The table below shows eight words that test
-              exactly these cases.
+              half-letters and joined characters. A Mangal to KrutiDev converter
+              must map the Unicode characters to the appropriate legacy glyph and
+              choose the right form each time. The table below shows eight words
+              that test exactly these cases.
             </p>
           </div>
           <ExampleTable rows={COMPLEX_ROWS} />
@@ -352,21 +375,31 @@ export default function MangalToKrutidevPageBody() {
               Short-i and reph are the two cases that need special handling. In
               Unicode, the short-i matra (<Hi>ि</Hi>) is stored after its
               consonant, even though it appears on the left. KrutiDev writes it
-              where it appears, before the letter. In <Hi>क्लिक</Hi>, Unicode
-              stores the sign after the whole <Hi>क्ल</Hi> cluster, and in the
-              output <code>fDyd</code> the <code>f</code> comes first, ahead of the
-              cluster. In <Hi>स्थिति</Hi>, the first <Hi>ि</Hi> likewise moves
-              ahead of <Hi>स्थ</Hi>, giving <code>fLFkfr</code>.
+              where it appears, before the letter.
+            </p>
+            <p>
+              In <Hi>क्लिक</Hi>, Unicode stores the sign after the whole{' '}
+              <Hi>क्ल</Hi> cluster, and in the output <code>fDyd</code> the{' '}
+              <code>f</code> comes first, ahead of the cluster.
+            </p>
+            <p>
+              In <Hi>स्थिति</Hi>, the first <Hi>ि</Hi> likewise moves ahead of{' '}
+              <Hi>स्थ</Hi>, giving <code>fLFkfr</code>.
             </p>
             <p>
               Reph, the small hook above a letter, is stored in Unicode as{' '}
               <Hi>र</Hi> followed by a virama, before the letter it sits over.
               KrutiDev writes it after that letter, as the <code>Z</code> at the
-              end of <code>/keZ</code> for <Hi>धर्म</Hi>. These tested examples
-              show why matra and reph placement matters. Check unfamiliar character
-              combinations using the appropriate KrutiDev font. Whether a program
-              then draws the shapes well is a display question, separate from
-              conversion.
+              end of <code>/keZ</code> for <Hi>धर्म</Hi>.
+            </p>
+            <p>
+              These tested examples show why matra and reph placement matters.
+              Check unfamiliar character combinations using the appropriate
+              KrutiDev font.
+            </p>
+            <p>
+              Whether a program then draws the shapes well is a display
+              question, separate from conversion.
             </p>
           </div>
         </div>
@@ -388,11 +421,14 @@ export default function MangalToKrutidevPageBody() {
             <h3>Using converted KrutiDev text in Microsoft Word</h3>
             <p>
               First decide what kind of text you have and where it is going.
-              Unicode Hindi reads correctly in Mangal, and it still reads as Hindi
-              in another Hindi Unicode font, such as Nirmala UI if it is installed.
-              You need to convert it only when the destination needs KrutiDev 010,
-              such as an existing KrutiDev template or layout. If the document can
-              stay in Unicode, no conversion is needed.
+              Unicode Hindi reads correctly in Mangal, and it still reads as
+              Hindi in another Hindi Unicode font, such as Nirmala UI if it is
+              installed.
+            </p>
+            <p>
+              You need to convert it only when the destination needs KrutiDev
+              010, such as an existing KrutiDev template or layout. If the
+              document can stay in Unicode, no conversion is needed.
             </p>
             <p>
               KrutiDev text looks like English letters in Mangal and displays
@@ -402,10 +438,15 @@ export default function MangalToKrutidevPageBody() {
             <p>
               Here is a common situation. You type Hindi on your phone, paste it
               into Word on a PC, and set Kruti Dev 010, but the Hindi does not
-              appear properly. Phone text is Unicode, so depending on your fonts
-              and paste settings, Word may show it in Mangal or another Devanagari
-              font. Kruti Dev 010 expects KrutiDev characters, so setting it on
-              Unicode text changes the font setting but not the text.
+              appear properly.
+            </p>
+            <p>
+              Phone text is Unicode, so depending on your fonts and paste
+              settings, Word may show it in Mangal or another Devanagari font.
+            </p>
+            <p>
+              Kruti Dev 010 expects KrutiDev characters, so setting it on Unicode
+              text changes the font setting but not the text.
             </p>
             <p>
               You may see unchanged Hindi, boxes or odd shapes, depending on how
@@ -440,9 +481,12 @@ export default function MangalToKrutidevPageBody() {
             <p>
               If you are working on an existing layout in PageMaker or CorelDRAW
               that is already built on Kruti Dev 010, convert your Unicode text
-              before it goes into the layout. That way it matches the text already
-              on the page. Paste the converted text into the text frame, set Kruti
-              Dev 010, and then compare the frame with your Word copy line by line.
+              before it goes into the layout.
+            </p>
+            <p>
+              That way it matches the text already on the page. Paste the
+              converted text into the text frame, set Kruti Dev 010, and then
+              compare the frame with your Word copy line by line.
             </p>
             <p>
               How these programs treat pasted text depends on the version and its
@@ -520,18 +564,22 @@ export default function MangalToKrutidevPageBody() {
           </h2>
           <div className="content-prose content-prose--left">
             <p>
-              Input and output are separate questions here. The input is Unicode
-              Hindi, and the output is KrutiDev 010 text, so the questions below
-              cover which fonts you can start from and which you can end with.
+              This Mangal to KrutiDev converter accepts Unicode Hindi as input and
+              produces KrutiDev 010 text as output, so the questions below cover
+              which fonts you can start from and which you can end with.
             </p>
 
             <h3>Mangal, Nirmala UI and other Unicode input fonts</h3>
             <p>
-              Mangal and Nirmala UI both work as input fonts. The converter reads
-              the characters you paste and not the font name, so the same Unicode
-              text gives the same KrutiDev output whichever of the two shows it.
+              Mangal and Nirmala UI both work as input fonts. The converter
+              reads the characters you paste and not the font name, so the same
+              Unicode text gives the same KrutiDev output whichever of the two
+              shows it.
+            </p>
+            <p>
               Other fonts that display Unicode Devanagari, such as Kokila, should
-              behave the same way.
+              behave the same way. The same direction is also searched as Mangal
+              to Kruti Dev; this page outputs the site&apos;s KrutiDev 010 mapping.
             </p>
             <p>
               Hindi typed with Google Input Tools or an InScript keyboard is also
@@ -570,6 +618,12 @@ export default function MangalToKrutidevPageBody() {
               characters first, which is a different job from extracting text that
               is already there. Proofread OCR output before converting it.
             </p>
+            <p>
+              File uploads are limited to 8 MB. PDF uploads can contain up to 50
+              pages and must include selectable text; scanned or image-only PDFs
+              need OCR first. If a file exceeds a limit, split it or paste the
+              relevant text into the converter instead.
+            </p>
           </div>
         </div>
       </section>
@@ -582,10 +636,10 @@ export default function MangalToKrutidevPageBody() {
           </h2>
           <div className="content-prose content-prose--left">
             <p>
-              Most problems come from the source text, the conversion, or the
-              program where you paste the result. The table shows which is likely
-              and what to try first, and the three short guides after it cover the
-              cases people ask about most.
+              When a Mangal to KrutiDev conversion looks wrong, the cause is
+              usually the source text, the conversion or the program where you
+              paste the result. The table shows what is likely and what to try
+              first, and the short guides after it cover common cases.
             </p>
           </div>
 
@@ -674,11 +728,26 @@ export default function MangalToKrutidevPageBody() {
             <h3>Converted text shows English letters or symbols</h3>
             <p>
               English-looking letters are expected until the font is working in
-              your program, so they are not an error by themselves. If they stay
-              after you apply Kruti Dev 010, check in order. Is the font installed
-              on this computer? Is it applied to the pasted text itself? Did the
-              program swap the font on paste? Did you paste already-converted text
-              back into the converter?
+              your program, so they are not an error by themselves.
+            </p>
+            <p>
+              If they stay after you apply Kruti Dev 010, check in order. Is the
+              font installed on this computer? Is it applied to the pasted text
+              itself? Did the program swap the font on paste? Did you paste
+              already-converted text back into the converter?
+            </p>
+            <p>
+              If the input warning says the text does not appear to be Unicode
+              Hindi, check the source before retrying. This Mangal to KrutiDev
+              converter expects Unicode Hindi from Mangal or another Unicode
+              font.
+            </p>
+            <p>
+              If the input already looks like Latin letters or symbols, it may
+              be legacy KrutiDev text; use the{' '}
+              <Link href="/krutidev-to-unicode-converter/">
+                KrutiDev to Unicode converter
+              </Link>{' '}for that reverse direction.
             </p>
             <p>
               Keep this in mind when you share files too, because a file you email
@@ -701,11 +770,17 @@ export default function MangalToKrutidevPageBody() {
             <h3>Text from PDF or Word loses its appearance</h3>
             <p>
               Treat the converter as a text tool. Bold, tables and layout are not
-              guaranteed to carry across, so reapply them in the destination once
-              the text is in place. Clipboard format, font replacement, or a chat
-              or email program stripping fonts can also change text. So try a
-              plain-text paste first, and then apply the font again. If it still
-              looks wrong, return to the Unicode original and convert again.
+              guaranteed to carry across, so reapply them in the destination
+              once the text is in place.
+            </p>
+            <p>
+              Clipboard format, font replacement, or a chat or email program
+              stripping fonts can also change text.
+            </p>
+            <p>
+              So try a plain-text paste first, and then apply the font again. If
+              it still looks wrong, return to the Unicode original and convert
+              again.
             </p>
           </div>
         </div>
@@ -720,11 +795,14 @@ export default function MangalToKrutidevPageBody() {
           <div className="content-prose content-prose--left">
             <h3>Office typists and older document workflows</h3>
             <p>
-              Some offices still keep forms, letterheads and data-entry templates
-              built around KrutiDev. If a draft reaches you in Mangal from a
-              colleague, a phone or a web form, you convert it so that it matches
-              the template. Typing practice is another case, since some learners
-              and instructors still prepare passages in KrutiDev.
+              A Mangal to KrutiDev converter can help when an office still keeps
+              forms, letterheads or data-entry templates built around KrutiDev.
+            </p>
+            <p>
+              If a draft reaches you in Mangal from a colleague, a phone or a web
+              form, convert it so that it matches the template. Typing practice
+              is another case, since some learners and instructors still prepare
+              passages in KrutiDev.
             </p>
             <p>
               Typical tasks include preparing a notice from a Unicode draft or
@@ -735,10 +813,11 @@ export default function MangalToKrutidevPageBody() {
 
             <h3>Hindi DTP operators, publishers and learners</h3>
             <p>
-              Operators who set pages in older layout files often receive copy as
-              Unicode from authors and editors. Converting just before layout lets
-              editors keep working in Mangal while you place KrutiDev text in the
-              file, so editing and layout do not get in each other&apos;s way.
+              For Mangal to KrutiDev work in older layout files, operators often
+              receive Unicode copy from authors and editors. Converting just before
+              layout lets editors keep working in Mangal while you place KrutiDev
+              text in the file, so editing and layout do not get in each other&apos;s
+              way.
             </p>
             <p>
               Proofreaders benefit too, since a quick conversion lets them check a

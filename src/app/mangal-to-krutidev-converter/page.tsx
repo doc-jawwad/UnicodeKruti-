@@ -30,7 +30,14 @@ export const metadata: Metadata = {
   ...baseMetadata,
   title: { absolute: mangalMeta.title },
   openGraph: { ...baseMetadata.openGraph, title: mangalMeta.title },
-  twitter: { ...baseMetadata.twitter, title: mangalMeta.title },
+  twitter: {
+    ...baseMetadata.twitter,
+    title: mangalMeta.title,
+    images: [{
+      url: 'https://unicodekruti.com/og/unicode-to-krutidev.webp',
+      alt: 'UnicodeKruti — Mangal to KrutiDev Converter',
+    }],
+  },
 };
 
 const schema = buildConverterSchema({
