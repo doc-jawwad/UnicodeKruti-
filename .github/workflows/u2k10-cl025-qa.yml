@@ -1,0 +1,35 @@
+name: U2K10 CL-025 factual repair QA
+on:
+  push:
+    branches:
+      - draft/u2k10-factual-repair-20261209
+    paths:
+      - 'src/app/unicode-to-krutidev-10-converter/**'
+      - 'src/components/pages/u2k10/**'
+      - 'src/components/UnicodeToKrutidev10Tool.tsx'
+      - 'src/content/u2k10.ts'
+      - 'src/content/u2k10-schemas.ts'
+      - 'src/content/tool-about.ts'
+      - 'scripts/u2k10-cl025-qa.mjs'
+      - '.github/workflows/u2k10-cl025-qa.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Run full converter regression suite
+        run: npm run test:converter
+      - name: Build Cloudflare static export
+        run: bash scripts/build-cloudflare.sh
+      - name: Run isolated browser, metadata, schema and privacy QA
+        run: |
+          python3 -m http.server 8765 --directory out >/tmp/u2k10-http.log 2>&1 &
+          node scripts/u2k10-cl025-qa.mjs
