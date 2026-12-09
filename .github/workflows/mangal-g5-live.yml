@@ -4,17 +4,22 @@ on:
     workflows: ["Cloudflare static export"]
     types: [completed]
     branches: [main]
+  push:
+    branches: [draft/mangal-cl025-refresh-20261209]
+    paths:
+      - scripts/mangal-g5-live.mjs
+      - .github/workflows/mangal-g5-live.yml
 permissions:
   contents: read
 jobs:
   g5-live:
-    if: github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'push' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: '24'

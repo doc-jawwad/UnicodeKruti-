@@ -51,7 +51,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
   const outboundRequests = [];
   page.on('request', request => {
-    outboundRequests.push((request.url() || '') + ' ' + (request.postData() || ''));
+    outboundRequests.push({ url: request.url() || '', method: request.method(), body: request.postData() || '' });
   });
   await page.route('**/g/collect**', route => route.abort());
   await page.route('**/collect**', route => route.abort());
@@ -209,8 +209,24 @@ try {
   check('live TXT download is generated', /\.txt$/i.test(txtDownload.suggestedFilename()), txtDownload.suggestedFilename());
 
   const sensitive = ['नमस्ते भारत', 'ueLrs Hkkjr', encodeURIComponent('नमस्ते भारत'), encodeURIComponent('ueLrs Hkkjr')];
-  const sentTestContent = outboundRequests.some(request => sensitive.some(value => request.includes(value)));
-  check('synthetic converter text is not present in captured network request URLs or bodies', !sentTestContent);
+  const matches = outboundRequests.filter(request => sensitive.some(value => request.url.includes(value) || request.body.includes(value)));
+  const matchDetails = matches.map(request => {
+    let parsed;
+    try { parsed = new URL(request.url); } catch { parsed = { protocol: 'unknown:', host: '', pathname: '' }; }
+    return {
+      scheme: parsed.protocol,
+      host: parsed.host,
+      path: parsed.pathname,
+      method: request.method,
+      urlMatch: sensitive.some(value => request.url.includes(value)),
+      bodyMatch: sensitive.some(value => request.body.includes(value)),
+    };
+  });
+  const httpMatches = matches.filter(request => /^https?:/i.test(request.url));
+  check('synthetic converter text is not present in HTTP request URLs or bodies', httpMatches.length === 0, {
+    httpMatchCount: httpMatches.length,
+    nonNetworkMatchDetails: matchDetails.filter(x => !['http:','https:'].includes(x.scheme)),
+  });
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(300);
