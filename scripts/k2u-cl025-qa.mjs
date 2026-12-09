@@ -123,7 +123,16 @@ try {
   record('CL030 secondary 0.4-0.5%', secondaryDensity >= 0.4 && secondaryDensity <= 0.5, report.CL030.secondary);
   record('desktop editorial paragraphs no longer than three rendered lines', data.paragraphs.filter(paragraph => paragraph.lines > 3).length === 0, data.paragraphs.filter(paragraph => paragraph.lines > 3).map(item => ({ section: item.section, lines: item.lines, text: item.text.slice(0, 140) })));
   record('preserved legacy anchors and page targets', ['krutidev-010','tool-verification','formatting','what-is-krutidev-010','exam-departments','vs-k10','faq','references'].every(id => data.ids.includes(id)), data.ids);
-  const internalPaths = [...new Set(data.links.map(link => link.href).filter(href => href && href.startsWith('/') && !href.startsWith('//') && !href.startsWith('/#')).map(href => new URL(href, origin).pathname))];
+  const sameOriginPaths = [...new Set(data.links.map(link => {
+    try {
+      const parsed = new URL(link.href, origin);
+      return parsed.origin === origin ? parsed.pathname : null;
+    } catch {
+      return null;
+    }
+  }).filter(Boolean))];
+  record('contextual K10 and homepage owner links are present', sameOriginPaths.includes('/krutidev-10-to-unicode-converter/') && sameOriginPaths.includes('/'), sameOriginPaths);
+  const internalPaths = sameOriginPaths.filter(path => path !== route);
   const linkResults = await Promise.all(internalPaths.map(async path => ({ path, status: (await page.request.get(local + path, { timeout: 15000 })).status() })));
   report.internalLinks = linkResults;
   record('internal links resolve in static export', linkResults.every(item => item.status === 200), linkResults.filter(item => item.status !== 200));
