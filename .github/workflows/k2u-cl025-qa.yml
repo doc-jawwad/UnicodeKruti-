@@ -23,6 +23,8 @@ jobs:
       - run: npm ci
       - name: Run full converter regression suite
         run: npm run test:converter
+      - name: Run ESLint
+        run: npm run lint
       - name: Build isolated Cloudflare static export
         run: bash scripts/build-cloudflare.sh
       - name: Run rendered desktop/mobile, schema, CL030 and privacy QA
