@@ -1,21 +1,21 @@
 export const u2k10Meta = {
-  title: 'Unicode to KrutiDev 10 — CPCT & DTP',
+  title: 'Unicode to KrutiDev 10 Converter | Free Online',
   description:
-    'Convert Mangal or Nirmala UI text to KrutiDev 10 format. Free online tool for CPCT practice and DTP. No install, no signup, real-time output.',
+    'Convert Unicode Hindi to legacy KrutiDev 10 text in your browser. Copy the output for compatible fonts and older document workflows. No signup.';
   path: '/unicode-to-krutidev-10-converter',
   datePublished: '2026-07-27',
-  dateModified: '2026-07-27',
+  dateModified: '2026-12-09',
 };
 
 /** Longer SoftwareApplication description for JSON-LD. */
 export const u2k10AppDescription =
-  'Free browser-based tool that converts Unicode Devanagari Hindi text — from Mangal, Nirmala UI, Google Input Tools, or InScript — into KrutiDev 10 (Kurtidev10) legacy font encoding. Designed for exam candidates, coaching institutes, and DTP professionals.';
+  'Browser-based tool that converts supported Unicode Devanagari text into legacy KrutiDev 10 (Kurtidev10) encoding for compatible documents and DTP workflows.';
 
 export const u2k10WebPageDescription =
-  'Convert Unicode Hindi text to KrutiDev 10 (Kurtidev10) format online. Works for Mangal, Google Input Tools, and InScript output. Free, browser-only, no signup.';
+  'Convert supported Unicode Hindi text to legacy KrutiDev 10 format in your browser. Copy the output for use with a compatible font in an older document or DTP workflow.';
 
 export const u2k10HowToDescription =
-  'Step-by-step guide to convert Unicode or Mangal Hindi text into KrutiDev 10 (Kurtidev10) encoding using the free online tool at unicodekruti.com.';
+  'Step-by-step guide to convert supported Unicode Hindi text into KrutiDev 10 (Kurtidev10) encoding using the browser-based tool at unicodekruti.com.';
 
 export const u2k10AlternateNames = [
   'Unicode to Kurtidev10 Converter',
@@ -27,7 +27,7 @@ export const u2k10Toc = [
   { id: 'how-to-use', label: 'How to Convert Unicode Hindi to KrutiDev 10 — Step by Step' },
   { id: 'what-it-does', label: 'What Does This Unicode to KrutiDev 10 Converter Do?' },
   { id: 'who-uses', label: 'Who Uses a Unicode to KrutiDev 10 Converter?' },
-  { id: 'exam-workflow', label: 'The Exam Preparation Workflow — From Mangal to KrutiDev 10' },
+  { id: 'exam-workflow', label: 'Using KrutiDev 10 in a Legacy Workflow' },
   { id: 'vs-010', label: 'KrutiDev 10 and KrutiDev 010 — Are They the Same?' },
   { id: 'unicode-sources', label: 'Which Unicode Sources Work as Input?' },
   { id: 'key-takeaways', label: 'Key Takeaways' },
@@ -41,33 +41,33 @@ export const u2k10Toc = [
 export const u2k10HowToSteps = [
   {
     name: 'Check that your text is Unicode',
-    text: 'If your Hindi displays correctly on a mobile phone without any special font installed, it is Unicode and ready for this tool. If it shows as random English letters on another device, it is already in KrutiDev encoding. For that situation, use the Kurtidev10 to Unicode tool instead.',
+    text: 'If the text is stored as Unicode Devanagari, it can be used as input when its characters are supported by this converter. Text that appears as Latin letters or symbols may already use a legacy encoding; for supported KrutiDev 10 input, use the Kurtidev10 to Unicode tool instead.',
   },
   {
     name: 'Paste your Unicode text into the input box',
-    text: 'Copy text from MS Word (Mangal font), Google Input Tools, the InScript keyboard, a Hindi website, or a WhatsApp message. Paste it into the left-hand input box. The tool accepts any Unicode Devanagari input regardless of which font was used.',
+    text: 'Copy Unicode Hindi text from Word, Google Input Tools, an InScript keyboard, a website or a message, then paste it into the input box. The source font does not itself change the stored characters; conversion support depends on the characters and sequences in the input.',
   },
   {
     name: 'Confirm the version selector shows KrutiDev 10',
-    text: 'The version is pre-set on this page. No change is needed for standard Hindi. If your specific use case requires KrutiDev 010 by name, the Unicode to KrutiDev 010 converter handles that with the same output.',
+    text: 'This page labels its output KrutiDev 10. On this website, the KrutiDev 10 and KrutiDev 010 options use the same Unicode-to-KrutiDev conversion mode; the label differs. Check the font and format expected by your receiving application.',
   },
   {
     name: 'Copy and use the KrutiDev 10 output',
-    text: 'Paste the output into your exam practice software with a KrutiDev font active, into MS Word with Kruti Dev 010 applied, or into a legacy DTP application like PageMaker. For printing, the output works with any KrutiDev 010 or KrutiDev 10 font file; both use the same glyph set.',
+    text: 'Paste the output into the receiving application and apply a font that supports the KrutiDev 10 mapping. Font packages and labels can vary, so test a short sample and compare it with the source before formatting a longer document.',
   },
 ];
 
 export const u2k10Faqs = [
   {
     question:
-      'How do I convert Unicode Mangal text to KrutiDev 10 format for exam submission?',
+      'How do I convert Unicode Hindi text for a legacy document?',
     answer:
-      'Paste your Unicode or Mangal Hindi text into the input box on this page. The tool converts it to KrutiDev 10 encoding in real time. Copy the output and paste it into your exam practice software, coaching evaluation form, or legacy printing application. The process takes under 10 seconds.',
+      'Paste supported Unicode Devanagari text into the input box. The tool creates KrutiDev 10 output in your browser. Copy the result, apply a compatible KrutiDev font in the receiving application, and check a short sample against the original before using it in a longer document.',
   },
   {
-    question: 'Is KrutiDev 10 the same as KrutiDev 010 for exam purposes?',
+    question: 'Does this website use a different conversion mapping for KrutiDev 10 and KrutiDev 010?',
     answer:
-      'Yes. KrutiDev 10 and KrutiDev 010 share the same character-to-ASCII mapping. Exam boards specify 010 by name, but the KrutiDev 10 output from this converter is interchangeable. The naming difference is a font-file labelling convention from the 1990s, not a technical difference.',
+      'No. In the current UnicodeKruti implementation, both labels use the same Unicode-to-KrutiDev conversion mode; this page displays the KrutiDev 10 label. That describes this website’s converter, not every third-party font file. Check that your receiving application has a compatible font.',
   },
   {
     question:
@@ -76,9 +76,9 @@ export const u2k10Faqs = [
       'Yes. Paste your Mangal or Google Input Tools output into this converter. Copy the KrutiDev 10 output. Paste into PageMaker, CorelDRAW, or MS Word with the KrutiDev 010 font active. The text displays as correct Devanagari Hindi immediately. Coaching institutes use this path so students type in Unicode first, then match the exact KrutiDev 10 encoding required by printers.',
   },
   {
-    question: 'Which Unicode fonts can be converted to KrutiDev 10 without errors?',
+    question: 'Does the font used to type Hindi affect conversion?',
     answer:
-      'Mangal, Nirmala UI, Aparajita, Kokila, Hind, and Noto Sans Devanagari all convert to KrutiDev 10 correctly because they use standard Unicode Devanagari code points (U+0900 to U+097F). Non-Unicode legacy fonts like Devlys, Chanakya, or Shree-Lipi do not work as input for this tool.',
+      'The source font name does not determine the stored text. This converter expects supported Unicode Devanagari characters; it does not convert text that is already encoded with an unrelated legacy font mapping. Review the result for uncommon conjuncts, joiner sequences, punctuation and mixed-script text.',
   },
   {
     question: 'How do I know if my text is Unicode or KrutiDev before converting?',
@@ -88,19 +88,24 @@ export const u2k10Faqs = [
   {
     question: 'Can I use this Unicode to KrutiDev 10 converter on Android or iPhone?',
     answer:
-      'Yes. This converter is fully responsive and works in Chrome on Android and Safari on iPhone. No app installation is needed. Paste, convert, and copy all work with touch input on any modern mobile browser. Candidates can prepare KrutiDev 10 practice sheets from phone notes and paste them into desktop exam software later.',
+      'The converter runs in a web browser and does not require an app installation or account. Browser behaviour can vary by device; if the input or copy controls do not work as expected, try a current browser and check the copied text before using it.',
   },
   {
     question:
       'Does this converter handle matras and half-characters in the Unicode to KrutiDev 10 direction?',
     answer:
-      'Yes. I-matra reordering, all 12 matras, and halant-based half-characters convert correctly in the Unicode to KrutiDev 10 direction. Conversion accuracy on standard Devanagari is 99.7%. ZWJ-based conjunct characters may need a manual check after conversion. For CPCT-style passages, review a few lines in Word with Kruti Dev 010 applied before printing practice sheets.',
+      'The converter includes mapping rules for selected matras and halant-based combinations. The available regression fixtures cover examples, not every possible Devanagari sequence. Review output carefully, particularly for uncommon conjuncts, ZWJ-based sequences and punctuation.',
   },
   {
     question:
       'What is the difference between Unicode to KrutiDev 10 and Unicode to KrutiDev 010 conversion?',
     answer:
-      'The output is identical. KrutiDev 10 and KrutiDev 010 share the same character mapping. This page defaults to KrutiDev 10 labelling. Users who need KrutiDev 010 specifically for a government portal or court document should use the Mangal to KrutiDev 010 converter at unicodekruti.com.',
+      'This page uses the KrutiDev 10 label. The homepage tool uses the KrutiDev 010 label, but both currently call the same Unicode-to-KrutiDev conversion mode. Choose the page that matches the label or workflow you need, and confirm the target application supports the resulting legacy text.',
+  },
+  {
+    question: 'Can I use KrutiDev 10 output for CPCT Hindi typing?',
+    answer:
+      'No. The official CPCT Rule Book specifies Hindi typing in Unicode using the Remington (GAIL) or Inscript keyboard layout. This converter produces legacy KrutiDev 10 text, so it is not a substitute for CPCT’s Unicode typing interface. Follow the current official CPCT instructions for the test.',
   },
 ];
 
@@ -117,8 +122,8 @@ export const u2k10FaqsHindi = [
       'हां। मंगल एक यूनिकोड फॉन्ट है। इसका टेक्स्ट इस टूल में पेस्ट करने पर सटीक कृतिदेव 10 का आउटपुट मिलता है। गूगल इनपुट टूल्स, इनस्क्रिप्ट, या किसी भी आधुनिक हिंदी स्रोत से टेक्स्ट यहां कन्वर्ट किया जा सकता है।',
   },
   {
-    question: 'क्या यह कन्वर्टर CPCT परीक्षा की तैयारी के लिए उपयोगी है?',
+    question: 'क्या कृतिदेव 10 का आउटपुट CPCT हिंदी टाइपिंग में इस्तेमाल किया जा सकता है?',
     answer:
-      'हां। जो उम्मीदवार मंगल या गूगल इनपुट टूल्स में टाइप करते हैं, वे इस टूल से अपना टेक्स्ट कृतिदेव 10 में बदलकर कोचिंग मूल्यांकन सॉफ्टवेयर में सटीकता जांच सकते हैं।',
+      'नहीं। आधिकारिक CPCT नियम पुस्तिका में हिंदी टाइपिंग के लिए Unicode के साथ Remington (GAIL) या Inscript कीबोर्ड लेआउट दिया गया है। यह टूल legacy KrutiDev 10 टेक्स्ट बनाता है, इसलिए इसे CPCT के Unicode टाइपिंग इंटरफ़ेस के विकल्प के रूप में इस्तेमाल न करें। परीक्षा के लिए मौजूदा आधिकारिक निर्देश देखें।',
   },
 ];
