@@ -463,7 +463,15 @@ export default function ConverterApp({
         });
         return;
       }
-      if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
+      const fileName = file.name.toLowerCase();
+      const isWordDocument = /\.(doc|docx)$/.test(fileName);
+      const isPdf = !isWordDocument && (file.type === 'application/pdf' || fileName.endsWith('.pdf'));
+      const isTxt = !isWordDocument && (file.type === 'text/plain' || fileName.endsWith('.txt'));
+      if (!isPdf && !isTxt) {
+        showToast('Unsupported file type. Upload a TXT or PDF file.', true);
+        return;
+      }
+      if (isPdf) {
         const { extractTextFromPdf } = await import('@/lib/converter/pdf');
         showToast('Extracting PDF…');
         const text = await extractTextFromPdf(file);

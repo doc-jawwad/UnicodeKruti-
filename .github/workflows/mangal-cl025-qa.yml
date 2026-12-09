@@ -42,9 +42,6 @@ jobs:
           assert result['result'] == 'FAIL'
           failed = [x['check'] for x in result['checks'] if x['status'] == 'FAIL']
           assert 'kw.count[mangal to krutidev]' in failed, failed
-          for name in ('scope', 'kw.count[mangal to krutidev]', 'kw.density[mangal to krutidev]'):
-              item = next(x for x in result['checks'] if x['check'] == name)
-              print(name + ': ' + item['detail'])
           print('Baseline expected under-density confirmed:', failed)
           PY
       - name: Run CL030-v1 candidate draft checks
