@@ -105,14 +105,15 @@ export const CONVERTER_WEB_APP_BY_PATH: Record<
     ],
   },
   '/unicode-to-krutidev-10-converter': {
-    name: 'Unicode to KrutiDev 10 Converter',
+    name: 'KrutiDev 10 Legacy Text Converter',
     description:
-      'Free browser-based tool that converts Unicode or Mangal Hindi text to KrutiDev 10 encoding for CPCT exams, DTP workflows, and legacy MS Word documents. No signup, no character limit.',
+      'Browser-based utility for converting supported Unicode Devanagari into legacy KrutiDev 10 text when an existing document or DTP workflow explicitly requires that encoding.',
+    inLanguage: 'en-IN',
     featureList: [
       'Real-time Unicode to KrutiDev 10 conversion',
-      'No server upload',
-      'CPCT and DTP exam ready',
-      'Supports Mangal, Nirmala UI, Kokila',
+      'Browser-only processing — input text is not uploaded to the server',
+      'Use only when a receiving document explicitly requires legacy KrutiDev text',
+      'Test a short sample with a compatible font before converting a longer document',
     ],
   },
   '/nirmala-ui-to-krutidev-converter': {

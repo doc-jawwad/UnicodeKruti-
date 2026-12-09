@@ -116,6 +116,8 @@ try {
         image: meta('meta[name="twitter:image"]'),
       },
       converterMasked: document.querySelector('#kdc-converter-app')?.getAttribute('data-clarity-mask') === 'true',
+      authorByline: !!main.querySelector('.u2k10-author-byline'),
+      expertQuote: !!main.querySelector('.u2k10-quote'),
       mainText: clean(main.innerText),
     };
   });
@@ -148,7 +150,9 @@ try {
   })).filter(item => item.question !== item.schemaQuestion || item.answer !== item.schemaAnswer);
   check('Hindi visible FAQ answers match JSON-LD', !!hindiSchema && hindiDiff.length === 0, hindiDiff);
   const appSchema = dom.graph.find(node => hasType(node, 'WebApplication') || hasType(node, 'SoftwareApplication'));
-  check('WebApplication schema uses truthful language and no fabricated author', !!appSchema && appSchema.inLanguage === 'en-IN' && !appSchema.author, appSchema ? { type: appSchema['@type'], inLanguage: appSchema.inLanguage, hasAuthor: !!appSchema.author } : null);
+  const sharedAuthor = { name: 'Akshay Verma', jobTitle: 'Software Developer and Hindi Typing Expert', url: 'https://unicodekruti.com/about-us/' };
+  check('WebApplication schema uses the page language and existing sitewide author profile', !!appSchema && appSchema.inLanguage === 'en-IN' && appSchema.author?.name === sharedAuthor.name && appSchema.author?.jobTitle === sharedAuthor.jobTitle && appSchema.author?.url === sharedAuthor.url && !(appSchema.featureList || []).some(item => /CPCT|exam|Vyapam|Patwari/i.test(item)), appSchema ? { type: appSchema['@type'], inLanguage: appSchema.inLanguage, author: appSchema.author, featureList: appSchema.featureList } : null);
+  check('unverified page-specific byline and attributed quote are absent', !dom.authorByline && !dom.expertQuote, { authorByline: dom.authorByline, expertQuote: dom.expertQuote });
   check('BreadcrumbList and HowTo schema are present without unsupported one-minute duration', dom.graph.some(node => hasType(node, 'BreadcrumbList')) && dom.graph.some(node => hasType(node, 'HowTo') && !node.totalTime));
 
   const sitemap = await page.request.get(ORIGIN + '/sitemap.xml');
@@ -185,11 +189,11 @@ try {
   check('live selectable-text PDF upload extracts text', await input.inputValue() === 'Hkkjr');
 
   await upload.setInputFiles({ name: 'forward10-image-only.pdf', mimeType: 'application/pdf', buffer: makePdf(1, '') });
-  await page.getByRole('alert').filter({ hasText: 'No selectable text found in this PDF' }).waitFor({ timeout: 15000 });
+  await page.getByRole('status').filter({ hasText: 'No selectable text found in this PDF' }).waitFor({ timeout: 15000 });
   check('live image-only PDF receives accurate OCR guidance', true);
 
   await upload.setInputFiles({ name: 'forward10-51-pages.pdf', mimeType: 'application/pdf', buffer: makePdf(51, 'Hkkjr') });
-  await page.getByRole('alert').filter({ hasText: 'PDF has 51 pages' }).waitFor({ timeout: 15000 });
+  await page.getByRole('status').filter({ hasText: 'PDF has 51 pages' }).waitFor({ timeout: 15000 });
   check('live PDF upload enforces 50-page limit', true);
 
   await upload.setInputFiles({ name: 'forward10-too-large.txt', mimeType: 'text/plain', buffer: Buffer.alloc(8 * 1024 * 1024 + 1, 65) });

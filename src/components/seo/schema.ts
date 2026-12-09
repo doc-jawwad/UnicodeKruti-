@@ -227,6 +227,7 @@ export function buildConverterSchema({
         path,
         description: resolvedAppDescription,
         featureList: resolvedFeatureList,
+        inLanguage: webAppConfig?.inLanguage,
       }),
       '@id': appId,
       ...(alternateNames?.length ? { alternateName: alternateNames } : {}),
