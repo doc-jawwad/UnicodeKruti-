@@ -539,6 +539,7 @@ export default function ConverterApp({
     <div
       id="kdc-converter-app"
       className="kdc-app-container"
+      data-clarity-mask="true"
       data-default-mode={mode}
       data-variant={variant}
     >
