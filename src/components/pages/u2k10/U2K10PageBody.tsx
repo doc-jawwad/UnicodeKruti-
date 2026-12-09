@@ -309,7 +309,7 @@ export default function U2K10PageBody() {
         <div className="container">
           <h2 className="section-heading">
             KrutiDev 10 and KrutiDev 010 —{' '}
-            <span className="highlight">Are They the Same for This Converter?</span>
+            <span className="highlight">Are They the Same?</span>
           </h2>
           <div className="content-prose content-prose--left">
             <p>
@@ -339,7 +339,7 @@ export default function U2K10PageBody() {
       <section className="content-block section-dark" id="unicode-sources">
         <div className="container">
           <h2 className="section-heading">
-            Which Unicode Sources Work as <span className="highlight">Input for This Tool?</span>
+            Which Unicode Sources Work as <span className="highlight">Input?</span>
           </h2>
           <p className="section-desc">
             The source font name does not decide the stored encoding. This converter expects
@@ -404,20 +404,18 @@ export default function U2K10PageBody() {
             </h2>
             <ul className="quick-answer-list quick-answer-list--stacked">
               <li>
-                This tool converts Unicode Devanagari (Mangal, Nirmala UI, Google Input Tools,
-                InScript) into KrutiDev 10 encoding, the opposite of what most conversion tools do
+                KrutiDev 10 is a legacy font encoding; use it only when the receiving document or
+                DTP workflow explicitly requires it
               </li>
               <li>
-                This page uses the site's KrutiDev 10 label; confirm the receiving application
-                has a compatible font before using the output in a longer document
+                If the destination accepts Unicode Hindi, keep the original Unicode text
               </li>
               <li>
-                Use this conversion only when your receiving document or DTP workflow explicitly
-                requires legacy KrutiDev 10 text
+                Test a short sample with a compatible KrutiDev font before converting a longer
+                document
               </li>
               <li>
-                Your text stays in your browser throughout, no server upload, no account needed, no
-                character limit
+                Conversion runs in your browser and does not require an account
               </li>
             </ul>
           </aside>
@@ -451,7 +449,7 @@ export default function U2K10PageBody() {
       >
         <div className="container">
           <h2 className="section-heading">
-            हिंदी में प्रश्न — <span className="highlight">Unicode to KrutiDev 10</span>
+            हिंदी में प्रश्न
           </h2>
           <div className="faq-accordion" style={{ maxWidth: 900, margin: '2rem auto 0' }}>
             <details
@@ -462,7 +460,7 @@ export default function U2K10PageBody() {
             >
               <summary itemProp="name">
                 <span lang="hi" dir="ltr">
-                  यूनिकोड से कृतिदेव 10 में कैसे बदलें?
+                  पुराने हिंदी दस्तावेज़ में कृतिदेव 10 की ज़रूरत कब होती है?
                 </span>
               </summary>
               <div
@@ -473,9 +471,9 @@ export default function U2K10PageBody() {
               >
                 <p itemProp="text">
                   <span lang="hi" dir="ltr">
-                    ऊपर दिए गए बॉक्स में अपना यूनिकोड या मंगल फॉन्ट का हिंदी टेक्स्ट पेस्ट करें। टूल
-                    उसे तुरंत कृतिदेव 10 फॉर्मेट में बदल देगा। आउटपुट कॉपी करें और जहां जरूरत हो, वहां
-                    पेस्ट करें। पूरी प्रक्रिया 10 सेकंड से कम में पूरी होती है।
+                    कृतिदेव 10 का उपयोग तभी करें जब receiving document या application इस legacy
+                    encoding की मांग करे। यदि दस्तावेज़ Unicode हिंदी स्वीकार करता है, तो मूल Unicode
+                    टेक्स्ट ही रखें।
                   </span>
                 </p>
               </div>
@@ -488,7 +486,7 @@ export default function U2K10PageBody() {
             >
               <summary itemProp="name">
                 <span lang="hi" dir="ltr">
-                  क्या मंगल फॉन्ट का टेक्स्ट कृतिदेव 10 में बदला जा सकता है?
+                  क्या फ़ॉन्ट बदलने से यूनिकोड टेक्स्ट कृतिदेव 10 बन जाता है?
                 </span>
               </summary>
               <div
@@ -499,9 +497,9 @@ export default function U2K10PageBody() {
               >
                 <p itemProp="text">
                   <span lang="hi" dir="ltr">
-                    हां। मंगल एक यूनिकोड फॉन्ट है। इसका टेक्स्ट इस टूल में पेस्ट करने पर सटीक कृतिदेव
-                    10 का आउटपुट मिलता है। गूगल इनपुट टूल्स, इनस्क्रिप्ट, या किसी भी आधुनिक हिंदी स्रोत
-                    से टेक्स्ट यहां कन्वर्ट किया जा सकता है।
+                    नहीं। फ़ॉन्ट बदलने से टेक्स्ट की encoding नहीं बदलती। यदि receiving document को
+                    legacy कृतिदेव 10 चाहिए, तो supported Unicode टेक्स्ट को convert करें और आउटपुट को
+                    compatible font में जांचें।
                   </span>
                 </p>
               </div>
@@ -514,7 +512,7 @@ export default function U2K10PageBody() {
             >
               <summary itemProp="name">
                 <span lang="hi" dir="ltr">
-                  क्या यह कन्वर्टर CPCT परीक्षा की तैयारी के लिए उपयोगी है?
+                  क्या कृतिदेव 10 का आउटपुट CPCT हिंदी टाइपिंग में इस्तेमाल किया जा सकता है?
                 </span>
               </summary>
               <div
@@ -525,8 +523,10 @@ export default function U2K10PageBody() {
               >
                 <p itemProp="text">
                   <span lang="hi" dir="ltr">
-                    हां। जो उम्मीदवार मंगल या गूगल इनपुट टूल्स में टाइप करते हैं, वे इस टूल से अपना
-                    टेक्स्ट कृतिदेव 10 में बदलकर कोचिंग मूल्यांकन सॉफ्टवेयर में सटीकता जांच सकते हैं।
+                    नहीं। आधिकारिक CPCT नियम पुस्तिका में हिंदी टाइपिंग के लिए Unicode के साथ
+                    Remington (GAIL) या Inscript कीबोर्ड लेआउट दिया गया है। यह टूल legacy KrutiDev 10
+                    टेक्स्ट बनाता है, इसलिए इसे CPCT के Unicode typing interface के विकल्प के रूप में
+                    इस्तेमाल न करें। मौजूदा आधिकारिक निर्देश देखें।
                   </span>
                 </p>
               </div>
