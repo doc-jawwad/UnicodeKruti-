@@ -12,24 +12,24 @@ import {
 } from '@/content/u2k10';
 import { schemaBreadcrumbs } from '@/lib/seo/breadcrumbs';
 
-const U2K10_CRUMB = 'Unicode to KrutiDev 10 Converter';
+const U2K10_CRUMB = 'KrutiDev 10 Legacy Text Converter';
 
 /** Unified @graph schema for /unicode-to-krutidev-10-converter */
 export const u2k10JsonLdSchemas = buildConverterSchema({
   path: u2k10Meta.path,
   pageName: u2k10Meta.title,
   pageDescription: u2k10WebPageDescription,
-  appName: 'Unicode to KrutiDev 10 Converter',
+  appName: 'KrutiDev 10 Legacy Text Converter',
   appDescription: u2k10AppDescription,
-  howToName: 'How to Convert Unicode Hindi Text to KrutiDev 10',
+  howToName: 'Check and Prepare KrutiDev 10 Text for a Legacy Document',
   howToDescription: u2k10HowToDescription,
   toc: u2k10Toc,
   faqs: u2k10Faqs,
   faqsHindi: u2k10FaqsHindi,
   howToSteps: u2k10HowToSteps,
-  howToTotalTime: 'PT1M',
+  howToTotalTime: null,
   alternateNames: [...u2k10AlternateNames],
-  datePublished: '2026-07-27',
-  dateModified: '2026-07-27',
+  datePublished: u2k10Meta.datePublished,
+  dateModified: u2k10Meta.dateModified,
   breadcrumbs: schemaBreadcrumbs(U2K10_CRUMB, u2k10Meta.path),
 });

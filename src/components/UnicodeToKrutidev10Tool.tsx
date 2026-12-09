@@ -11,9 +11,9 @@ export default function UnicodeToKrutidev10Tool() {
   return (
     <div className="u2k10-tool" style={{ minHeight: 420 }}>
       <p className="u2k10-version-lock" role="status">
-        Version is set to <strong>KrutiDev 10</strong>. Need KrutiDev 010 for a
-        government portal? Use the{' '}
-        <Link href="/">Mangal to KrutiDev 010 converter</Link> instead.
+        This page labels the output <strong>KrutiDev 10</strong>. Need the site's
+        KrutiDev 010 label? Use the{' '}
+        <Link href="/">Unicode to KrutiDev 010 converter</Link>.
       </p>
 
       <ConverterApp
@@ -40,18 +40,14 @@ export default function UnicodeToKrutidev10Tool() {
         </p>
       </div>
 
-      <div className="stats-bar u2k10-stats" aria-label="Tool stats">
+      <div className="stats-bar u2k10-stats" aria-label="Tool details">
         <div className="stat-item">
-          <span className="stat-value">99.7%</span>
-          <span className="stat-label">Accuracy on standard Devanagari</span>
+          <span className="stat-value">Browser-based</span>
+          <span className="stat-label">Conversion runs on your device</span>
         </div>
         <div className="stat-item">
-          <span className="stat-value">Browser-only</span>
-          <span className="stat-label">Text stays on your device</span>
-        </div>
-        <div className="stat-item">
-          <span className="stat-value">All devices</span>
-          <span className="stat-label">Android, iPhone &amp; desktops</span>
+          <span className="stat-value">No signup</span>
+          <span className="stat-label">Use the converter in your browser</span>
         </div>
       </div>
     </div>
