@@ -29,7 +29,7 @@ try {
   const data = await page.evaluate(() => {
     const main = document.querySelector('main') || document.body;
     const meta = selector => document.querySelector(selector)?.content || '';
-    const clean = s => (s || '').normalize('NFC').replace(/\\s+/gu, ' ').trim();
+    const clean = s => (s || '').normalize('NFC').replace(/\s+/gu, ' ').trim();
     const paragraphs = [...main.querySelectorAll('p')]
       .filter(p => !p.closest('nav,footer,.mangal-tool,.tool-wrapper,.hero-tool-row,.related-tools-section,[aria-hidden="true"]') && p.textContent.trim())
       .map(p => {
@@ -68,9 +68,9 @@ try {
   check('meta description is concise and accurate', data.description.length <= 160 && /legacy KrutiDev 10/i.test(data.description) && !/CPCT|exam|accuracy/i.test(data.description), { length: data.description.length, description: data.description });
   check('self-canonical and indexable robots', data.canonical === 'https://unicodekruti.com/unicode-to-krutidev-10-converter/' && !/noindex|none/i.test(data.robots), { canonical: data.canonical, robots: data.robots });
   check('OG and X metadata reflect revised title/description', data.ogTitle.includes('Unicode to KrutiDev 10 Converter') && !!data.ogDescription && data.twitterTitle.includes('Unicode to KrutiDev 10 Converter'), { ogTitle: data.ogTitle, twitterTitle: data.twitterTitle });
-  check('unsupported accuracy percentages and absolutes removed', !/99\\.7%|100% accuracy|all Devanagari characters convert without errors|all standard consonants and matras convert/i.test(data.mainText), data.mainText.match(/99\\.7%|100% accuracy|all Devanagari characters convert without errors/gi) || []);
+  check('unsupported accuracy percentages and absolutes removed', !/99\.7%|100% accuracy|all Devanagari characters convert without errors|all standard consonants and matras convert/i.test(data.mainText), data.mainText.match(/99\.7%|100% accuracy|all Devanagari characters convert without errors/gi) || []);
   check('unsupported exam-candidate and author validation claims removed', !/MP Vyapam|Rajasthan Patwari|exam practice software|validated by Akshay Verma|verification dataset/i.test(data.mainText) && !data.authorByline && !data.expertQuote);
-  check('CPCT note correctly distinguishes Unicode typing from legacy output', /Not for CPCT Hindi typing/i.test(data.mainText) && /Remington \\(GAIL\\) or Inscript/i.test(data.mainText) && /not a substitute for CPCT/i.test(data.mainText), data.mainText.match(/Not for CPCT Hindi typing[\\s\\S]{0,500}/i)?.[0] || '');
+  check('CPCT note correctly distinguishes Unicode typing from legacy output', /Not for CPCT Hindi typing/i.test(data.mainText) && /Remington \(GAIL\) or Inscript/i.test(data.mainText) && /not a substitute for CPCT/i.test(data.mainText), data.mainText.match(/Not for CPCT Hindi typing[\s\S]{0,500}/i)?.[0] || '');
   check('official CPCT Rule Book PDF is linked', await page.locator('a[href*="CPCT_Rule_book_new1.2.pdf"]').count() === 1);
   check('visible English and Hindi FAQs are present', data.englishFaq.length === 9 && data.hindiFaq.length === 3, { english: data.englishFaq.length, hindi: data.hindiFaq.length });
 
@@ -103,8 +103,10 @@ try {
   const rawSent = requests.some(value => value.includes(INPUT) || value.includes(encoded));
   check('synthetic input text is not sent in captured request URLs or bodies', !rawSent);
 
-  const internal = [...new Set([...page.locator('main a[href]').evaluateAll(links => links.map(a => a.getAttribute('href') || ''))]
-    .flat().filter(href => href.startsWith('/') && !href.startsWith('//') && !href.startsWith('/#').map(href => href.split('#')[0]))];
+  const allLinks = await page.locator('main a[href]').evaluateAll(links => links.map(a => a.getAttribute('href') || ''));
+  const internal = [...new Set(allLinks
+    .filter(href => href.startsWith('/') && !href.startsWith('//') && !href.startsWith('/#'))
+    .map(href => href.split('#')[0]))];
   const routeResults = await Promise.all(internal.map(async href => ({
     href,
     status: (await page.request.get(ORIGIN + href)).status(),
