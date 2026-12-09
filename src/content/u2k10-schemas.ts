@@ -27,9 +27,8 @@ export const u2k10JsonLdSchemas = buildConverterSchema({
   faqs: u2k10Faqs,
   faqsHindi: u2k10FaqsHindi,
   howToSteps: u2k10HowToSteps,
-  howToTotalTime: 'PT1M',
   alternateNames: [...u2k10AlternateNames],
-  datePublished: '2026-07-27',
-  dateModified: '2026-07-27',
+  datePublished: u2k10Meta.datePublished,
+  dateModified: u2k10Meta.dateModified,
   breadcrumbs: schemaBreadcrumbs(U2K10_CRUMB, u2k10Meta.path),
 });
