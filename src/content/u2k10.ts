@@ -73,7 +73,7 @@ export const u2k10Faqs = [
     question:
       'Can I type in Unicode Mangal and then convert to KrutiDev 10 for printing or DTP?',
     answer:
-      'Yes. Paste your Mangal or Google Input Tools output into this converter. Copy the KrutiDev 10 output. Paste into PageMaker, CorelDRAW, or MS Word with the KrutiDev 010 font active. The text displays as correct Devanagari Hindi immediately. Coaching institutes use this path so students type in Unicode first, then match the exact KrutiDev 10 encoding required by printers.',
+      'Paste supported Unicode Hindi into this converter and copy the KrutiDev 10 output. In PageMaker, CorelDRAW, or MS Word, apply a font that supports the expected mapping. Check the rendered text against the original before using it in a longer layout.',
   },
   {
     question: 'Does the font used to type Hindi affect conversion?',
@@ -83,7 +83,7 @@ export const u2k10Faqs = [
   {
     question: 'How do I know if my text is Unicode or KrutiDev before converting?',
     answer:
-      'If your Hindi text reads correctly on a mobile phone without any special font installed, it is Unicode. If it shows as random English letters on another device, it is already in KrutiDev encoding. For KrutiDev text that needs to become Unicode, use the Kurtidev10 to Unicode tool at unicodekruti.com/krutidev-10-to-unicode-converter.',
+      'Hindi text that displays as Devanagari without relying on a legacy font is usually Unicode. Text that appears as Latin letters or symbols may already be legacy-encoded. For supported KrutiDev 10 text that needs to become Unicode, use the Kurtidev10 to Unicode tool at unicodekruti.com/krutidev-10-to-unicode-converter.',
   },
   {
     question: 'Can I use this Unicode to KrutiDev 10 converter on Android or iPhone?',
@@ -114,12 +114,12 @@ export const u2k10FaqsHindi = [
   {
     question: 'यूनिकोड से कृतिदेव 10 में कैसे बदलें?',
     answer:
-      'ऊपर दिए गए बॉक्स में अपना यूनिकोड या मंगल फॉन्ट का हिंदी टेक्स्ट पेस्ट करें। टूल उसे तुरंत कृतिदेव 10 फॉर्मेट में बदल देगा। आउटपुट कॉपी करें और जहां जरूरत हो, वहां पेस्ट करें। पूरी प्रक्रिया 10 सेकंड से कम में पूरी होती है।',
+      'ऊपर दिए गए बॉक्स में supported Unicode हिंदी टेक्स्ट पेस्ट करें। टूल उसे कृतिदेव 10 फॉर्मेट में बदल देगा। आउटपुट कॉपी करें और compatible font वाले receiving application में पेस्ट करें। लंबे दस्तावेज़ में इस्तेमाल करने से पहले मूल टेक्स्ट से मिलान करें।',
   },
   {
     question: 'क्या मंगल फॉन्ट का टेक्स्ट कृतिदेव 10 में बदला जा सकता है?',
     answer:
-      'हां। मंगल एक यूनिकोड फॉन्ट है। इसका टेक्स्ट इस टूल में पेस्ट करने पर सटीक कृतिदेव 10 का आउटपुट मिलता है। गूगल इनपुट टूल्स, इनस्क्रिप्ट, या किसी भी आधुनिक हिंदी स्रोत से टेक्स्ट यहां कन्वर्ट किया जा सकता है।',
+      'यदि मंगल में दिख रहा टेक्स्ट Unicode Devanagari है, तो उसे इस टूल में पेस्ट किया जा सकता है। आउटपुट को मूल टेक्स्ट से मिलाएं, खासकर संयुक्त अक्षरों, विराम-चिह्नों और असामान्य क्रमों के लिए।',
   },
   {
     question: 'क्या कृतिदेव 10 का आउटपुट CPCT हिंदी टाइपिंग में इस्तेमाल किया जा सकता है?',
