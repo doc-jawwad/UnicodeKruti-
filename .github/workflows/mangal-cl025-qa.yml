@@ -1,0 +1,63 @@
+name: Mangal CL-025 isolated Cloudflare QA
+on:
+  push:
+    branches: [draft/mangal-cl025-refresh-20261209]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: bash scripts/build-cloudflare.sh
+      - name: Run full converter regression suite
+        run: npm run test:converter
+      - name: Compare live Mangal page and isolated candidate
+        run: |
+          python3 -m http.server 8765 --directory out >/tmp/mangal-http.log 2>&1 &
+          node scripts/mangal-cl025-qa.mjs
+      - name: Run uploaded deterministic checker regression tests
+        run: python3 -m unittest discover -s scripts -p 'test_check_draft.py' -v
+      - name: Measure baseline with the same CL030-v1 checker
+        shell: bash
+        run: |
+          set +e
+          python3 scripts/check_draft.py mangal-baseline.md mangal-baseline-checker-config.json --json > mangal-baseline-check.json
+          status=$?
+          set -e
+          if [ "$status" -ne 1 ]; then
+            cat mangal-baseline-check.json
+            echo "Expected the pre-refresh baseline to fail its primary density floor."
+            exit 1
+          fi
+          python3 - <<'PY'
+          import json
+          result = json.load(open('mangal-baseline-check.json', encoding='utf-8'))
+          assert result['result'] == 'FAIL'
+          failed = [x['check'] for x in result['checks'] if x['status'] == 'FAIL']
+          assert 'kw.count[mangal to krutidev]' in failed, failed
+          for name in ('scope', 'kw.count[mangal to krutidev]', 'kw.density[mangal to krutidev]'):
+              item = next(x for x in result['checks'] if x['check'] == name)
+              print(name + ': ' + item['detail'])
+          print('Baseline expected under-density confirmed:', failed)
+          PY
+      - name: Run CL030-v1 candidate draft checks
+        run: python3 scripts/check_draft.py mangal-candidate.md mangal-checker-config.json --json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mangal-cl025-qa
+          path: |
+            mangal-cl025-qa.json
+            mangal-baseline.md
+            mangal-baseline-checker-config.json
+            mangal-baseline-check.json
+            mangal-candidate.md
+            mangal-checker-config.json
+          retention-days: 7
