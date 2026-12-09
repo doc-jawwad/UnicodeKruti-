@@ -9,7 +9,7 @@ export const k2uMeta = {
 
 export const k2uToc = [
   { id: 'about-the-tool', label: 'About this tool' },
-  { id: 'what-is-converter', label: 'What Is a KrutiDev to Unicode Converter?' },
+  { id: 'what-is-converter', label: 'What Is a Kruti Dev to Unicode Converter?' },
   { id: 'how-to-use', label: 'How to Use the KrutiDev to Unicode Converter Online' },
   { id: 'real-example', label: 'Real Example: How KrutiDev Text Becomes Readable Hindi' },
   { id: 'what-is-krutidev', label: 'What Is KrutiDev Font?' },
@@ -32,23 +32,23 @@ export const k2uToc = [
 export const k2uHowToSteps = [
   {
     name: "Paste your KrutiDev text",
-    text: "Paste text from a KrutiDev document or text file. Latin letters and symbols may be normal for legacy Hindi.",
+    text: "Paste text from a KrutiDev document or text file. Latin letters and symbols may be normal for legacy Hindi. A Kruti Dev to Unicode converter works only with its supported source mapping, so confirm the encoding before uploading a file.",
   },
   {
     name: "Confirm you have KrutiDev 010 or 10 text",
-    text: "This KrutiDev to Unicode converter supports 010/10. For 055, Chanakya or another encoding, use a matching converter.",
+    text: "This KrutiDev to Unicode converter supports the shared 010/10 mapping. If you specifically searched for KrutiDev 10 or Kurtidev10 instructions, see the KrutiDev 10 to Unicode guide. This page does not support 055, 020, Chanakya or DevLys encodings.",
   },
   {
     name: "Get real-time Unicode output",
-    text: "Unicode output updates as you paste. Check the Hindi matras and joined letters before copying the result.",
+    text: "Unicode output updates as you paste. Check the Hindi matras and joined letters before copying the result. This Kruti Dev to Unicode converter should be checked against the source, especially for names, numbers and uncommon sequences.",
   },
   {
     name: "Use your Unicode output in other apps",
-    text: "Paste the checked output into Word, Google Docs or other Unicode-aware apps. Check official form requirements separately.",
+    text: "Paste the checked output into Word, Google Docs or other Unicode-aware apps. Check official form requirements separately. A Kruti Dev to Unicode converter changes the text encoding; the destination font still controls how the text appears.",
   },
   {
     name: "Download your file",
-    text: "Export the checked text as TXT, Word or PDF. The original document’s formatting and layout are not preserved.",
+    text: "Export the checked text as TXT, Word or PDF. The original document’s formatting and layout are not preserved. These output files contain converted text, not recreated tables, images or page layout. After a Kruti Dev to Unicode conversion, compare the saved text with the original before reuse.",
   },
 ];
 
@@ -88,12 +88,12 @@ export const k2uFaqs = [
   {
     question: 'How accurate is this KrutiDev Unicode converter?',
     answer:
-      'The repository has regression fixtures for supported Hindi characters and sequences. Test a sample and check unusual spellings or mixed English text. The converter does not support every legacy font and no real-world accuracy percentage is claimed here.',
+      'The repository has regression fixtures for supported Hindi characters and sequences. A Kruti Dev to Unicode converter should be tested on representative samples; check unusual spellings or mixed English text. The converter does not support every legacy font and no real-world accuracy percentage is claimed here.',
   },
   {
     question: 'Can I convert KrutiDev Marathi text (055) using this tool?',
     answer:
-      'No. This engine maps KrutiDev 010 / KrutiDev 10 (Hindi Remington) only. KrutiDev 055 is a Marathi font with a different encoding; there is no 055 conversion path on this site. Download 055 from the font page if you need the typeface, but do not run Maharashtra Marathi 055 text through this converter.',
+      'No. This Kruti Dev to Unicode converter maps KrutiDev 010 / KrutiDev 10 only. KrutiDev 055, 020, Chanakya and DevLys are not supported here. Use a separately verified 055 mapping and a properly licensed font source; do not run 055 text through this converter.',
   },
   {
     question: 'Is there a KrutiDev to Unicode converter that works offline?',
