@@ -19,16 +19,16 @@ export default function U2K10PageBody() {
                 About this tool
               </a>
               <a href="#how-to-use" className="toc-link-item">
-                How to Convert Unicode Hindi to KrutiDev 10 — Step by Step
+                Check and Prepare KrutiDev 10 Text for a Legacy Document
               </a>
               <a href="#what-it-does" className="toc-link-item">
-                What Does This Unicode to KrutiDev 10 Converter Do?
+                When Does a Document Need KrutiDev 10?
               </a>
               <a href="#who-uses" className="toc-link-item">
-                Who Uses a Unicode to KrutiDev 10 Converter?
+                Who Still Uses KrutiDev 10 Legacy Text?
               </a>
               <a href="#exam-workflow" className="toc-link-item">
-                The Exam Preparation Workflow — From Mangal to KrutiDev 10
+                Using KrutiDev 10 in a Legacy Document Workflow
               </a>
               <a href="#vs-010" className="toc-link-item">
                 KrutiDev 10 and KrutiDev 010 — Are They the Same?
@@ -64,12 +64,12 @@ export default function U2K10PageBody() {
       >
         <div className="container">
           <h2 className="section-heading" itemProp="name">
-            How to Convert Unicode Hindi to KrutiDev 10 —{' '}
-            <span className="highlight">Step by Step</span>
+            Check and Prepare KrutiDev 10 Text for a{' '}
+            <span className="highlight">Legacy Document</span>
           </h2>
           <p className="section-desc" itemProp="description">
-            Paste supported Unicode Hindi into the left box, review the converted text, and copy it
-            when the receiving workflow specifically requires legacy KrutiDev 10 encoding.
+            Before converting, confirm that the receiving document requires legacy KrutiDev 10.
+            If it accepts Unicode Hindi, keep the original text and do not convert it.
           </p>
 
           <div className="howto-steps-container">
@@ -81,16 +81,11 @@ export default function U2K10PageBody() {
             >
               <div className="howto-content-col">
                 <div className="howto-step-badge">Step 1</div>
-                <h3 itemProp="name">Check that your text is Unicode</h3>
+                <h3 itemProp="name">Confirm the destination requires legacy text</h3>
                 <p itemProp="text">
-                  If the text is stored as Unicode Devanagari, it may be used as input when
-                  its characters are supported by this converter. Text that appears as Latin
-                  letters or symbols may already use a legacy encoding. For supported KrutiDev 10
-                  input, use the{' '}
-                  <Link href="/krutidev-10-to-unicode-converter/">
-                    Kurtidev10 to Unicode tool
-                  </Link>{' '}
-                  instead.
+                  Check the receiving document or application before converting. If it accepts
+                  Unicode Hindi, keep the original text. If it specifically requires KrutiDev 10,
+                  continue with a short sample.
                 </p>
               </div>
             </div>
@@ -103,12 +98,11 @@ export default function U2K10PageBody() {
             >
               <div className="howto-content-col">
                 <div className="howto-step-badge">Step 2</div>
-                <h3 itemProp="name">Paste your Unicode text into the input box</h3>
+                <h3 itemProp="name">Keep an original copy of the Unicode source</h3>
                 <p itemProp="text">
-                  Copy Unicode Hindi text from Word, Google Input Tools, an InScript keyboard, a
-                  website or a message, then paste it into the left-hand input box. The source font
-                  does not itself change the stored characters; conversion support depends on the
-                  characters and sequences in the input.
+                  Copy supported Unicode Devanagari from the source application and retain an
+                  unchanged copy for comparison. The font name alone does not determine the stored
+                  encoding.
                 </p>
               </div>
             </div>
@@ -121,11 +115,11 @@ export default function U2K10PageBody() {
             >
               <div className="howto-content-col">
                 <div className="howto-step-badge">Step 3</div>
-                <h3 itemProp="name">Confirm the version selector shows KrutiDev 10</h3>
+                <h3 itemProp="name">Convert a short sample and check the label</h3>
                 <p itemProp="text">
-                  This page labels its output KrutiDev 10. On this website, the KrutiDev 10
-                  and KrutiDev 010 options use the same Unicode-to-KrutiDev conversion mode; the
-                  label differs. Check the font and format expected by your receiving application.
+                  Paste a short sample into the tool. This page labels the output KrutiDev 10;
+                  on this website, KrutiDev 10 and 010 use the same conversion mode. Confirm the
+                  destination's expected font and format before converting a longer document.
                 </p>
               </div>
             </div>
@@ -138,11 +132,11 @@ export default function U2K10PageBody() {
             >
               <div className="howto-content-col">
                 <div className="howto-step-badge">Step 4</div>
-                <h3 itemProp="name">Copy and use the KrutiDev 10 output</h3>
+                <h3 itemProp="name">Test the sample in the receiving application</h3>
                 <p itemProp="text">
-                  Paste the output into the receiving application and apply a font that supports
-                  the KrutiDev 10 mapping. Font packages and labels can vary, so test a short sample
-                  and compare it with the source before formatting a longer document.
+                  Paste the output into the destination and apply a compatible KrutiDev font.
+                  Compare matras, conjuncts, punctuation, numerals and names against the original
+                  before converting a longer document.
                 </p>
               </div>
             </div>
@@ -152,18 +146,15 @@ export default function U2K10PageBody() {
             <h3 className="section-card-title">Key Takeaways</h3>
             <ul className="quick-answer-list quick-answer-list--stacked">
               <li>
-                If text shows random letters, check: is it already KrutiDev? Use the{' '}
-                <Link href="/krutidev-10-to-unicode-converter/">
-                  KrutiDev 10 → Mangal converter
-                </Link>
-                .
+                Use this conversion only when the receiving document explicitly requires legacy
+                KrutiDev 10 text; keep Unicode when the destination accepts it
               </li>
               <li>
-                This page uses the KrutiDev 10 label; confirm the receiving application has a
-                compatible font before using the output in a longer document
+                Test a short sample with the destination's compatible KrutiDev font before
+                converting a longer document
               </li>
               <li>
-                Output from this tool needs the KrutiDev font active to display as readable Hindi
+                Keep an unchanged copy of the original Unicode text for comparison
               </li>
             </ul>
           </div>
@@ -173,36 +164,34 @@ export default function U2K10PageBody() {
       <section className="content-block section-dark" id="what-it-does">
         <div className="container">
           <h2 className="section-heading">
-            What Does This <span className="highlight">Unicode to KrutiDev 10</span>{' '}
-            Converter Do?
+            When Does a Document Need <span className="highlight">KrutiDev 10?</span>
           </h2>
           <div className="content-prose content-prose--left">
             <p>
-              This tool takes Hindi text stored in the Unicode standard and converts it into
-              KrutiDev 10 ASCII encoding. The input can come from Mangal font in MS Word, Google
-              Input Tools, the InScript keyboard, Nirmala UI, or any modern Hindi website. The
-              output is KrutiDev 10 encoding, identical in character mapping to KrutiDev 010.
+              Some older Hindi documents, templates and DTP applications store text in legacy
+              KrutiDev encoding. This page's tool converts supported Unicode Devanagari into
+              KrutiDev 10 output when the receiving workflow explicitly requires it. Changing a
+              font alone does not convert the stored text, and third-party font files may differ.
             </p>
             <p>
-              Most tools on this site convert KrutiDev into Unicode. This page goes the other way.
-              Users who have Unicode text and need KrutiDev 10 format for a specific purpose land
-              here.
+              If the destination accepts Unicode Hindi, keep the Unicode source. Use the
+              short-sample check above before converting a longer document.
             </p>
           </div>
           <div className="glass-card glass-card--lg glass-card--mt">
             <h3 className="section-card-title">Key Takeaways</h3>
             <ul className="quick-answer-list quick-answer-list--stacked">
               <li>
-                <strong>Direction:</strong> Unicode (universal standard) to KrutiDev 10 (legacy
-                ASCII font encoding)
+                <strong>Use case:</strong> Convert only when an older document or DTP application
+                explicitly requires legacy KrutiDev 10 text
               </li>
               <li>
-                <strong>Input sources accepted:</strong> Mangal, Nirmala UI, Google Input Tools,
-                InScript, any Unicode Devanagari text
+                <strong>Source:</strong> The input must be supported Unicode Devanagari; the font
+                name alone does not determine the encoding
               </li>
               <li>
-                <strong>Naming:</strong> KrutiDev 10 and KrutiDev10 refer to the same encoding; this
-                tool handles both
+                <strong>Version label:</strong> This site uses the same conversion mode for its
+                KrutiDev 10 and 010 options; third-party font packages may differ
               </li>
               <li>
                 <strong>Reverse:</strong> For the reverse direction, see the{' '}
@@ -218,9 +207,12 @@ export default function U2K10PageBody() {
       <section className="content-block section-alt" id="who-uses">
         <div className="container">
           <h2 className="section-heading">
-            Who Uses a <span className="highlight">Unicode to KrutiDev 10</span> Converter?
+            Who Still Uses <span className="highlight">KrutiDev 10 Legacy Text?</span>
           </h2>
-          <p className="section-desc">Three types of users look for this specific direction.</p>
+          <p className="section-desc">
+            This format remains relevant when a receiving file or older application specifically
+            requires legacy Hindi text.
+          </p>
 
           <h3 className="section-subheading">People maintaining older documents and templates</h3>
           <div className="content-prose content-prose--left">

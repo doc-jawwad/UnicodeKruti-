@@ -12,7 +12,7 @@ import { u2k10Meta } from '@/content/u2k10';
 import { uiBreadcrumbs } from '@/lib/seo/breadcrumbs';
 
 const U2K10_PATH = '/unicode-to-krutidev-10-converter';
-const U2K10_CRUMB = 'Unicode to KrutiDev 10 Converter';
+const U2K10_CRUMB = 'KrutiDev 10 Legacy Text Converter';
 
 export const metadata: Metadata = buildPageMetadata(u2k10Meta);
 
@@ -30,10 +30,7 @@ export default function UnicodeToKrutiDev10Page() {
         <div className="orb orb-gold orb-2" />
         <div className="container hero-container">
           <div className="hero-content u2k10-hero-content">
-            <h1>
-              Unicode to KrutiDev 10 Converter —{' '}
-              <span className="highlight">Free Online Tool</span>
-            </h1>
+            <h1>KrutiDev 10 Legacy Text Converter</h1>
 
             <p
               id="tldr-block"
