@@ -50,8 +50,25 @@ const browser = await chromium.launch({ channel: 'chrome', headless: true });
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
   const outboundRequests = [];
+  const sensitiveRequestMeta = [];
   page.on('request', request => {
-    outboundRequests.push((request.url() || '') + ' ' + (request.postData() || ''));
+    const url = request.url() || '';
+    const body = request.postData() || '';
+    outboundRequests.push(url + ' ' + body);
+    const markers = [FIXTURE, EXPECTED, encodeURIComponent(FIXTURE), encodeURIComponent(EXPECTED)];
+    if (markers.some(value => (url + ' ' + body).includes(value))) {
+      let parsed;
+      try { parsed = new URL(url); } catch { parsed = { host: 'unknown', pathname: '' }; }
+      sensitiveRequestMeta.push({
+        host: parsed.host,
+        path: parsed.pathname,
+        method: request.method(),
+        resourceType: request.resourceType(),
+        containsUnicodeFixture: (url + ' ' + body).includes(FIXTURE) || (url + ' ' + body).includes(encodeURIComponent(FIXTURE)),
+        containsConvertedFixture: (url + ' ' + body).includes(EXPECTED) || (url + ' ' + body).includes(encodeURIComponent(EXPECTED)),
+        bodyLength: body.length,
+      });
+    }
   });
   await page.route('**/g/collect**', route => route.abort());
   await page.route('**/collect**', route => route.abort());
@@ -59,6 +76,9 @@ try {
 
   const response = await page.goto(CANONICAL, { waitUntil: 'domcontentloaded', timeout: 45000 });
   await page.locator('main h1').waitFor({ timeout: 15000 });
+  // This page lazy-loads the converter client-side; wait for its root before
+  // inspecting privacy attributes or capturing the pre-interaction DOM.
+  await page.locator('#kdc-converter-app').waitFor({ state: 'attached', timeout: 20000 });
   await page.evaluate(() => document.fonts.ready);
   const headers = response ? response.headers() : {};
   const dom = await page.evaluate(() => {
@@ -212,7 +232,7 @@ try {
 
   const sensitive = ['नमस्ते भारत', 'ueLrs Hkkjr', encodeURIComponent('नमस्ते भारत'), encodeURIComponent('ueLrs Hkkjr')];
   const sentTestContent = outboundRequests.some(request => sensitive.some(value => request.includes(value)));
-  check('synthetic converter text is not present in captured network request URLs or bodies', !sentTestContent);
+  check('synthetic converter text is not present in captured network request URLs or bodies', !sentTestContent, sensitiveRequestMeta);
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(300);
