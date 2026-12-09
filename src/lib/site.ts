@@ -258,7 +258,7 @@ export const ALL_ROUTES = [
     title: 'Mangal to KrutiDev Converter',
     priority: 0.8,
     changeFrequency: 'monthly' as const,
-    lastModified: '2026-10-18',
+    lastModified: '2026-12-09',
   },
   {
     href: '/nirmala-ui-to-krutidev-converter/',
@@ -354,7 +354,7 @@ export const SITEMAP_ROUTES = [
   {
     href: '/mangal-to-krutidev-converter/',
     title: 'Mangal to KrutiDev Converter',
-    lastModified: '2026-10-18',
+    lastModified: '2026-12-09',
     changeFrequency: 'monthly' as const,
     priority: 0.8,
   },
