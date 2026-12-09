@@ -120,7 +120,6 @@ try {
   record('CL030 secondary 0.4-0.5%', secondaryDensity >= 0.4 && secondaryDensity <= 0.5, report.CL030.secondary);
   record('desktop editorial paragraphs no longer than three rendered lines', data.paragraphs.filter(paragraph => paragraph.lines > 3).length === 0, data.paragraphs.filter(paragraph => paragraph.lines > 3).map(item => ({ section: item.section, lines: item.lines, text: item.text.slice(0, 140) })));
   record('preserved legacy anchors and page targets', ['krutidev-010','tool-verification','formatting','what-is-krutidev-010','exam-departments','vs-k10','faq','references'].every(id => data.ids.includes(id)), data.ids);
-  record('upload picker accepts TXT and PDF without DOC/DOCX', /\.txt/i.test(data.fileAccept) && /application\/pdf/i.test(data.fileAccept) && !/\.docx?/i.test(data.fileAccept), data.fileAccept);
   const internalPaths = [...new Set(data.links.map(link => link.href).filter(href => href && href.startsWith('/') && !href.startsWith('//') && !href.startsWith('/#')).map(href => new URL(href, origin).pathname))];
   const linkResults = await Promise.all(internalPaths.map(async path => ({ path, status: (await page.request.get(local + path, { timeout: 15000 })).status() })));
   report.internalLinks = linkResults;
@@ -129,6 +128,10 @@ try {
   const areas = page.locator('textarea:visible');
   const areaCount = await areas.count();
   record('converter input/output textareas visible', areaCount >= 2, areaCount);
+  const uploadPicker = page.locator('#kdc-source-card input[type="file"]').first();
+  await uploadPicker.waitFor({ state: 'attached', timeout: 10000 });
+  const uploadAccept = await uploadPicker.getAttribute('accept') || '';
+  record('upload picker accepts TXT and PDF without DOC/DOCX', /\.txt/i.test(uploadAccept) && /application\/pdf/i.test(uploadAccept) && !/\.docx?/i.test(uploadAccept), uploadAccept);
   const sample = 'ueLrs Hkkjr';
   await areas.nth(0).fill(sample);
   await page.waitForFunction(() => {
