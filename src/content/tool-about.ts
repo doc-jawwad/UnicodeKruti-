@@ -18,8 +18,6 @@ export type ToolAboutFacts = {
 const PRIVACY_DEFAULT =
   'Browser-only conversion — pasted text is not uploaded to our servers. See our Privacy Policy.';
 
-const MAINTAINER_DEFAULT = 'Akshay Verma, Software Developer and Hindi Typing Expert';
-
 /** Canonical “About the tool” citation facts for each converter page. */
 export const TOOL_ABOUT: Record<string, ToolAboutFacts> = {
   home: {
