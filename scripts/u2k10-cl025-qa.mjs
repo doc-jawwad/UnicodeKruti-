@@ -1,0 +1,139 @@
+import { chromium } from 'playwright';
+
+const ORIGIN = 'http://127.0.0.1:8765';
+const ROUTE = '/unicode-to-krutidev-10-converter/';
+const EXPECTED = 'ueLrs Hkkjr';
+const INPUT = 'नमस्ते भारत';
+const checks = [];
+const failures = [];
+function check(name, pass, detail = '') {
+  checks.push({ name, pass: !!pass, detail });
+  console.log((pass ? 'PASS ' : 'FAIL ') + name + (detail ? ': ' + JSON.stringify(detail) : ''));
+  if (!pass) failures.push(name);
+}
+
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const requests = [];
+  page.on('request', request => {
+    requests.push((request.url() || '') + ' ' + (request.postData() || ''));
+  });
+  await page.route('**/g/collect**', route => route.abort());
+  await page.route('**/collect**', route => route.abort());
+
+  const response = await page.goto(ORIGIN + ROUTE, { waitUntil: 'domcontentloaded', timeout: 30000 });
+  await page.locator('main h1').waitFor({ timeout: 10000 });
+  await page.evaluate(() => document.fonts.ready);
+
+  const data = await page.evaluate(() => {
+    const main = document.querySelector('main') || document.body;
+    const meta = selector => document.querySelector(selector)?.content || '';
+    const clean = s => (s || '').normalize('NFC').replace(/\\s+/gu, ' ').trim();
+    const paragraphs = [...main.querySelectorAll('p')]
+      .filter(p => !p.closest('nav,footer,.mangal-tool,.tool-wrapper,.hero-tool-row,.related-tools-section,[aria-hidden="true"]') && p.textContent.trim())
+      .map(p => {
+        const range = document.createRange();
+        range.selectNodeContents(p);
+        const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.height > 0);
+        const tops = [];
+        for (const rect of rects) if (!tops.some(y => Math.abs(y - rect.top) < 3)) tops.push(rect.top);
+        return { text: clean(p.textContent), lines: tops.length };
+      });
+    const faq = id => [...document.querySelectorAll(id + ' details.faq-item')].map(d => ({
+      q: clean(d.querySelector('summary')?.textContent || ''),
+      a: clean(d.querySelector('.faq-content')?.textContent || ''),
+    }));
+    return {
+      title: document.title,
+      description: meta('meta[name="description"]'),
+      canonical: document.querySelector('link[rel="canonical"]')?.href || '',
+      robots: meta('meta[name="robots"]'),
+      h1: [...main.querySelectorAll('h1')].map(x => clean(x.textContent)),
+      mainText: clean(main.innerText),
+      englishFaq: faq('#faq'),
+      hindiFaq: faq('#faq-hindi'),
+      paragraphs,
+      authorByline: !!main.querySelector('.u2k10-author-byline'),
+      expertQuote: !!main.querySelector('.u2k10-quote'),
+      ogTitle: meta('meta[property="og:title"]'),
+      ogDescription: meta('meta[property="og:description"]'),
+      twitterTitle: meta('meta[name="twitter:title"]'),
+    };
+  });
+
+  check('static page returns HTTP 200 at the existing canonical route', response?.status() === 200 && page.url() === ORIGIN + ROUTE, { status: response?.status(), url: page.url() });
+  check('one accurate H1', data.h1.length === 1 && data.h1[0] === 'Unicode to KrutiDev 10 Converter — Free Online Tool', data.h1);
+  check('SEO title is concise and excludes unsupported CPCT positioning', data.title.length <= 60 && !/CPCT|exam/i.test(data.title), { title: data.title, length: data.title.length });
+  check('meta description is concise and accurate', data.description.length <= 160 && /legacy KrutiDev 10/i.test(data.description) && !/CPCT|exam|accuracy/i.test(data.description), { length: data.description.length, description: data.description });
+  check('self-canonical and indexable robots', data.canonical === 'https://unicodekruti.com/unicode-to-krutidev-10-converter/' && !/noindex|none/i.test(data.robots), { canonical: data.canonical, robots: data.robots });
+  check('OG and X metadata reflect revised title/description', data.ogTitle.includes('Unicode to KrutiDev 10 Converter') && !!data.ogDescription && data.twitterTitle.includes('Unicode to KrutiDev 10 Converter'), { ogTitle: data.ogTitle, twitterTitle: data.twitterTitle });
+  check('unsupported accuracy percentages and absolutes removed', !/99\\.7%|100% accuracy|all Devanagari characters convert without errors|all standard consonants and matras convert/i.test(data.mainText), data.mainText.match(/99\\.7%|100% accuracy|all Devanagari characters convert without errors/gi) || []);
+  check('unsupported exam-candidate and author validation claims removed', !/MP Vyapam|Rajasthan Patwari|exam practice software|validated by Akshay Verma|verification dataset/i.test(data.mainText) && !data.authorByline && !data.expertQuote);
+  check('CPCT note correctly distinguishes Unicode typing from legacy output', /Not for CPCT Hindi typing/i.test(data.mainText) && /Remington \\(GAIL\\) or Inscript/i.test(data.mainText) && /not a substitute for CPCT/i.test(data.mainText), data.mainText.match(/Not for CPCT Hindi typing[\\s\\S]{0,500}/i)?.[0] || '');
+  check('official CPCT Rule Book PDF is linked', await page.locator('a[href*="CPCT_Rule_book_new1.2.pdf"]').count() === 1);
+  check('visible English and Hindi FAQs are present', data.englishFaq.length === 9 && data.hindiFaq.length === 3, { english: data.englishFaq.length, hindi: data.hindiFaq.length });
+
+  const schemaText = await page.locator('#u2k10-json-ld').textContent();
+  let graph = [];
+  let schemaError = '';
+  try {
+    const parsed = JSON.parse(schemaText || '{}');
+    graph = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
+  } catch (error) { schemaError = String(error); }
+  const faqSchemas = graph.filter(node => {
+    const type = node['@type'];
+    return Array.isArray(type) ? type.includes('FAQPage') : type === 'FAQPage';
+  });
+  const howTo = graph.find(node => {
+    const type = node['@type'];
+    return Array.isArray(type) ? type.includes('HowTo') : type === 'HowTo';
+  });
+  check('JSON-LD parses and FAQ schema matches visible question counts', !schemaError && faqSchemas.length >= 2 && faqSchemas.some(x => (x.mainEntity || []).length === 9) && faqSchemas.some(x => (x.mainEntity || []).length === 3), { schemaError, faqCounts: faqSchemas.map(x => (x.mainEntity || []).length) });
+  check('HowTo schema has no unsupported one-minute promise', !!howTo && !howTo.totalTime, howTo?.totalTime || null);
+  check('metadata and JSON-LD use revised dateModified', graph.some(node => node.dateModified === '2026-12-09'));
+
+  const input = page.locator('#krutidev-input');
+  const output = page.locator('#krutidev-output');
+  check('converter input and output are accessible', !!(await input.getAttribute('aria-label')) && !!(await output.getAttribute('aria-label')));
+  await input.fill(INPUT);
+  await page.waitForFunction(expected => document.querySelector('#krutidev-output')?.value.trim() === expected, EXPECTED, { timeout: 10000 });
+  check('converter still produces the known Hindi fixture', await output.inputValue() === EXPECTED, await output.inputValue());
+  const encoded = encodeURIComponent(INPUT);
+  const rawSent = requests.some(value => value.includes(INPUT) || value.includes(encoded));
+  check('synthetic input text is not sent in captured request URLs or bodies', !rawSent);
+
+  const internal = [...new Set([...page.locator('main a[href]').evaluateAll(links => links.map(a => a.getAttribute('href') || ''))]
+    .flat().filter(href => href.startsWith('/') && !href.startsWith('//') && !href.startsWith('/#').map(href => href.split('#')[0]))];
+  const routeResults = await Promise.all(internal.map(async href => ({
+    href,
+    status: (await page.request.get(ORIGIN + href)).status(),
+  })));
+  check('contextual internal links resolve in the static export', routeResults.every(x => x.status === 200), routeResults);
+
+  const overlong = data.paragraphs.filter(p => p.lines > 3);
+  check('desktop prose paragraphs render within three lines', overlong.length === 0, overlong.slice(0, 12));
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(250);
+  const mobileWidth = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, viewport: innerWidth }));
+  check('mobile viewport has no horizontal overflow', mobileWidth.scroll <= mobileWidth.viewport + 1, mobileWidth);
+
+  console.log('U2K10_CL025_RESULT ' + JSON.stringify({
+    status: response?.status(),
+    title: data.title,
+    englishFaqs: data.englishFaq.length,
+    hindiFaqs: data.hindiFaq.length,
+    desktopParagraphs: data.paragraphs.length,
+    overlongParagraphs: overlong.length,
+    checks: checks.length,
+    passed: checks.filter(x => x.pass).length,
+    failed: failures,
+  }));
+  await page.close();
+} catch (error) {
+  check('QA execution completed without uncaught error', false, error instanceof Error ? error.stack : String(error));
+} finally {
+  await browser.close();
+}
+if (failures.length) process.exitCode = 1;
