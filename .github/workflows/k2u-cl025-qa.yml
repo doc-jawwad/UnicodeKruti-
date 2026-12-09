@@ -1,0 +1,40 @@
+name: K2U CL-025 isolated Cloudflare QA
+on:
+  push:
+    branches:
+      - qa/k2u-approved-copy-20261209
+    paths:
+      - 'src/content/wp-html/krutidev-to-unicode-converter.html'
+      - 'src/content/k2u.ts'
+      - 'scripts/k2u-cl025-qa.mjs'
+      - '.github/workflows/k2u-cl025-qa.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Run full converter regression suite
+        run: npm run test:converter
+      - name: Build isolated Cloudflare static export
+        run: bash scripts/build-cloudflare.sh
+      - name: Run rendered desktop/mobile, schema, CL030 and privacy QA
+        run: |
+          python3 -m http.server 8765 --directory out >/tmp/k2u-http.log 2>&1 &
+          node scripts/k2u-cl025-qa.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: k2u-cl025-qa
+          path: |
+            k2u-cl025-qa.json
+            k2u-candidate-desktop.png
+            k2u-candidate-mobile.png
+          retention-days: 7
