@@ -116,6 +116,7 @@ try {
         imageAlt: meta('meta[name="twitter:image:alt"]'),
       },
       hreflang: [...document.querySelectorAll('link[rel="alternate"][hreflang]')].map(e => ({ lang: e.hreflang, href: e.href })),
+      converterMasked: document.querySelector('#kdc-converter-app')?.getAttribute('data-clarity-mask') === 'true',
       mainText: clean(main.innerText),
     };
   });
@@ -160,6 +161,7 @@ try {
 
   const overlong = dom.paragraphs.filter(p => p.lines > 3);
   check('desktop content paragraphs are no longer than three rendered lines', overlong.length === 0, overlong.map(p => ({ section: p.section, lines: p.lines, text: p.text.slice(0, 120) })));
+  check('converter content explicitly masked from Clarity', dom.converterMasked);
   check('accessible converter input/output names and upload control', !!(await page.locator('#krutidev-input').getAttribute('aria-label')) && !!(await page.locator('#krutidev-output').getAttribute('aria-label')) && await page.getByLabel('Upload TXT or PDF').count() > 0);
 
   const input = page.locator('.mangal-tool textarea').first();
