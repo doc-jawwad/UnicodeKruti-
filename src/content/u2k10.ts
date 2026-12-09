@@ -1,5 +1,5 @@
 export const u2k10Meta = {
-  title: 'Unicode to KrutiDev 10 Converter | Free Online',
+  title: 'Unicode to KrutiDev 10 Converter',
   description:
     'Convert Unicode Hindi to legacy KrutiDev 10 text in your browser. Copy the output for compatible fonts and older document workflows. No signup.',
   path: '/unicode-to-krutidev-10-converter',
