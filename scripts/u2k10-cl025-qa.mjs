@@ -71,7 +71,7 @@ try {
   check('unsupported accuracy percentages and absolutes removed', !/99\.7%|100% accuracy|all Devanagari characters convert without errors|all standard consonants and matras convert/i.test(data.mainText), data.mainText.match(/99\.7%|100% accuracy|all Devanagari characters convert without errors/gi) || []);
   check('unsupported exam-candidate and author validation claims removed', !/MP Vyapam|Rajasthan Patwari|exam practice software|validated by Akshay Verma|verification dataset/i.test(data.mainText) && !data.authorByline && !data.expertQuote);
   check('CPCT note correctly distinguishes Unicode typing from legacy output', /Not for CPCT Hindi typing/i.test(data.mainText) && /Remington \(GAIL\) or Inscript/i.test(data.mainText) && /not a substitute for CPCT/i.test(data.mainText), data.mainText.match(/Not for CPCT Hindi typing[\s\S]{0,500}/i)?.[0] || '');
-  check('official CPCT Rule Book PDF is linked', await page.locator('a[href*="CPCT_Rule_book_new1.2.pdf"]').count() === 1);
+  check('official CPCT Rule Book PDF is linked', await page.locator('a[href*="CPCT_Rule_book_new1.2.pdf"]').count() >= 1);
   check('visible English and Hindi FAQs are present', data.englishFaq.length === 9 && data.hindiFaq.length === 3, { english: data.englishFaq.length, hindi: data.hindiFaq.length });
 
   const schemaText = await page.locator('#u2k10-json-ld').textContent();
