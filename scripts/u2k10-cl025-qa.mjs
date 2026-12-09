@@ -95,7 +95,14 @@ try {
   const hindiSchema = faqSchemas.find(x => /hi/i.test(x.inLanguage || ''));
   const normalize = value => (value || '').normalize('NFC').replace(/\s+/gu, ' ').trim();
   check('English FAQ visible questions and answers match JSON-LD', !!englishSchema && data.englishFaq.every((item, i) => normalize(item.q) === normalize(englishSchema.mainEntity?.[i]?.name) && normalize(item.a) === normalize(englishSchema.mainEntity?.[i]?.acceptedAnswer?.text)));
-  check('Hindi FAQ visible questions and answers match JSON-LD', !!hindiSchema && data.hindiFaq.every((item, i) => normalize(item.q) === normalize(hindiSchema.mainEntity?.[i]?.name) && normalize(item.a) === normalize(hindiSchema.mainEntity?.[i]?.acceptedAnswer?.text)));
+  const hindiFaqDiff = data.hindiFaq.map((item, i) => ({
+    index: i,
+    visibleQuestion: normalize(item.q),
+    schemaQuestion: normalize(hindiSchema?.mainEntity?.[i]?.name),
+    visibleAnswer: normalize(item.a),
+    schemaAnswer: normalize(hindiSchema?.mainEntity?.[i]?.acceptedAnswer?.text),
+  })).filter(x => x.visibleQuestion !== x.schemaQuestion || x.visibleAnswer !== x.schemaAnswer);
+  check('Hindi FAQ visible questions and answers match JSON-LD', !!hindiSchema && hindiFaqDiff.length === 0, { schemaLanguages: faqSchemas.map(x => x.inLanguage), hindiFaqDiff });
   check('HowTo schema has no unsupported one-minute promise', !!howTo && !howTo.totalTime, howTo?.totalTime || null);
   check('metadata and JSON-LD use revised dateModified', graph.some(node => node.dateModified === '2026-12-09'));
 
