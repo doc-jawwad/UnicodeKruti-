@@ -1,0 +1,24 @@
+name: Forward-10 G5 production live verification
+on:
+  workflow_run:
+    workflows: ["Cloudflare static export"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  g5-live:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Verify Forward-10 production page after Cloudflare deployment
+        run: node scripts/forward10-g5-live.mjs
