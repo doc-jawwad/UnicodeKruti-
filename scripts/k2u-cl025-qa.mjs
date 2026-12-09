@@ -4,7 +4,7 @@ import { writeFileSync } from 'node:fs';
 const origin = 'https://unicodekruti.com';
 const route = '/krutidev-to-unicode-converter/';
 const local = 'http://127.0.0.1:8765';
-const expectedTitle = 'KrutiDev to Unicode Converter – Free Online';
+const expectedTitle = 'KrutiDev to Unicode Converter – Free Online | UnicodeKruti';
 const expectedDescription = 'Convert KrutiDev to Unicode Hindi online. Paste legacy text, check the output and copy it into Word using Mangal or Nirmala UI. Free, no signup.';
 const approvedBanner = 'The converter uses the supported KrutiDev 010/10 mapping and sequence rules. The repository contains 211 selected regression fixtures across 16 categories. These tests cover representative Hindi characters and sequences; they are not an independent certification or a real-world accuracy rate. Compare important output with the source. KrutiDev 055, 020, Chanakya and DevLys are not supported.';
 const approvedQuote = 'The repository documents the KrutiDev 010 mapping and conversion rules for matras, reph and rakar. Selected regression fixtures cover representative sequences, not every possible document. Review the converted output against the original before using it.';
@@ -85,6 +85,7 @@ try {
       quote: clean([...main.querySelectorAll('.callout-box')].map(element => element.textContent).find(value => value.includes('The repository documents the KrutiDev 010 mapping')) || ''),
       fileAccept: document.querySelector('input[type="file"]')?.getAttribute('accept') || '',
       visibleText: clean(main.textContent),
+      ids: [...main.querySelectorAll('[id]')].map(element => element.id),
     };
   });
   report.desktop = { title: data.title, description: data.description, h1: data.h1, h2Count: data.h2.length };
@@ -118,7 +119,7 @@ try {
   record('CL030 primary 0.5-0.8% and intro/ending placement', primaryDensity >= 0.5 && primaryDensity <= 0.8 && introCount === 1 && endingCount === 1, report.CL030.primary);
   record('CL030 secondary 0.4-0.5%', secondaryDensity >= 0.4 && secondaryDensity <= 0.5, report.CL030.secondary);
   record('desktop editorial paragraphs no longer than three rendered lines', data.paragraphs.filter(paragraph => paragraph.lines > 3).length === 0, data.paragraphs.filter(paragraph => paragraph.lines > 3).map(item => ({ section: item.section, lines: item.lines, text: item.text.slice(0, 140) })));
-  record('preserved legacy anchors and page targets', ['krutidev-010','tool-verification','formatting','what-is-krutidev-010','exam-departments','vs-k10','faq','references'].every(id => document.querySelector('#' + CSS.escape(id))));
+  record('preserved legacy anchors and page targets', ['krutidev-010','tool-verification','formatting','what-is-krutidev-010','exam-departments','vs-k10','faq','references'].every(id => data.ids.includes(id)), data.ids);
   record('upload picker accepts TXT and PDF without DOC/DOCX', /\.txt/i.test(data.fileAccept) && /application\/pdf/i.test(data.fileAccept) && !/\.docx?/i.test(data.fileAccept), data.fileAccept);
   const internalPaths = [...new Set(data.links.map(link => link.href).filter(href => href && href.startsWith('/') && !href.startsWith('//') && !href.startsWith('/#')).map(href => new URL(href, origin).pathname))];
   const linkResults = await Promise.all(internalPaths.map(async path => ({ path, status: (await page.request.get(local + path, { timeout: 15000 })).status() })));
