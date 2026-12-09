@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import AboutTheTool from '@/components/seo/AboutTheTool';
 import U2K10PageBody from '@/components/pages/u2k10/U2K10PageBody';
 import UnicodeToKrutidev10ToolLazy from '@/components/UnicodeToKrutidev10ToolLazy';
@@ -43,10 +42,10 @@ export default function UnicodeToKrutiDev10Page() {
               aria-label="Quick summary"
               className="hero-subtitle"
             >
-              Paste Unicode Hindi from Mangal or Nirmala UI to get KrutiDev 10
-              for exam forms and DTP layouts. Conversion stays in your
-              browser—nothing is uploaded or stored. Free, unlimited
-              characters, and no signup required on phone or desktop.
+              Use this Unicode to KrutiDev 10 converter when a legacy document
+              or DTP workflow specifically requires KrutiDev 10 text. Conversion
+              runs in your browser; the converter does not send your input text
+              to our servers. No signup is required.
             </p>
           </div>
 
@@ -61,11 +60,6 @@ export default function UnicodeToKrutiDev10Page() {
             </div>
           </div>
 
-          <p className="u2k10-author-byline">
-            Validated by{' '}
-            <Link href="/about-us/">Akshay Verma</Link>
-            , Software Developer and Hindi Typing Expert
-          </p>
         </div>
       </section>
 
