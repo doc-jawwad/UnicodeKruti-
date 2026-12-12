@@ -1,7 +1,6 @@
 {
   "name": "unicodekruti-batch",
   "version": "0.1.0",
-  "private": true,
   "license": "MIT",
   "description": "Safe batch conversion of UTF-8 TXT files between Kruti Dev 010 and Unicode Hindi for Node.js projects.",
   "repository": {
