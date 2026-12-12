@@ -1,3 +1,4 @@
+# This workflow verifies and packages only; it never publishes to npm or deploys.
 name: UnicodeKruti npm package verification
 
 on:
