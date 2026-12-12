@@ -31,7 +31,7 @@
     }
   },
   "bin": {
-    "unicodekruti-batch": "./cli.cjs"
+    "unicodekruti-batch": "cli.cjs"
   },
   "files": [
     "LICENSE",
