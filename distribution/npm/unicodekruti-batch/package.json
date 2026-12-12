@@ -1,0 +1,69 @@
+{
+  "name": "unicodekruti-batch",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Safe batch conversion of UTF-8 TXT files between Kruti Dev 010 and Unicode Hindi for Node.js projects.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/doc-jawwad/UnicodeKruti-.git",
+    "directory": "distribution/npm/unicodekruti-batch"
+  },
+  "homepage": "https://unicodekruti.com/krutidev-to-unicode-converter/",
+  "bugs": {
+    "url": "https://github.com/doc-jawwad/UnicodeKruti-/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./index.cjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    }
+  },
+  "bin": {
+    "unicodekruti-batch": "cli.cjs"
+  },
+  "files": [
+    "LICENSE",
+    "index.cjs",
+    "index.mjs",
+    "index.d.cts",
+    "index.d.mts",
+    "cli.cjs",
+    "paths.cjs",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@kovapdf/krutidev-unicode": "1.0.1"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  },
+  "author": "Jawwad Ahmad",
+  "keywords": [
+    "hindi",
+    "krutidev",
+    "kruti-dev",
+    "unicode",
+    "devanagari",
+    "hindi-font",
+    "text-conversion",
+    "batch-converter",
+    "nodejs",
+    "cli"
+  ]
+}
