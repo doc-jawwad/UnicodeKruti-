@@ -53,5 +53,18 @@
   },
   "devDependencies": {
     "typescript": "5.9.3"
-  }
+  },
+  "author": "Jawwad Ahmad",
+  "keywords": [
+    "hindi",
+    "krutidev",
+    "kruti-dev",
+    "unicode",
+    "devanagari",
+    "hindi-font",
+    "text-conversion",
+    "batch-converter",
+    "nodejs",
+    "cli"
+  ]
 }
