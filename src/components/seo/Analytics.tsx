@@ -8,7 +8,7 @@ import { flushAnalyticsQueue } from '@/lib/analytics/track';
  * with `async` so they never block parsing or contend with LCP.
  */
 export default function Analytics() {
-  const gaId = process.env.NEXT_PUBLIC_GA_ID || 'G-YVDR26LEM8';
+  const gaId = 'G-7T23Q589J0';
   const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID || 'xjq5psm0fo';
 
   useEffect(() => {
@@ -63,7 +63,7 @@ export default function Analytics() {
           g.dataLayer!.push(arguments);
         };
         g.gtag('js', new Date());
-        g.gtag('config', gaId);
+        g.gtag('consent', 'default', { analytics_storage: 'granted' }); g.gtag('config', gaId);
         // Flush queued custom events only — do not send a second page_view.
         flushAnalyticsQueue();
         loadAsyncScript(
