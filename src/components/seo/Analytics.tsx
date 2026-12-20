@@ -28,7 +28,7 @@ export default function Analytics() {
 
     const enable = () => {
       if (cancelled || loaded) return;
-      loaded = true;
+      loaded = true; if ((window as Window & { gtag?: unknown }).gtag) flushAnalyticsQueue();
 
       if (clarityId) {
         // Official Clarity bootstrap — remote tag is loaded with async=true.
