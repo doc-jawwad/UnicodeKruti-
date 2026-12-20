@@ -110,7 +110,7 @@ export default function RootLayout({
     <html lang="en-IN">
       <head>
         <style dangerouslySetInnerHTML={{ __html: CRITICAL_ORB_CSS }} />
-      </head>
+      <Script src="https://www.googletagmanager.com/gtag/js?id=G-7T23Q589J0" strategy="beforeInteractive" /> <Script id="ga4-init" strategy="beforeInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('consent','default',{analytics_storage:'granted'});gtag('config','G-7T23Q589J0');`}</Script> </head>
       <body className={`${inter.variable} ${inter.className} ${noto.variable}`}>
         <a href="#main-content" className="skip-link">
           Skip to main content
