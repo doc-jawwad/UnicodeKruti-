@@ -48,7 +48,7 @@ export default function Analytics() {
         );
       }
 
-      if (gaId) {
+      if (gaId && !(window as Window & { gtag?: unknown }).gtag) {
         const g = window as Window & {
           dataLayer?: unknown[];
           // Typed loosely so the stub can accept Google's Arguments-object pattern.
