@@ -35,10 +35,19 @@ class CanonicalParser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.canonicals=[]
+        self.in_head=False
+        self.adsense_accounts=[]
     def handle_starttag(self, tag, attrs):
         attrs=dict(attrs)
+        if tag=='head':
+            self.in_head=True
+        if tag=='meta' and attrs.get('name')=='google-adsense-account':
+            self.adsense_accounts.append((self.in_head, attrs.get('content')))
         if tag=='link' and attrs.get('rel')=='canonical':
             self.canonicals.append(attrs.get('href'))
+    def handle_endtag(self, tag):
+        if tag=='head':
+            self.in_head=False
 for route in routes:
     p=Path('out') / route.strip('/') / 'index.html'
     assert p.is_file(), f'Missing {route}'
@@ -46,10 +55,14 @@ for route in routes:
     parser=CanonicalParser()
     parser.feed(html)
     assert parser.canonicals==['https://unicodekruti.com'+route], (route, parser.canonicals)
+    assert parser.adsense_accounts==[(True, 'ca-pub-1447084978763352')], (route, parser.adsense_accounts)
+    assert 'pagead2.googlesyndication.com/pagead/js/adsbygoogle.js' not in html, f'AdSense serving code enabled unexpectedly: {route}'
     print('PASS',route,p.stat().st_size)
-for name in ('robots.txt','sitemap.xml','404.html'):
+for name in ('robots.txt','sitemap.xml','404.html','ads.txt'):
     assert (Path('out') / name).is_file(), name
 assert 'https://unicodekruti.com/sitemap.xml' in Path('out/robots.txt').read_text()
+assert Path('out/ads.txt').read_text() == 'google.com, pub-1447084978763352, DIRECT, f08c47fec0942fa0\n'
+print('PASS AdSense verification metadata and ads.txt; serving script remains disabled')
 root=ET.parse('out/sitemap.xml').getroot()
 urls=[x.text for x in root.findall('{*}url/{*}loc')]
 assert len(urls)==11, urls
