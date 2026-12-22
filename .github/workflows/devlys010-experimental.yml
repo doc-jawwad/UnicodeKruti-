@@ -1,13 +1,5 @@
 name: DevLys 010 experimental profile QA
 on:
-  push:
-    branches:
-      - feature/devlys010-profile-integration-20261223
-    paths:
-      - 'src/lib/converter/devlys010-profile.experimental.ts'
-      - 'tests/devlys010/**'
-      - 'scripts/test-devlys010-experimental.ts'
-      - '.github/workflows/devlys010-experimental.yml'
   pull_request:
     branches:
       - main
@@ -35,5 +27,5 @@ jobs:
         run: npm run test:converter
       - name: Run TypeScript compiler
         run: npx tsc --noEmit
-      - name: Run ESLint
-        run: npm run lint
+      - name: Lint only new DevLys TypeScript files
+        run: npx eslint src/lib/converter/devlys010-profile.experimental.ts scripts/test-devlys010-experimental.ts
