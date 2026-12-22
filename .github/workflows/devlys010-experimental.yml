@@ -1,0 +1,31 @@
+name: DevLys 010 experimental profile QA
+on:
+  push:
+    branches:
+      - feature/devlys010-profile-integration-20261223
+    paths:
+      - 'src/lib/converter/devlys010-profile.experimental.ts'
+      - 'tests/devlys010/**'
+      - 'scripts/test-devlys010-experimental.ts'
+      - '.github/workflows/devlys010-experimental.yml'
+permissions:
+  contents: read
+jobs:
+  experimental-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Run candidate DevLys 010 alias fixtures
+        run: npx tsx scripts/test-devlys010-experimental.ts
+      - name: Run complete existing converter regression suite
+        run: npm run test:converter
+      - name: Run TypeScript compiler
+        run: npx tsc --noEmit
+      - name: Run ESLint
+        run: npm run lint
