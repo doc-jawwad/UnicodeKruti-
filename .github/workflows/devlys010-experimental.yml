@@ -8,6 +8,14 @@ on:
       - 'tests/devlys010/**'
       - 'scripts/test-devlys010-experimental.ts'
       - '.github/workflows/devlys010-experimental.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'src/lib/converter/devlys010-profile.experimental.ts'
+      - 'tests/devlys010/**'
+      - 'scripts/test-devlys010-experimental.ts'
+      - '.github/workflows/devlys010-experimental.yml'
 permissions:
   contents: read
 jobs:
