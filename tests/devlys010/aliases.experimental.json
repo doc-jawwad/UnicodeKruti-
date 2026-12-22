@@ -1,0 +1,20 @@
+[
+  {"id":"DVA01","input":"£","expected":"ख्र","category":"direct-glyph","status":"candidate"},
+  {"id":"DVA02","input":"ð","expected":"ठ्ठ","category":"direct-glyph","status":"candidate"},
+  {"id":"DVA03","input":"ö","expected":"द्भ","category":"direct-glyph","status":"candidate"},
+  {"id":"DVA04","input":"˜","expected":"द्भ","category":"direct-glyph","status":"candidate"},
+  {"id":"DVA05","input":"ó","expected":"स्त्र","category":"direct-glyph","status":"candidate"},
+  {"id":"DVA06","input":"ù","expected":"द्म","category":"direct-glyph","status":"candidate"},
+  {"id":"DVA07","input":"Üo","expected":"श्व","category":"multi-character-alias","status":"candidate"},
+  {"id":"DVA08","input":"Üz","expected":"श्र्","category":"conflicting-alias","status":"candidate-review-required"},
+  {"id":"DVA09","input":"d¢","expected":"के","category":"contextual-matra","status":"candidate"},
+  {"id":"DVA10","input":"dõ","expected":"र्कै","category":"reph-matra","status":"candidate"},
+  {"id":"DVA11","input":"d›","expected":"र्कै","category":"reph-matra","status":"candidate"},
+  {"id":"DVA12","input":"d¨","expected":"को","category":"contextual-matra","status":"candidate"},
+  {"id":"DVA13","input":"d©","expected":"कौ","category":"contextual-matra","status":"candidate"},
+  {"id":"DVA14","input":"Ÿ","expected":"त्त्","category":"half-conjunct","status":"candidate"},
+  {"id":"DVA15","input":"Ã","expected":"ई","category":"shared-alias","status":"candidate"},
+  {"id":"DVA16","input":"Ä","expected":"घ","category":"shared-alias","status":"candidate"},
+  {"id":"DVA17","input":"Ò","expected":"भ","category":"shared-alias","status":"candidate"},
+  {"id":"DVA18","input":"b±","expected":"ईं","category":"preprocess-collision","status":"candidate"}
+]
