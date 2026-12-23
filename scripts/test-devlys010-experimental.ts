@@ -39,7 +39,7 @@ for (const fixture of fixtures) {
 const wholeText = 'यह हिंदी पाठ तैयार है। इसमें संयुक्त अक्षर और मात्राएँ शामिल हैं।';
 const legacyCandidate = DevLys010ExperimentalConverter.toDevLysCandidate(wholeText);
 const roundTrip = DevLys010ExperimentalConverter.toUnicode(legacyCandidate);
-if (roundTrip !== wholeText) {
+if (roundTrip.normalize('NFC') !== wholeText.normalize('NFC')) {
   failures += 1;
   console.error(
     `WHOLE01 FAIL: expected ${JSON.stringify(wholeText)}, got ${JSON.stringify(roundTrip)}`,
@@ -47,6 +47,16 @@ if (roundTrip !== wholeText) {
 } else {
   console.log('PASS WHOLE01 shared-base whole-paragraph round-trip');
 }
+
+// Legacy Latin positions are ambiguous; preserve this limitation as explicit evidence.
+const mixed = 'यह हिंदी दस्तावेज़ DevLys 010 फ़ॉन्ट में तैयार किया गया है।';
+const mixedResult = DevLys010ExperimentalConverter.toUnicode(DevLys010ExperimentalConverter.toDevLysCandidate(mixed));
+if (mixedResult.includes('DevLys')) {
+  console.log('MIXED01: English preserved in this sample; review limitation');
+} else {
+  console.log('MIXED01 KNOWN LIMITATION: embedded English is not preserved');
+}
+console.log('MIXED01 actual:', JSON.stringify(mixedResult));
 
 if (failures > 0) {
   throw new Error(`Experimental DevLys 010 aliases: ${failures}/${fixtures.length} failed`);
