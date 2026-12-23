@@ -16,7 +16,7 @@ export const MAX_PDF_BYTES = 8 * 1024 * 1024;
 export const MAX_PDF_PAGES = 50;
 
 /** Must match installed pdfjs-dist and the file under public/pdfjs/<ver>/. */
-export const PDFJS_VERSION = '6.1.200';
+export const PDFJS_VERSION = '6.5.438';
 export const PDFJS_LEGACY_WORKER_SRC = `/pdfjs/${PDFJS_VERSION}/pdf.worker.min.mjs`;
 
 type PdfjsLegacy = typeof import('pdfjs-dist/legacy/build/pdf.mjs');

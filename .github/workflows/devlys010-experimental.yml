@@ -5,6 +5,10 @@ on:
       - main
     paths:
       - 'src/lib/converter/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'scripts/sync-pdf-worker.mjs'
+      - 'next.config.ts'
       - 'tests/devlys010/**'
       - 'src/content/devlys.ts'
       - 'src/components/pages/devlys/**'
@@ -13,6 +17,7 @@ on:
       - 'scripts/test-devlys-pages.ts'
       - 'scripts/test-devlys-preview-browser.ts'
       - 'scripts/test-candidate-pdf-browser.ts'
+      - 'scripts/capture-devlys-qa-evidence.ts'
       - 'src/content/keyword-map.ts'
       - 'scripts/test-devlys010-experimental.ts'
       - '.github/workflows/devlys010-experimental.yml'
@@ -35,10 +40,14 @@ jobs:
         run: npm run test:converter
       - name: Verify directional content, examples and ownership
         run: npx tsx scripts/test-devlys-pages.ts
+      - name: Run existing analytics and keyboard regression tests
+        run: |
+          npm run test:analytics
+          npm run test:keyboard
       - name: Run TypeScript compiler
         run: npx tsc --noEmit
       - name: Lint changed converter and DevLys TypeScript files
-        run: npx eslint src/lib/converter/engine.ts src/lib/converter/devlys010-profile.experimental.ts scripts/test-devlys010-experimental.ts src/content/devlys.ts src/content/keyword-map.ts src/components/pages/devlys/*.tsx src/app/devlys-to-unicode-converter/page.tsx src/app/unicode-to-devlys-converter/page.tsx scripts/test-devlys-pages.ts scripts/test-devlys-preview-browser.ts
+        run: npx eslint src/lib/converter/engine.ts src/lib/converter/devlys010-profile.experimental.ts scripts/test-devlys010-experimental.ts src/content/devlys.ts src/content/keyword-map.ts src/components/pages/devlys/*.tsx src/app/devlys-to-unicode-converter/page.tsx src/app/unicode-to-devlys-converter/page.tsx scripts/test-devlys-pages.ts scripts/test-devlys-preview-browser.ts scripts/test-candidate-pdf-browser.ts scripts/capture-devlys-qa-evidence.ts
       - name: Build verified Cloudflare static export (no deployment)
         run: bash scripts/build-cloudflare.sh
       - name: Install Chromium for preview QA
@@ -50,6 +59,16 @@ jobs:
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           for attempt in $(seq 1 30); do curl -fsS http://127.0.0.1:4315/ >/dev/null && break; sleep 1; done
           npx tsx scripts/test-devlys-preview-browser.ts
+          npx tsx scripts/test-candidate-pdf-browser.ts
+          QA_EVIDENCE_DIR="$RUNNER_TEMP/committed-render" npx tsx scripts/capture-devlys-qa-evidence.ts
+      - name: Upload committed-render evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: committed-render-evidence
+          path: ${{ runner.temp }}/committed-render/
+          retention-days: 7
+          if-no-files-found: warn
       - name: Production dependency audit (diagnostic; release hold if unresolved)
         if: always()
         continue-on-error: true
@@ -67,61 +86,9 @@ jobs:
             }
             if (a.metadata.vulnerabilities.high || a.metadata.vulnerabilities.critical) process.exitCode = 1;
           ' "$RUNNER_TEMP/devlys-production-audit.json"
-  dependency-remediation-candidate:
-    # Read-only package resolution in a disposable checkout. No production
-    # credentials, deployment, force flags, npm lifecycle scripts or commits.
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-          cache: npm
-      - name: Capture baseline audit and generate same-major candidate
-        run: |
-          mkdir -p "$RUNNER_TEMP/devlys-dependency-candidate"
-          dossier="$RUNNER_TEMP/devlys-dependency-candidate"
-          npm audit --omit=dev --json > "$dossier/before.json" || true
-          node -e '
-            const a = require(process.argv[1]);
-            const p = require("./package.json");
-            if (a.error || !a.vulnerabilities) throw Error("Audit unavailable");
-            const targets = ["next", "pdfjs-dist"];
-            for (const name of targets) {
-              const f = a.vulnerabilities[name]?.fixAvailable;
-              if (typeof f === "object" && f.name === name && !f.isSemVerMajor && /^\d+\.\d+\.\d+$/.test(f.version) && f.version.split(".")[0] === p.dependencies[name].split(".")[0]) console.log(name+"@"+f.version);
-            }
-          ' "$dossier/before.json" > "$dossier/targets.txt"
-          cat "$dossier/targets.txt"
-          mapfile -t targets < "$dossier/targets.txt"
-          if [ "${#targets[@]}" -gt 0 ]; then
-            npm install --package-lock-only --ignore-scripts --save-exact "${targets[@]}"
-          fi
-          # Compatible transitive repairs only. Remaining findings are recorded.
-          npm audit fix --package-lock-only --ignore-scripts || true
-          npm audit --omit=dev --json > "$dossier/after.json" || true
-          node -e '
-            for (const file of process.argv.slice(1)) {
-              const a=require(file);
-              if(a.error||!a.metadata?.vulnerabilities) throw Error("Audit unavailable: "+file);
-              console.log(file.split("/").pop(),JSON.stringify(a.metadata.vulnerabilities));
-              for (const [name,v] of Object.entries(a.vulnerabilities)) if(v.isDirect) console.log(name,v.severity,JSON.stringify(v.fixAvailable));
-            }
-          ' "$dossier/before.json" "$dossier/after.json"
-          git diff --stat -- package.json package-lock.json
-          git diff -- package.json
-          cp package.json package-lock.json "$dossier/"
-      - name: Upload non-deployable candidate lock and audit evidence
-        uses: actions/upload-artifact@v4
-        with:
-          name: devlys-dependency-candidate
-          path: ${{ runner.temp }}/devlys-dependency-candidate/
-          retention-days: 7
-          if-no-files-found: error
-  dependency-candidate-qa:
-    # Test the exact resolution artifact from the preceding job, never merge or deploy.
-    needs: dependency-remediation-candidate
+  remaining-dependency-qa:
+    # Independent non-deployable experiment; package and config changes stay
+    # inside this disposable checkout. No production credentials or forces.
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -130,30 +97,50 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - uses: actions/download-artifact@v4
-        with:
-          name: devlys-dependency-candidate
-          path: ${{ runner.temp }}/candidate
-      - name: Install exact candidate lock in disposable checkout
+      - name: Resolve targeted build-dependency experiment
         run: |
-          cp "$RUNNER_TEMP/candidate/package.json" "$RUNNER_TEMP/candidate/package-lock.json" .
-          npm ci
-      - name: Pair installed legacy PDF worker and version
-        run: |
+          dossier="$RUNNER_TEMP/remaining-dependency-qa"
+          mkdir -p "$dossier"
+          npm audit --json > "$dossier/before-full.json" || true
+          npm audit --omit=dev --json > "$dossier/before-production.json" || true
+          # Exact first fixed versions from the observed advisory ranges.
+          npm view semver@7.8.6 version
+          npm view serialize-javascript@7.1.3 version
           node <<'NODE'
-          const fs = require('node:fs');
-          const version = JSON.parse(fs.readFileSync('node_modules/pdfjs-dist/package.json', 'utf8')).version;
-          const p = 'src/lib/converter/pdf.ts';
-          const old = fs.readFileSync(p, 'utf8');
-          const pattern = /export const PDFJS_VERSION = '[0-9]+\.[0-9]+\.[0-9]+';/;
-          if (!pattern.test(old)) throw Error('PDFJS_VERSION declaration missing');
-          fs.writeFileSync(p, old.replace(pattern, "export const PDFJS_VERSION = '" + version + "';"));
-          const workerDir = 'public/pdfjs/' + version;
-          fs.mkdirSync(workerDir, { recursive: true });
-          fs.copyFileSync('node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs', workerDir + '/pdf.worker.min.mjs');
-          console.log('Paired versioned worker with installed PDF.js', version);
+          const fs=require('node:fs');
+          const p=JSON.parse(fs.readFileSync('package.json','utf8'));
+          delete p.dependencies.critters;
+          p.overrides ||= {};
+          p.overrides['@ducanh2912/next-pwa'] = { ...(p.overrides['@ducanh2912/next-pwa'] || {}), semver: '7.8.6' };
+          p.overrides['@rollup/plugin-terser'] = { ...(p.overrides['@rollup/plugin-terser'] || {}), 'serialize-javascript': '7.1.3' };
+          fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n');
+          const config=fs.readFileSync('next.config.ts','utf8');
+          if (!config.includes('optimizeCss: true,')) throw Error('Expected CSS setting missing');
+          // Removal of Critters only in this trial: measure performance and
+          // compare rendering before deciding whether to accept this change.
+          fs.writeFileSync('next.config.ts',config.replace('optimizeCss: true,','optimizeCss: false,'));
           NODE
-      - name: Candidate regression, typing, analytics, and keyboard checks
+          npm install --package-lock-only --ignore-scripts
+          npm audit --json > "$dossier/after-full.json" || true
+          npm audit --omit=dev --json > "$dossier/after-production.json" || true
+          node -e '
+            for (const name of process.argv.slice(1)) {
+              const a=require(name);
+              if(a.error || !a.metadata?.vulnerabilities || !a.vulnerabilities) throw Error("Audit unavailable: "+name);
+              console.log(name.split("/").pop(), JSON.stringify(a.metadata.vulnerabilities));
+              for(const [key,v] of Object.entries(a.vulnerabilities)) if(v.severity==="high" || v.severity==="critical") console.log(key,v.severity,JSON.stringify(v.fixAvailable));
+            }
+          ' "$dossier/before-full.json" "$dossier/before-production.json" "$dossier/after-full.json" "$dossier/after-production.json"
+          cp package.json package-lock.json next.config.ts "$dossier/"
+      - name: Upload trial lock, config, and audit results
+        uses: actions/upload-artifact@v4
+        with:
+          name: remaining-dependency-experiment
+          path: ${{ runner.temp }}/remaining-dependency-qa/
+          retention-days: 7
+          if-no-files-found: error
+      - run: npm ci
+      - name: Regression, types, keyboard and analytics
         run: |
           npm run test:converter
           npx tsx scripts/test-devlys010-experimental.ts
@@ -161,15 +148,23 @@ jobs:
           npm run test:analytics
           npm run test:keyboard
           npx tsc --noEmit
-          npx eslint scripts/test-candidate-pdf-browser.ts scripts/test-devlys-pages.ts
-      - name: Candidate Cloudflare static export, no deploy
+      - name: Static export with trial dependency changes (no deploy)
         run: bash scripts/build-cloudflare.sh
-      - name: Browser regression of both DevLys pages and existing PDF and PWA
+      - name: Browser tests for both DevLys pages and existing PDF and PWA
         run: |
           npx playwright install chromium
-          python3 -m http.server 4315 --bind 127.0.0.1 --directory out >/tmp/devlys-candidate-server.log 2>&1 &
+          python3 -m http.server 4315 --bind 127.0.0.1 --directory out >/tmp/devlys-residual-server.log 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           for attempt in $(seq 1 30); do curl -fsS http://127.0.0.1:4315/ >/dev/null && break; sleep 1; done
           npx tsx scripts/test-devlys-preview-browser.ts
           npx tsx scripts/test-candidate-pdf-browser.ts
+          QA_EVIDENCE_DIR="$RUNNER_TEMP/trial-render" npx tsx scripts/capture-devlys-qa-evidence.ts
+      - name: Upload trial-render evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trial-render-evidence
+          path: ${{ runner.temp }}/trial-render/
+          retention-days: 7
+          if-no-files-found: warn

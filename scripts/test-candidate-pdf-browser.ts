@@ -1,6 +1,6 @@
 /** Regression of the existing KrutiDev PDF import/export path in a disposable static build. */
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { PDFJS_VERSION } from '../src/lib/converter/pdf';
 
@@ -30,6 +30,8 @@ async function main() {
   const version = JSON.parse(readFileSync('node_modules/pdfjs-dist/package.json', 'utf8')).version;
   assert.equal(PDFJS_VERSION, version);
   const worker = `/pdfjs/${version}/pdf.worker.min.mjs`;
+  assert.deepEqual(readdirSync('out/pdfjs'), [version]);
+  assert.ok(!existsSync('out/pdf.worker.min.mjs'));
   assert.deepEqual(readFileSync('out' + worker), readFileSync('node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs'));
   const base = 'http://127.0.0.1:4315';
   const browser = await chromium.launch({ headless: true });

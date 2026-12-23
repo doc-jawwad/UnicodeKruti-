@@ -13,15 +13,18 @@
     "test:keyboard": "npx tsx scripts/keyboard-map.test.ts",
     "build:keyboard-pdf": "tsx scripts/build-keyboard-pdf.ts",
     "test:converter:forensic": "npx tsx scripts/forensic-audit-k2u.ts",
-    "test:converter:u2k-live": "npx tsx scripts/live-validate-u2k010.ts"
+    "test:converter:u2k-live": "npx tsx scripts/live-validate-u2k010.ts",
+    "predev": "node scripts/sync-pdf-worker.mjs",
+    "prebuild": "node scripts/sync-pdf-worker.mjs",
+    "sync:pdf-worker": "node scripts/sync-pdf-worker.mjs"
   },
   "dependencies": {
     "@ducanh2912/next-pwa": "^10.2.9",
     "critters": "^0.0.23",
     "html2pdf.js": "^0.14.0",
-    "next": "16.2.12",
+    "next": "16.5.3",
     "parse5": "^8.0.1",
-    "pdfjs-dist": "6.1.200",
+    "pdfjs-dist": "6.5.438",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
