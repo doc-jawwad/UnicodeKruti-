@@ -1,0 +1,127 @@
+'use client';
+
+import { useRef, useState } from 'react';
+import type { DevLysDirection } from '@/content/devlys';
+import {
+  DevLys010ExperimentalConverter,
+  getDevLysLegacyInputWarnings,
+  getDevLysUnicodeInputWarnings,
+} from '@/lib/converter/devlys010-profile.experimental';
+import { countWords } from '@/lib/converter/engine';
+import '@/components/converter/converter.css';
+import './devlys.css';
+
+const MAX_INPUT_LENGTH = 96_000;
+
+export default function DevLysConverter({ direction, example }: {
+  direction: DevLysDirection;
+  example: string;
+}) {
+  const forward = direction === 'legacy-to-unicode';
+  const sourceName = forward ? 'DevLys 010 codes' : 'Unicode Hindi (Mangal)';
+  const outputName = forward ? 'Unicode Hindi' : 'Raw DevLys 010 codes';
+  const convertLabel = forward ? 'Convert to Unicode' : 'Convert to DevLys';
+  const copyLabel = forward ? 'Copy Hindi text' : 'Copy DevLys text';
+  const [source, setSource] = useState('');
+  const [output, setOutput] = useState('');
+  const [warnings, setWarnings] = useState<string[]>([]);
+  const [status, setStatus] = useState('');
+  const [error, setError] = useState('');
+  const [copied, setCopied] = useState(false);
+  const outputRef = useRef<HTMLTextAreaElement>(null);
+
+  function updateSource(text: string) {
+    setSource(text);
+    setOutput('');
+    setWarnings([]);
+    setStatus('');
+    setError('');
+    setCopied(false);
+  }
+  function convert() {
+    setOutput('');
+    setWarnings([]);
+    setStatus('');
+    setCopied(false);
+    setError('');
+    if (!source.trim()) {
+      setError('Paste some text first.');
+      return;
+    }
+    if (source.length > MAX_INPUT_LENGTH) {
+      setError('This input exceeds 96,000 UTF-16 code units. Split it into smaller sections; nothing has been truncated.');
+      return;
+    }
+    const hasHindi = /[\u0900-\u097f]/.test(source);
+    if (forward && hasHindi) {
+      setError('This input already contains Unicode Devanagari. Paste the legacy DevLys codes only; separate mixed font runs first.');
+      return;
+    }
+    if (!forward && !hasHindi && /[A-Za-z]/.test(source)) {
+      setError('This input does not appear to be Unicode Hindi. Paste Unicode Devanagari text.');
+      return;
+    }
+    try {
+      const candidate = forward
+        ? DevLys010ExperimentalConverter.toUnicode(source)
+        : DevLys010ExperimentalConverter.toDevLysCandidate(source);
+      const messages = forward ? getDevLysLegacyInputWarnings(source) : getDevLysUnicodeInputWarnings(source);
+      setWarnings(messages);
+      setOutput(candidate);
+      setStatus('Conversion finished. Compare the result with the original before using it.');
+    } catch {
+      setError('Conversion failed. Try a shorter passage.');
+    }
+  }
+  async function copy() {
+    if (!output) return;
+    setCopied(false);
+    setError('');
+    try {
+      await navigator.clipboard.writeText(output);
+      setCopied(true);
+      setStatus('Copied. Paste as plain text in your document.');
+    } catch {
+      outputRef.current?.focus();
+      outputRef.current?.select();
+      setError('Clipboard access was unavailable. The output is selected; copy it manually.');
+    }
+  }
+
+  return (
+    <div className="kdc-app-container devlys-converter" id="devlys-converter" data-clarity-mask="true" data-profile="devlys010">
+      <p className="devlys-preview-note">DevLys 010 evaluation preview. Other font versions are not verified. Convert separately formatted Hindi runs and proofread every result.</p>
+      <div className="kdc-main-grid">
+        <div className="kdc-card">
+          <div className="kdc-card-header">
+            <label htmlFor="devlys-source-input" className="kdc-card-title">{sourceName}</label>
+            <div className="kdc-card-actions">
+              <button type="button" className="kdc-action-btn" onClick={() => updateSource(example)}>Example</button>
+              <button type="button" className="kdc-action-btn" onClick={() => updateSource('')}>Clear</button>
+            </div>
+          </div>
+          <div className="kdc-textarea-wrapper">
+            <textarea id="devlys-source-input" className={forward ? 'devlys-raw' : 'devlys-hindi'} spellCheck={false} autoComplete="off" autoCorrect="off" autoCapitalize="off" value={source} onChange={e => updateSource(e.target.value)} placeholder={forward ? 'Paste DevLys 010 codes here…' : 'Paste Unicode Hindi here…'} />
+          </div>
+          <div className="kdc-card-footer"><span className="kdc-stats">{source.length.toLocaleString('en-IN')} / 96,000 units · {countWords(source)} words</span></div>
+        </div>
+        <div className="kdc-divider" aria-hidden="true"><span className="devlys-direction-arrow">→</span></div>
+        <div className="kdc-card">
+          <div className="kdc-card-header"><label htmlFor="devlys-target-output" className="kdc-card-title">{outputName}</label></div>
+          <div className="kdc-textarea-wrapper">
+            <textarea id="devlys-target-output" ref={outputRef} className={forward ? 'devlys-hindi' : 'devlys-raw'} readOnly spellCheck={false} autoComplete="off" value={output} placeholder="Converted text will appear here…" />
+          </div>
+          <div className="kdc-card-footer"><span className="kdc-stats">{output.length.toLocaleString('en-IN')} units · {countWords(output)} words</span></div>
+        </div>
+      </div>
+      <div className="kdc-share-row">
+        <button type="button" className="kdc-action-btn kdc-action-btn--primary" onClick={convert}>{convertLabel}</button>
+        <button type="button" className="kdc-action-btn" onClick={() => void copy()} disabled={!output}>{copied ? 'Copied!' : copyLabel}</button>
+      </div>
+      {!forward && <p className="devlys-preview-note">Raw codes are intentional. Paste them into your document and apply your installed DevLys 010 font. No DevLys font is embedded on this page.</p>}
+      {error && <div className="kdc-inline-alert" role="alert">{error}</div>}
+      {!!warnings.length && <aside className="devlys-warnings" aria-label="Conversion warnings"><strong>Check before copying</strong><ul>{warnings.map(w => <li key={w}>{w}</li>)}</ul></aside>}
+      <p role="status" className="devlys-operation-status">{status}</p>
+    </div>
+  );
+}

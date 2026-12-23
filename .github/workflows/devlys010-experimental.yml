@@ -6,6 +6,13 @@ on:
     paths:
       - 'src/lib/converter/**'
       - 'tests/devlys010/**'
+      - 'src/content/devlys.ts'
+      - 'src/components/pages/devlys/**'
+      - 'src/app/devlys-to-unicode-converter/**'
+      - 'src/app/unicode-to-devlys-converter/**'
+      - 'scripts/test-devlys-pages.ts'
+      - 'scripts/test-devlys-preview-browser.ts'
+      - 'src/content/keyword-map.ts'
       - 'scripts/test-devlys010-experimental.ts'
       - '.github/workflows/devlys010-experimental.yml'
 permissions:
@@ -25,10 +32,23 @@ jobs:
         run: npx tsx scripts/test-devlys010-experimental.ts
       - name: Run complete existing converter regression suite
         run: npm run test:converter
+      - name: Verify directional content, examples and ownership
+        run: npx tsx scripts/test-devlys-pages.ts
       - name: Run TypeScript compiler
         run: npx tsc --noEmit
       - name: Lint changed converter and DevLys TypeScript files
-        run: npx eslint src/lib/converter/engine.ts src/lib/converter/devlys010-profile.experimental.ts scripts/test-devlys010-experimental.ts
+        run: npx eslint src/lib/converter/engine.ts src/lib/converter/devlys010-profile.experimental.ts scripts/test-devlys010-experimental.ts src/content/devlys.ts src/content/keyword-map.ts src/components/pages/devlys/*.tsx src/app/devlys-to-unicode-converter/page.tsx src/app/unicode-to-devlys-converter/page.tsx scripts/test-devlys-pages.ts scripts/test-devlys-preview-browser.ts
+      - name: Build verified Cloudflare static export (no deployment)
+        run: bash scripts/build-cloudflare.sh
+      - name: Install Chromium for preview QA
+        run: npx playwright install chromium
+      - name: Browser-check both noindex routes in static export
+        run: |
+          python3 -m http.server 4315 --bind 127.0.0.1 --directory out >/tmp/devlys-static-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do curl -fsS http://127.0.0.1:4315/ >/dev/null && break; sleep 1; done
+          npx tsx scripts/test-devlys-preview-browser.ts
       - name: Production dependency audit (diagnostic; release hold if unresolved)
         if: always()
         continue-on-error: true
@@ -46,3 +66,55 @@ jobs:
             }
             if (a.metadata.vulnerabilities.high || a.metadata.vulnerabilities.critical) process.exitCode = 1;
           ' "$RUNNER_TEMP/devlys-production-audit.json"
+  dependency-remediation-candidate:
+    # Read-only package resolution in a disposable checkout. No production
+    # credentials, deployment, force flags, npm lifecycle scripts or commits.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Capture baseline audit and generate same-major candidate
+        run: |
+          mkdir -p "$RUNNER_TEMP/devlys-dependency-candidate"
+          dossier="$RUNNER_TEMP/devlys-dependency-candidate"
+          npm audit --omit=dev --json > "$dossier/before.json" || true
+          node -e '
+            const a = require(process.argv[1]);
+            const p = require("./package.json");
+            if (a.error || !a.vulnerabilities) throw Error("Audit unavailable");
+            const targets = ["next", "pdfjs-dist"];
+            for (const name of targets) {
+              const f = a.vulnerabilities[name]?.fixAvailable;
+              if (typeof f === "object" && f.name === name && !f.isSemVerMajor && /^\d+\.\d+\.\d+$/.test(f.version) && f.version.split(".")[0] === p.dependencies[name].split(".")[0]) console.log(name+"@"+f.version);
+            }
+          ' "$dossier/before.json" > "$dossier/targets.txt"
+          cat "$dossier/targets.txt"
+          mapfile -t targets < "$dossier/targets.txt"
+          if [ "${#targets[@]}" -gt 0 ]; then
+            npm install --package-lock-only --ignore-scripts --save-exact "${targets[@]}"
+          fi
+          # Compatible transitive repairs only. Remaining findings are recorded.
+          npm audit fix --package-lock-only --ignore-scripts || true
+          npm audit --omit=dev --json > "$dossier/after.json" || true
+          node -e '
+            for (const file of process.argv.slice(1)) {
+              const a=require(file);
+              if(a.error||!a.metadata?.vulnerabilities) throw Error("Audit unavailable: "+file);
+              console.log(file.split("/").pop(),JSON.stringify(a.metadata.vulnerabilities));
+              for (const [name,v] of Object.entries(a.vulnerabilities)) if(v.isDirect) console.log(name,v.severity,JSON.stringify(v.fixAvailable));
+            }
+          ' "$dossier/before.json" "$dossier/after.json"
+          git diff --stat -- package.json package-lock.json
+          git diff -- package.json
+          cp package.json package-lock.json "$dossier/"
+      - name: Upload non-deployable candidate lock and audit evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: devlys-dependency-candidate
+          path: ${{ runner.temp }}/devlys-dependency-candidate/
+          retention-days: 7
+          if-no-files-found: error

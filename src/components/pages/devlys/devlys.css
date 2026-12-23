@@ -1,0 +1,23 @@
+.devlys-page .devlys-intro { max-width: 900px; margin: 0 auto 1.3rem; text-align: center; }
+.devlys-page .devlys-article { max-width: 900px; margin: 0 auto; padding-block: 1rem 3rem; }
+.devlys-article h2 { margin-top: 2.2rem; margin-bottom: .8rem; }
+.devlys-article h3 { margin-top: 1.5rem; margin-bottom: .5rem; }
+.devlys-article p, .devlys-article li { line-height: 1.7; }
+.devlys-article .devlys-table { width: 100%; overflow-x: auto; margin: 1.3rem 0; }
+.devlys-table table { width: 100%; border-collapse: collapse; }
+.devlys-table td, .devlys-table th { text-align: start; border: 1px solid var(--kdc-border, #ddd); }
+.devlys-table th { background: var(--kdc-bg, #f8fafc); }
+.devlys-table code { word-break: break-word; font-family: monospace; }
+.devlys-preview-note { font-size: .9rem; color: var(--kdc-text-muted); padding: .7rem .85rem; border-left: 3px solid var(--kdc-primary-accessible); background: var(--kdc-bg); margin: .6rem 0 1rem; }
+.devlys-converter textarea { min-height: 235px; }
+.devlys-converter .devlys-raw { font-family: monospace; }
+.devlys-converter .devlys-hindi { font-family: 'Noto Sans Devanagari', sans-serif; }
+.devlys-direction-arrow { color: var(--kdc-primary-accessible); font-size: 2rem; font-weight: bold; }
+.devlys-warnings { border: 1px solid #d4a16a; border-radius: 12px; padding: .8rem 1rem; background: #fff8ed; color: #75420c; margin: .8rem 0; }
+.devlys-warnings ul { margin: .35rem 0 0 1.3rem; }
+.devlys-operation-status { min-height: 1.5em; }
+.devlys-figure { margin: 1.3rem 0; padding: 1rem; border: 1px solid var(--kdc-border, #ddd); border-radius: 14px; background: var(--kdc-bg, #f8fafc); }
+.devlys-figure-steps { display: flex; gap: .7rem; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; align-items: center; }
+.devlys-figure-steps li { flex: 1 1 160px; min-width: 0; padding: .75rem; border-radius: 8px; background: white; color: #0f172a; overflow-wrap: anywhere; }
+.devlys-figure figcaption { margin-top: .8rem; font-size: .9rem; color: var(--kdc-text-muted); }
+@media (max-width: 900px) { .devlys-direction-arrow { transform: rotate(90deg); } }

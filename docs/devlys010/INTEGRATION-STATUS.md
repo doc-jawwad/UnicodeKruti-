@@ -1,6 +1,6 @@
 # DevLys 010 integration status
 
-**EXPERIMENTAL / NOT USER-FACING / NOT PRODUCTION-SUPPORTED**
+**DRAFT BRANCH / NOINDEX EVALUATION ROUTES / NOT PRODUCTION-SUPPORTED**
 
 ## Validated engineering subset
 
@@ -14,9 +14,9 @@
 
 ## Explicit remaining limitations
 
-- No public converter mount, routing, SEO metadata, analytics, sitemap, UI, or user-visible warnings yet.
+- Both preview routes have a mount and metadata; they remain out of production navigation and discovery. Dedicated analytics is deliberately not wired yet.
 - More complex conjuncts, unreviewed extended glyph slots and unusual legacy ordering (including RZ;) still require independent document fixtures; a font glyph alone is not an exhaustive oracle for contextual encoding.
-- Latin letters share legacy slots with Hindi. Plain text has no font-run metadata; mixed English is inherently ambiguous and is not guaranteed to round-trip. Explicit warning helpers exist but must be wired into the UI. Convert separately formatted runs.
+- Latin letters share legacy slots with Hindi. Plain text has no font-run metadata; mixed English is inherently ambiguous and is not guaranteed to round-trip. Explicit warning helpers are wired into the DevLys preview UI. Convert separately formatted runs.
 - Straight quotes normalize to typographic quote glyphs. The colon is represented by spaced percent/visarga slot; extra punctuation, unsupported characters, Unicode joiners, nonbreaking spaces, and malformed sequences require review. Common supported punctuation and digits tested.
 - Font redistribution/embedding rights remain unresolved. No supplied font is shipped.
 - Production dependency vulnerability audit is separate from converter correctness; do not release on a green converter test alone.
@@ -24,8 +24,26 @@
 ## Next implementation chunk
 
 1. Expand real-document fixtures and visually check common paragraph outputs; resolve unknown slots or explicitly report them. Verify warning behavior and character handling.
-2. Once mapping scope is accepted, integrate a separate profile into the existing browser-only UI with guarded modes and copy behavior; wire warnings and preview without unlicensed font distribution.
-3. Implement both approved directional SEO routes with distinct keyword ownership and approved content; verify metadata, schema, links, sitemap, existing URLs, accessibility, mobile, production build, browser/network/privacy.
+2. Verify the staged separate DevLys profile UI with guarded modes and copy behavior, warnings, and no unlicensed font distribution.
+3. Verify both staged directional SEO routes, including distinct ownership, metadata, schema, links, accessibility, mobile, production build, and browser/network/privacy. Add discovery links only at authorized G5.
 4. Review production dependency audit and obtain explicit G5 production authorization. Until then this is a draft PR; no merging or deployment.
 
 No production release is authorized.
+
+## Directional preview implementation — 23 December 2026
+
+Both intended paths are implemented as **noindex, nofollow evaluation routes in this draft branch**. They are excluded from the live navigation, XML/HTML sitemaps and llms.txt. No merge, deploy or public indexing is authorized.
+
+- Existing site header/footer, breadcrumb, converter styling and SSR article conventions retained. The widget is deliberately a separate DevLys-only client component, not an accidental KrutiDev variant: no PDF/Word export, file upload, sharing, local storage, history, font download, or DevLys font embedding. It accepts pasted plain text, explicit conversion, copy, clear and example; the source is not truncated at the 96,000 UTF-16 unit guard. Raw legacy codes are displayed until the user applies their own installed font. Mixed-script/rare-glyph warnings are surfaced and output is cleared on source edits.
+- Seven paired example strings were generated from the validated profile and individually compared by rendering the user-supplied TTF against Unicode Hindi; the tests verify all 14 table cells against the actual engine. The supplied font remains private and is not redistributed.
+- The G4 article content was read from the latest saved directional drafts. Selected metadata, H1/H2/H3 order and FAQ questions/answers are preserved. Only example placeholders and obsolete diagnostic/visual wording were replaced; redundant wording shortened to preserve the locked density targets. Local checker extraction: page 1 1,741 words, primary 11/0.632%, secondaries 7/0.402% each; page 2 1,448 words, primary 10/0.691%, each secondary 6/0.414%. Source drafts in Library were not overwritten.
+- The three media markers now have original accessible workflow illustrations, not fabricated screenshots. Real Word/Excel/PDF/design-app compatibility and actual screenshots remain unverified. No reviewer endorsement or publication date is invented. Both page metadata and schema use the existing helpers and distinct canonical paths; keyword map collision check passed.
+- PR-only workflow now runs the real Cloudflare static-export build, then local Chromium checks for both staged pages and privacy-related behavior. Those checks must pass on the exact head; no Cloudflare deployment occurs.
+
+## Production dependency exposure review
+
+The actual apex Cloudflare custom domain is attached to Worker `unicodekruti-recovery`. Its observed Worker settings have no bindings/compatibility flags; repository `wrangler.recovery.jsonc` declares static assets only, and `scripts/build-cloudflare.sh` converts the Next source to a static export, removing middleware and Next runtime headers/redirects. Thus the npm audit's Next server advisories are **not evidence of a running Next server on the apex**. That does not resolve build-time/transitive risks or other environments. Existing PDF parsing is client-side, so `pdfjs-dist` and its paired versioned worker require special attention; existing HTML-to-PDF and PWA dependencies also require scope review. The new DevLys widget does not call any PDF/HTML export functionality.
+
+Baseline `npm audit --omit=dev` from CI run 51245059160: 22 findings (7 moderate, 14 high, 1 critical). Same-major remediation suggestions at that run were Next 16.5.3 and pdfjs-dist 6.5.438; the recommended next-pwa and critters changes were breaking-version downgrades. Do not force those. A separate PR-only disposable candidate-resolution job produces the before/after audit and candidate lockfile without changing the checkout's committed dependencies. Review and test the candidate, including exact installed PDF worker pairing, before accepting changes. No upgrades are claimed until tested and committed.
+
+**Important:** actual `.github/workflows/cloudflare-recovery-trial.yml` deploys after a push to main, despite older recovery documentation describing separate authorization. Keep this branch unmerged. No production credentials or deployment are used by DevLys QA. G5 remains HOLD pending candidate review, full preview and owner release approval.
