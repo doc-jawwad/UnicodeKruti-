@@ -107,7 +107,6 @@ export default function DevLysPage({ page }: { page: DevLysPageContent }) {
   // No unverified publication/reviewer assertions.
   return <>
     <JsonLd id={forward ? 'devlys-to-unicode-json-ld' : 'unicode-to-devlys-json-ld'} data={schema} />
-    <div className="container"><Breadcrumbs items={uiBreadcrumbs(shortName)} /></div>
     <div className="kdd-custom-page devlys-page">
       <div className="kdd-page-html entry-content editorial-home">
         <section className="hero-section home-hero devlys-hero" aria-labelledby="devlys-h1">
