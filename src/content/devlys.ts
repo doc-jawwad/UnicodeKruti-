@@ -48,7 +48,7 @@ export const devlysToUnicode: DevLysPageContent = {
   "description": "Convert DevLys 010 Hindi text to Unicode. Copy readable Devanagari for Word, email and websites, then check matras, reph and punctuation.",
   "path": "/devlys-to-unicode-converter",
   "h1": "DevLys to Unicode Converter for DevLys 010 Hindi Text",
-  "intro": "Old DevLys files often turn into Latin letters when they leave the computer that made them. Paste your DevLys 010 text into the tool below to convert DevLys to Unicode, then copy the result as editable Hindi. Conversion changes how the text is stored, not what it says. Proofread names, dates and figures before you send the document to anyone.",
+  "intro": "Convert DevLys 010 text into readable Unicode Hindi. Paste your text, convert it, then copy and check the result.",
   "direction": "legacy-to-unicode",
   "button": "Convert to Unicode",
   "copy": "Copy Hindi text",

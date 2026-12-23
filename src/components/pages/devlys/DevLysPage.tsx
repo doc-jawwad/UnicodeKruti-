@@ -8,6 +8,7 @@ import { buildPageMetadata } from '@/lib/seo/metadata';
 import { schemaBreadcrumbs, uiBreadcrumbs } from '@/lib/seo/breadcrumbs';
 import { devlysExamples, type DevLysBlock, type DevLysPageContent } from '@/content/devlys';
 import DevLysConverter from './DevLysConverter';
+import RelatedTools from '@/components/seo/RelatedTools';
 
 // Static, reviewed editorial text only. React renders all strings as text, not HTML.
 const inlinePattern = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g;
@@ -112,10 +113,10 @@ export default function DevLysPage({ page }: { page: DevLysPageContent }) {
         <section className="hero-section home-hero devlys-hero" aria-labelledby="devlys-h1">
           <div className="container">
             <div className="hero-content home-hero-content">
-              <h1 id="devlys-h1">{page.h1}</h1>
+              <h1 id="devlys-h1">{forward ? "DevLys to Unicode Converter" : "Unicode to DevLys Converter"} — <span className="highlight">Free Online Tool</span></h1>
               <p className="devlys-intro hero-subtitle" id="tldr-block" itemProp="speakable" role="note" aria-label="Quick summary">{page.intro}</p>
             </div>
-            <DevLysConverter direction={page.direction} example={forward ? devlysExamples[0].legacy : devlysExamples[0].unicode} />
+            <div className="hero-tool-row devlys-hero-tool-row">\n              <RelatedTools currentPath={page.path} variant="compact" />\n              <div className="tool-wrapper glass-card devlys-hero-tool">\n                <DevLysConverter direction={page.direction} example={forward ? devlysExamples[0].legacy : devlysExamples[0].unicode} />\n              </div>\n            </div>
           </div>
         </section>
         <div className="container">
