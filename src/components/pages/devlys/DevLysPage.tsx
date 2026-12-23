@@ -123,7 +123,8 @@ export default function DevLysPage({ page }: { page: DevLysPageContent }) {
             </div>
           </div>
         </section>
-        <div className="container">
+        <section className="content-block section-alt devlys-content-section">
+          <div className="container">
           <article className="devlys-article">
             <details className="toc-wrapper-collapsible">
               <summary className="toc-summary-bar">Table of contents</summary>
@@ -144,7 +145,8 @@ export default function DevLysPage({ page }: { page: DevLysPageContent }) {
               </ul>
             </aside>
           </article>
-        </div>
+          </div>
+        </section>
       </div>
     </div>
   </>;
