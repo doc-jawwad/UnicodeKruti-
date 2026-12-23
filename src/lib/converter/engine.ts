@@ -411,9 +411,11 @@ export function createRemingtonProfileConverter(profile: RemingtonProfile) {
         .replace(/\uFEFF/g, '').replace(/\u00A0/g, ' ')
         .replace(/[\u200c\u200d]/g, '');
       const input = profile.prepareUnicode?.(normalized) ?? normalized;
-      const withIkar = input.replace(_iMatraRevRe, I_MATRA + '$1');
-      const withReph = withIkar.replace(rephRegex, '$1$2Z');
-      return withReph.replace(encodeRegex, (match) => encodeMap[match] ?? match);
+      // Move reph before ikar: otherwise a relocated i-matra from the next
+      // akshara can be captured by the previous reph cluster (निर्धारित).
+      const withReph = input.replace(rephRegex, '$1$2Z');
+      const withIkar = withReph.replace(_iMatraRevRe, I_MATRA + '$1');
+      return withIkar.replace(encodeRegex, (match) => encodeMap[match] ?? match);
     },
   };
 }
