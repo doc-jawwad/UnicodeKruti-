@@ -56,3 +56,6 @@ next-env.d.ts
 /public/swe-worker-*.js
 /public/swe-worker-*.js.map
 /public/fallback-*.js
+
+# Versioned PDF.js worker generated from exact installed dependency
+/public/pdfjs/

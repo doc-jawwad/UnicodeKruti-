@@ -1,0 +1,366 @@
+[
+  {
+    "id": "DVA01",
+    "input": "£",
+    "expected": "ख्र",
+    "category": "direct-glyph",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA02",
+    "input": "ð",
+    "expected": "ठ्ठ",
+    "category": "direct-glyph",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA03",
+    "input": "ö",
+    "expected": "द्भ",
+    "category": "direct-glyph",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA04",
+    "input": "˜",
+    "expected": "द्भ",
+    "category": "direct-glyph",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA05",
+    "input": "ó",
+    "expected": "स्त्र",
+    "category": "direct-glyph",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA06",
+    "input": "ù",
+    "expected": "द्म",
+    "category": "direct-glyph",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA07",
+    "input": "Üo",
+    "expected": "श्व",
+    "category": "multi-character-alias",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA08",
+    "input": "Üz",
+    "expected": "श्र्",
+    "category": "conflicting-alias",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA09",
+    "input": "d¢",
+    "expected": "के",
+    "category": "contextual-matra",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA10",
+    "input": "dõ",
+    "expected": "र्कैं",
+    "category": "reph-matra",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA11",
+    "input": "d›",
+    "expected": "र्कैं",
+    "category": "reph-matra",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA12",
+    "input": "d¨",
+    "expected": "को",
+    "category": "contextual-matra",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA13",
+    "input": "d©",
+    "expected": "कौ",
+    "category": "contextual-matra",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA14",
+    "input": "Ÿ",
+    "expected": "त्त्",
+    "category": "half-conjunct",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA15",
+    "input": "Ã",
+    "expected": "ई",
+    "category": "shared-alias",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA16",
+    "input": "Ä",
+    "expected": "घ",
+    "category": "shared-alias",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA17",
+    "input": "Ò",
+    "expected": "भ",
+    "category": "shared-alias",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA18",
+    "input": "b±",
+    "expected": "ईं",
+    "category": "preprocess-collision",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA19",
+    "input": "d®",
+    "expected": "को",
+    "category": "exact-glyph-alias",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA20",
+    "input": "ø",
+    "expected": "{",
+    "category": "exact-glyph-alias",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA21",
+    "input": "Ÿk",
+    "expected": "त्त",
+    "category": "longest-match",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA22",
+    "input": "fŸk",
+    "expected": "त्ति",
+    "category": "ikar",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA23",
+    "input": "fÒ",
+    "expected": "भि",
+    "category": "ikar",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA24",
+    "input": "f“",
+    "expected": "भि",
+    "category": "ikar",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA25",
+    "input": "ÒZ",
+    "expected": "र्भ",
+    "category": "reph",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA26",
+    "input": "“Z",
+    "expected": "र्भ",
+    "category": "reph",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA27",
+    "input": "ŸkZ",
+    "expected": "र्त्त",
+    "category": "reph",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA28",
+    "input": "fÜo",
+    "expected": "श्वि",
+    "category": "ikar",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA29",
+    "input": "Üz;",
+    "expected": "श्र्य",
+    "category": "conjunct",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA30",
+    "input": "’k",
+    "expected": "श",
+    "category": "longest-match",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA31",
+    "input": "f’k",
+    "expected": "शि",
+    "category": "ikar",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA32",
+    "input": "pS",
+    "expected": "चै",
+    "category": "vowel-distinction",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA33",
+    "input": "pkS",
+    "expected": "चौ",
+    "category": "vowel-distinction",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA34",
+    "input": "R;Z",
+    "expected": "र्त्य",
+    "category": "reph-not-rakar",
+    "status": "contextual-regression"
+  },
+  {
+    "id": "DVA35",
+    "input": "R;kZ",
+    "expected": "र्त्या",
+    "category": "reph-not-rakar",
+    "status": "contextual-regression"
+  },
+  {
+    "id": "DVA36",
+    "input": "';Z",
+    "expected": "र्श्य",
+    "category": "reph-not-rakar",
+    "status": "contextual-regression"
+  },
+  {
+    "id": "DVA37",
+    "input": "«;acd",
+    "expected": "त्र्यंबक",
+    "category": "conjunct",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA38",
+    "input": "dSZ",
+    "expected": "र्कै",
+    "category": "reph-no-anusvara",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA39",
+    "input": "dSaZ",
+    "expected": "र्कैं",
+    "category": "reph-anusvara",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA40",
+    "input": "f£",
+    "expected": "ख्रि",
+    "category": "ikar",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA41",
+    "input": "fð",
+    "expected": "ठ्ठि",
+    "category": "ikar",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA42",
+    "input": "fö",
+    "expected": "द्भि",
+    "category": "ikar",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA43",
+    "input": "fù",
+    "expected": "द्मि",
+    "category": "ikar",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA44",
+    "input": "fó",
+    "expected": "स्त्रि",
+    "category": "ikar",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA45",
+    "input": "^d*",
+    "expected": "‘क’",
+    "category": "punctuation",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA46",
+    "input": "Þdß",
+    "expected": "“क”",
+    "category": "punctuation",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA47",
+    "input": "d %",
+    "expected": "क:",
+    "category": "colon",
+    "status": "contextual-regression"
+  },
+  {
+    "id": "DVA48",
+    "input": "d%",
+    "expected": "कः",
+    "category": "visarga",
+    "status": "contextual-regression"
+  },
+  {
+    "id": "DVA49",
+    "input": "fÄ",
+    "expected": "घि",
+    "category": "ikar",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA50",
+    "input": "bZa",
+    "expected": "ईं",
+    "category": "vowel-anusvara",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA51",
+    "input": "“k",
+    "expected": "भा",
+    "category": "full-letter-matra",
+    "status": "supplied-font-visual-review"
+  },
+  {
+    "id": "DVA52",
+    "input": "d“Z",
+    "expected": "कर्भ",
+    "category": "reph",
+    "status": "contextual-regression"
+  }
+]

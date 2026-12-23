@@ -10,6 +10,8 @@ export const NAV_LINKS = [
 ] as const;
 
 export const NAV_VERSIONS = [
+  { href: '/devlys-to-unicode-converter/', label: 'DevLys to Unicode Converter' },
+  { href: '/unicode-to-devlys-converter/', label: 'Unicode to DevLys Converter' },
   {
     href: '/krutidev-10-to-unicode-converter/',
     label: 'KrutiDev 10 to Unicode Converter',
@@ -158,6 +160,8 @@ export const FOOTER = {
   blurb:
     'UnicodeKruti.com — free browser-based tools for Unicode ↔ KrutiDev conversion, keyboard layout references, version guides, and Hindi font resources.',
   pages: [
+  { href: '/devlys-to-unicode-converter/', label: 'DevLys to Unicode Converter' },
+  { href: '/unicode-to-devlys-converter/', label: 'Unicode to DevLys Converter' },
     { href: '/', label: 'Unicode to KrutiDev Converter' },
     { href: '/krutidev-to-unicode-converter/', label: 'KrutiDev to Unicode Converter' },
     { href: '/krutidev-10-to-unicode-converter/', label: 'KrutiDev 10 to Unicode' },
@@ -218,6 +222,8 @@ export const FOOTER = {
 };
 
 export const ALL_ROUTES = [
+  { href: '/devlys-to-unicode-converter/', title: 'DevLys to Unicode Converter', priority: 0.8, changeFrequency: 'monthly' as const, lastModified: '2026-12-23' },
+  { href: '/unicode-to-devlys-converter/', title: 'Unicode to DevLys Converter', priority: 0.8, changeFrequency: 'monthly' as const, lastModified: '2026-12-23' },
   {
     href: '/',
     title: 'Unicode to KrutiDev Converter',
@@ -344,6 +350,8 @@ export const ALL_ROUTES = [
  * Legal/utility pages stay in ALL_ROUTES (HTML sitemap) but are noindex and excluded here.
  */
 export const SITEMAP_ROUTES = [
+  { href: '/devlys-to-unicode-converter/', title: 'DevLys to Unicode Converter', priority: 0.8, changeFrequency: 'monthly' as const, lastModified: '2026-12-23' },
+  { href: '/unicode-to-devlys-converter/', title: 'Unicode to DevLys Converter', priority: 0.8, changeFrequency: 'monthly' as const, lastModified: '2026-12-23' },
   {
     href: '/',
     title: 'Unicode to KrutiDev Converter',

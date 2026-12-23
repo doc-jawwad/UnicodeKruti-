@@ -1,0 +1,101 @@
+name: DevLys 010 experimental profile QA
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'src/lib/converter/**'
+      - 'src/lib/analytics/**'
+      - 'src/lib/site.ts'
+      - 'src/components/layout/**'
+      - 'public/llms.txt'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'scripts/sync-pdf-worker.mjs'
+      - 'next.config.ts'
+      - 'tests/devlys010/**'
+      - 'src/content/devlys.ts'
+      - 'src/components/pages/devlys/**'
+      - 'src/app/devlys-to-unicode-converter/**'
+      - 'src/app/unicode-to-devlys-converter/**'
+      - 'scripts/test-devlys-pages.ts'
+      - 'scripts/test-devlys-preview-browser.ts'
+      - 'scripts/test-candidate-pdf-browser.ts'
+      - 'scripts/capture-devlys-qa-evidence.ts'
+      - 'src/content/keyword-map.ts'
+      - 'scripts/test-devlys010-experimental.ts'
+      - '.github/workflows/devlys010-experimental.yml'
+permissions:
+  contents: read
+jobs:
+  experimental-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Run candidate DevLys 010 alias fixtures
+        run: npx tsx scripts/test-devlys010-experimental.ts
+      - name: Run complete existing converter regression suite
+        run: npm run test:converter
+      - name: Verify directional content, examples and ownership
+        run: npx tsx scripts/test-devlys-pages.ts
+      - name: Run existing analytics and keyboard regression tests
+        run: |
+          npm run test:analytics
+          npm run test:keyboard
+      - name: Run TypeScript compiler
+        run: npx tsc --noEmit
+      - name: Lint changed converter and DevLys TypeScript files
+        run: npx eslint src/lib/converter/engine.ts src/lib/converter/devlys010-profile.experimental.ts scripts/test-devlys010-experimental.ts src/content/devlys.ts src/content/keyword-map.ts src/components/pages/devlys/*.tsx src/app/devlys-to-unicode-converter/page.tsx src/app/unicode-to-devlys-converter/page.tsx scripts/test-devlys-pages.ts scripts/test-devlys-preview-browser.ts scripts/test-candidate-pdf-browser.ts scripts/capture-devlys-qa-evidence.ts
+      - name: Build verified Cloudflare static export (no deployment)
+        run: bash scripts/build-cloudflare.sh
+      - name: Install Chromium for preview QA
+        run: npx playwright install chromium
+      - name: Browser-check both release candidate routes in static export
+        run: |
+          python3 -m http.server 4315 --bind 127.0.0.1 --directory out >/tmp/devlys-static-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do curl -fsS http://127.0.0.1:4315/ >/dev/null && break; sleep 1; done
+          npx tsx scripts/test-devlys-preview-browser.ts
+          npx tsx scripts/test-candidate-pdf-browser.ts
+          QA_EVIDENCE_DIR="$RUNNER_TEMP/committed-render" npx tsx scripts/capture-devlys-qa-evidence.ts
+      - name: Upload committed-render evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: committed-render-evidence
+          path: ${{ runner.temp }}/committed-render/
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Full and production dependency audit (strict release gate)
+        run: |
+          mkdir -p "$RUNNER_TEMP/devlys-audits"
+          full_status=0
+          production_status=0
+          npm audit --json > "$RUNNER_TEMP/devlys-audits/full.json" || full_status=$?
+          npm audit --omit=dev --json > "$RUNNER_TEMP/devlys-audits/production.json" || production_status=$?
+          node -e '
+            for (const file of process.argv.slice(1)) {
+              const a = require(file);
+              if (a.error || !a.metadata?.vulnerabilities || !a.vulnerabilities) throw Error("Audit unavailable: " + file);
+              const v = a.metadata.vulnerabilities;
+              console.log(file.split("/").pop(), JSON.stringify(v));
+              if (v.total !== 0 || Object.keys(a.vulnerabilities).length !== 0 || Object.values(v).some(n => n !== 0)) process.exitCode = 1;
+            }
+          ' "$RUNNER_TEMP/devlys-audits/full.json" "$RUNNER_TEMP/devlys-audits/production.json"
+          test "$full_status" -eq 0
+          test "$production_status" -eq 0
+      - name: Upload strict dependency audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: committed-dependency-audits
+          path: ${{ runner.temp }}/devlys-audits/
+          retention-days: 7
+          if-no-files-found: warn

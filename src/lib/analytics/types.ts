@@ -22,22 +22,29 @@ export type ToolName =
   | 'nirmala_ui_to_krutidev'
   | 'updesh_converter'
   | 'font_download'
-  | 'pwa_install';
+  | 'pwa_install'
+  | 'devlys_to_unicode'
+  | 'unicode_to_devlys';
 
 export type ConversionDirection =
   | 'uni_to_kd'
   | 'kd_to_uni'
   | 'unicode_to_updesh'
-  | 'updesh_to_unicode';
+  | 'updesh_to_unicode'
+  | 'devlys_to_unicode'
+  | 'unicode_to_devlys';
 
-export type AnalyticsVariant = '010' | '10' | 'updesh';
+export type AnalyticsVariant = '010' | '10' | 'updesh' | 'devlys010';
 
 export type DownloadKind = 'txt' | 'docx' | 'pdf' | 'ttf';
 
 export type ValidationErrorType =
   | 'unexpected_script'
   | 'file_too_large'
-  | 'file_read_error';
+  | 'file_read_error'
+  | 'empty_input'
+  | 'input_too_large'
+  | 'conversion_failed';
 
 /** Params sent with gtag('event'). Never include source/output/clipboard text. */
 export type AnalyticsParams = {

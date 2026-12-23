@@ -134,6 +134,23 @@ export const KEYWORD_MAP: KeywordPage[] = [
     h1: 'Kruti Dev Keyboard Layout — Hindi Typing Chart & Free PDF',
     intent: 'Hindi typing chart and key reference: Normal/Shift keys, stored character codes, matras, conjuncts, punctuation, printable 010 A4 PDF; not font installation, unverified Alt-code lists or a typing-test app',
   },
+  // Reserved for noindex DevLys evaluation routes; no nav/sitemap until G5.
+  {
+    path: '/devlys-to-unicode-converter',
+    primaryKw: 'devlys to unicode',
+    secondaryKws: ['devlys to mangal', 'devlys 010 to unicode'],
+    title: 'DevLys to Unicode Converter Online | DevLys 010',
+    h1: 'DevLys to Unicode Converter for DevLys 010 Hindi Text',
+    intent: 'DevLys 010 legacy Hindi to Unicode; Mangal is the display font',
+  },
+  {
+    path: '/unicode-to-devlys-converter',
+    primaryKw: 'unicode to devlys',
+    secondaryKws: ['unicode to devlys 010', 'mangal to devlys'],
+    title: 'Unicode to DevLys Converter | Mangal to DevLys 010',
+    h1: 'Unicode to DevLys Converter for DevLys 010 Text',
+    intent: 'Unicode Hindi (including Mangal) to DevLys 010 legacy codes',
+  },
 ];
 
 /** Returns duplicate primary keywords if any (should always be empty). */

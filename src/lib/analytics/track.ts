@@ -104,6 +104,10 @@ export function resolveToolNameFromPath(pathname: string): ToolName | null {
       return 'nirmala_ui_to_krutidev';
     case '/updesh-converter':
       return 'updesh_converter';
+    case '/devlys-to-unicode-converter':
+      return 'devlys_to_unicode';
+    case '/unicode-to-devlys-converter':
+      return 'unicode_to_devlys';
     case '/font-download':
       return 'font_download';
     default:
