@@ -193,7 +193,7 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   experimental: {
-    optimizeCss: true,
+    optimizeCss: false,
   },
   compiler: {},
   transpilePackages: [],

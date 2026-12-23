@@ -69,102 +69,29 @@ jobs:
           path: ${{ runner.temp }}/committed-render/
           retention-days: 7
           if-no-files-found: warn
-      - name: Production dependency audit (diagnostic; release hold if unresolved)
-        if: always()
-        continue-on-error: true
+      - name: Full and production dependency audit (strict release gate)
         run: |
-          npm audit --omit=dev --json > "$RUNNER_TEMP/devlys-production-audit.json" || true
+          mkdir -p "$RUNNER_TEMP/devlys-audits"
+          full_status=0
+          production_status=0
+          npm audit --json > "$RUNNER_TEMP/devlys-audits/full.json" || full_status=$?
+          npm audit --omit=dev --json > "$RUNNER_TEMP/devlys-audits/production.json" || production_status=$?
           node -e '
-            const a = require(process.argv[1]);
-            if (a.error || !a.metadata?.vulnerabilities || !a.vulnerabilities) {
-              console.error("Production audit unavailable:", JSON.stringify(a.error || {}));
-              process.exit(1);
+            for (const file of process.argv.slice(1)) {
+              const a = require(file);
+              if (a.error || !a.metadata?.vulnerabilities || !a.vulnerabilities) throw Error("Audit unavailable: " + file);
+              const v = a.metadata.vulnerabilities;
+              console.log(file.split("/").pop(), JSON.stringify(v));
+              if (v.total !== 0 || Object.keys(a.vulnerabilities).length !== 0 || Object.values(v).some(n => n !== 0)) process.exitCode = 1;
             }
-            console.log("Production dependency vulnerabilities:", JSON.stringify(a.metadata.vulnerabilities));
-            for (const [name, v] of Object.entries(a.vulnerabilities)) {
-              console.log(JSON.stringify({name, severity: v.severity, direct: v.isDirect, range: v.range, via: v.via.map(x => typeof x === "string" ? x : {title:x.title,url:x.url}), fixAvailable:v.fixAvailable}));
-            }
-            if (a.metadata.vulnerabilities.high || a.metadata.vulnerabilities.critical) process.exitCode = 1;
-          ' "$RUNNER_TEMP/devlys-production-audit.json"
-  remaining-dependency-qa:
-    # Independent non-deployable experiment; package and config changes stay
-    # inside this disposable checkout. No production credentials or forces.
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-          cache: npm
-      - name: Resolve targeted build-dependency experiment
-        run: |
-          dossier="$RUNNER_TEMP/remaining-dependency-qa"
-          mkdir -p "$dossier"
-          npm audit --json > "$dossier/before-full.json" || true
-          npm audit --omit=dev --json > "$dossier/before-production.json" || true
-          # Exact first fixed versions from the observed advisory ranges.
-          npm view semver@7.8.6 version
-          npm view serialize-javascript@7.1.3 version
-          node <<'NODE'
-          const fs=require('node:fs');
-          const p=JSON.parse(fs.readFileSync('package.json','utf8'));
-          delete p.dependencies.critters;
-          p.overrides ||= {};
-          p.overrides['@ducanh2912/next-pwa'] = { ...(p.overrides['@ducanh2912/next-pwa'] || {}), semver: '7.8.6' };
-          p.overrides['@rollup/plugin-terser'] = { ...(p.overrides['@rollup/plugin-terser'] || {}), 'serialize-javascript': '7.1.3' };
-          fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n');
-          const config=fs.readFileSync('next.config.ts','utf8');
-          if (!config.includes('optimizeCss: true,')) throw Error('Expected CSS setting missing');
-          // Removal of Critters only in this trial: measure performance and
-          // compare rendering before deciding whether to accept this change.
-          fs.writeFileSync('next.config.ts',config.replace('optimizeCss: true,','optimizeCss: false,'));
-          NODE
-          npm install --package-lock-only --ignore-scripts
-          npm audit --json > "$dossier/after-full.json" || true
-          npm audit --omit=dev --json > "$dossier/after-production.json" || true
-          node -e '
-            for (const name of process.argv.slice(1)) {
-              const a=require(name);
-              if(a.error || !a.metadata?.vulnerabilities || !a.vulnerabilities) throw Error("Audit unavailable: "+name);
-              console.log(name.split("/").pop(), JSON.stringify(a.metadata.vulnerabilities));
-              for(const [key,v] of Object.entries(a.vulnerabilities)) if(v.severity==="high" || v.severity==="critical") console.log(key,v.severity,JSON.stringify(v.fixAvailable));
-            }
-          ' "$dossier/before-full.json" "$dossier/before-production.json" "$dossier/after-full.json" "$dossier/after-production.json"
-          cp package.json package-lock.json next.config.ts "$dossier/"
-      - name: Upload trial lock, config, and audit results
-        uses: actions/upload-artifact@v4
-        with:
-          name: remaining-dependency-experiment
-          path: ${{ runner.temp }}/remaining-dependency-qa/
-          retention-days: 7
-          if-no-files-found: error
-      - run: npm ci
-      - name: Regression, types, keyboard and analytics
-        run: |
-          npm run test:converter
-          npx tsx scripts/test-devlys010-experimental.ts
-          npx tsx scripts/test-devlys-pages.ts
-          npm run test:analytics
-          npm run test:keyboard
-          npx tsc --noEmit
-      - name: Static export with trial dependency changes (no deploy)
-        run: bash scripts/build-cloudflare.sh
-      - name: Browser tests for both DevLys pages and existing PDF and PWA
-        run: |
-          npx playwright install chromium
-          python3 -m http.server 4315 --bind 127.0.0.1 --directory out >/tmp/devlys-residual-server.log 2>&1 &
-          pid=$!
-          trap 'kill "$pid" 2>/dev/null || true' EXIT
-          for attempt in $(seq 1 30); do curl -fsS http://127.0.0.1:4315/ >/dev/null && break; sleep 1; done
-          npx tsx scripts/test-devlys-preview-browser.ts
-          npx tsx scripts/test-candidate-pdf-browser.ts
-          QA_EVIDENCE_DIR="$RUNNER_TEMP/trial-render" npx tsx scripts/capture-devlys-qa-evidence.ts
-      - name: Upload trial-render evidence
+          ' "$RUNNER_TEMP/devlys-audits/full.json" "$RUNNER_TEMP/devlys-audits/production.json"
+          test "$full_status" -eq 0
+          test "$production_status" -eq 0
+      - name: Upload strict dependency audit evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: trial-render-evidence
-          path: ${{ runner.temp }}/trial-render/
+          name: committed-dependency-audits
+          path: ${{ runner.temp }}/devlys-audits/
           retention-days: 7
           if-no-files-found: warn
