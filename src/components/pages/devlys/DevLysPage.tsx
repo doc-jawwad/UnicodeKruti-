@@ -116,7 +116,12 @@ export default function DevLysPage({ page }: { page: DevLysPageContent }) {
               <h1 id="devlys-h1">{forward ? "DevLys to Unicode Converter" : "Unicode to DevLys Converter"} — <span className="highlight">Free Online Tool</span></h1>
               <p className="devlys-intro hero-subtitle" id="tldr-block" itemProp="speakable" role="note" aria-label="Quick summary">{page.intro}</p>
             </div>
-            <div className="hero-tool-row devlys-hero-tool-row">\n              <RelatedTools currentPath={page.path} variant="compact" />\n              <div className="tool-wrapper glass-card devlys-hero-tool">\n                <DevLysConverter direction={page.direction} example={forward ? devlysExamples[0].legacy : devlysExamples[0].unicode} />\n              </div>\n            </div>
+            <div className="hero-tool-row devlys-hero-tool-row">
+              <RelatedTools currentPath={page.path} variant="compact" semanticHeadings={false} />
+              <div className="tool-wrapper glass-card devlys-hero-tool">
+                <DevLysConverter direction={page.direction} example={forward ? devlysExamples[0].legacy : devlysExamples[0].unicode} />
+              </div>
+            </div>
           </div>
         </section>
         <div className="container">
