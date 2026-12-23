@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import JsonLd from '@/components/seo/JsonLd';
 import { buildConverterSchema } from '@/components/seo/schema';
 import { buildPageMetadata } from '@/lib/seo/metadata';
-import { schemaBreadcrumbs, uiBreadcrumbs } from '@/lib/seo/breadcrumbs';
+import { schemaBreadcrumbs } from '@/lib/seo/breadcrumbs';
 import { devlysExamples, type DevLysBlock, type DevLysPageContent } from '@/content/devlys';
 import DevLysConverter from './DevLysConverter';
 import RelatedTools from '@/components/seo/RelatedTools';
@@ -109,15 +108,17 @@ export default function DevLysPage({ page }: { page: DevLysPageContent }) {
     <JsonLd id={forward ? 'devlys-to-unicode-json-ld' : 'unicode-to-devlys-json-ld'} data={schema} />
     <div className="kdd-custom-page devlys-page">
       <div className="kdd-page-html entry-content editorial-home">
-        <section className="hero-section home-hero devlys-hero" aria-labelledby="devlys-h1">
-          <div className="container">
+        <section className="hero-section section-dark home-hero devlys-hero" aria-labelledby="devlys-h1">
+          <div className="orb orb-saffron orb-1" />
+          <div className="orb orb-gold orb-2" />
+          <div className="container hero-container">
             <div className="hero-content home-hero-content">
               <h1 id="devlys-h1">{forward ? "DevLys to Unicode Converter" : "Unicode to DevLys Converter"} — <span className="highlight">Free Online Tool</span></h1>
               <p className="devlys-intro hero-subtitle" id="tldr-block" itemProp="speakable" role="note" aria-label="Quick summary">{page.intro}</p>
             </div>
-            <div className="hero-tool-row devlys-hero-tool-row">
+            <div className="hero-tool-row">
               <RelatedTools currentPath={page.path} variant="compact" semanticHeadings={false} />
-              <div className="tool-wrapper glass-card devlys-hero-tool">
+              <div className="tool-wrapper glass-card">
                 <DevLysConverter direction={page.direction} example={forward ? devlysExamples[0].legacy : devlysExamples[0].unicode} />
               </div>
             </div>
