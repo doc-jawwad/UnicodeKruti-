@@ -1,32 +1,29 @@
 # DevLys 010 integration status
 
-Status: EXPERIMENTAL / NOT USER-FACING / NOT PRODUCTION-SUPPORTED
+**EXPERIMENTAL / NOT USER-FACING / NOT PRODUCTION-SUPPORTED**
 
-## What this branch contains
+## Validated engineering subset
 
-- A profile-specific alias wrapper at `src/lib/converter/devlys010-profile.experimental.ts`.
-- Eighteen candidate decode fixtures at `tests/devlys010/aliases.experimental.json`.
-- A smoke runner at `scripts/test-devlys010-experimental.ts`.
+- The dedicated profile now supplies longest-match mapping overrides to the shared Remington cluster pipeline. No PUA placeholder masking; profile aliases participate in ikar and reph movement. The original KrutiDev entry points and mapping tables remain untouched.
+- Supplied font: DevLys010.ttf, 62,308 bytes; SHA-256 `2054a3a013d0c00d2e9628ff5d401f843c7ad6721a698e56dbc3cc1f7a9757eb`. Privately rendered alongside Noto Sans Devanagari; no font bytes in this branch.
+- The visual comparison distinguished `pS` (चै) from `pkS` (चौ), `«;` (त्र्य) from `R;Z` (र्त्य), and `Üz;` (श्र्य) from `Üz` (श्र्). These intentionally differ from existing KrutiDev competitor-compatibility choices.
+- Exact decomposed contours and advances confirmed `¨`/`®`, `Ÿ`/`Ù`, `“`/`Ò`, `ø`/`¿`, and `õ`/`›`. Visual comparison of dõ/d› with dSaZ shows the anusvara as well as ai-matra and reph; dSZ lacks anusvara. The two former candidate fixtures were corrected accordingly.
+- Local native Node validation: 52 decode assertions, 27 exact reverse golden encodings plus corresponding decodes, 11 whole-text NFC round trips, normalization/warning and KrutiDev isolation assertions passed. This is a finite reviewed subset, not an accuracy percentage or comprehensive corpus.
 
-## Explicit limitations
+## Explicit remaining limitations
 
-1. The profile is not wired into converter mounts, UI, routing, metadata, analytics, or sitemap.
-2. The reverse encoder delegates to the shared KrutiDev canonical encoder and is only a candidate. It has not been proven visually correct in DevLys 010.
-3. The 18 fixtures are candidate assertions derived from supplied-font inspection and external mapping research. They have not been run against the full repository engine in this change.
-4. Contextual matra and reph cases require whole-word tests and visual rendering.
-5. Straight quotes, apostrophes, punctuation, mixed English, digits, nukta, ZWJ/ZWNJ, whitespace, and multiline text remain to be tested.
-6. `Üz` is a conflicting alias and must remain under review until a full-word golden fixture confirms its interpretation.
-7. No DevLys font file is included in the repository. Redistribution/embedding rights remain unresolved.
-8. Existing KrutiDev source files and runtime behaviour must remain unchanged.
+- No public converter mount, routing, SEO metadata, analytics, sitemap, UI, or user-visible warnings yet.
+- More complex conjuncts, unreviewed extended glyph slots and unusual legacy ordering (including RZ;) still require independent document fixtures; a font glyph alone is not an exhaustive oracle for contextual encoding.
+- Latin letters share legacy slots with Hindi. Plain text has no font-run metadata; mixed English is inherently ambiguous and is not guaranteed to round-trip. Explicit warning helpers exist but must be wired into the UI. Convert separately formatted runs.
+- Straight quotes normalize to typographic quote glyphs. The colon is represented by spaced percent/visarga slot; extra punctuation, unsupported characters, Unicode joiners, nonbreaking spaces, and malformed sequences require review. Common supported punctuation and digits tested.
+- Font redistribution/embedding rights remain unresolved. No supplied font is shipped.
+- Production dependency vulnerability audit is separate from converter correctness; do not release on a green converter test alone.
 
-## Required next gate
+## Next implementation chunk
 
-- Run the experimental smoke runner in a full checkout.
-- Resolve every candidate fixture failure.
-- Add forward and reverse golden fixtures with visual verification using the supplied DevLys font locally.
-- Run the complete existing KrutiDev regression suite unchanged.
-- Integrate an explicit converter profile through the mount and UI only after the mapping is verified.
-- Add the two approved SEO routes only after tool tests pass.
-- Run typecheck, lint, production build, browser tests, network/privacy checks, and SEO route checks.
+1. Expand real-document fixtures and visually check common paragraph outputs; resolve unknown slots or explicitly report them. Verify warning behavior and character handling.
+2. Once mapping scope is accepted, integrate a separate profile into the existing browser-only UI with guarded modes and copy behavior; wire warnings and preview without unlicensed font distribution.
+3. Implement both approved directional SEO routes with distinct keyword ownership and approved content; verify metadata, schema, links, sitemap, existing URLs, accessibility, mobile, production build, browser/network/privacy.
+4. Review production dependency audit and obtain explicit G5 production authorization. Until then this is a draft PR; no merging or deployment.
 
-No deployment or merge is authorised by this branch commit.
+No production release is authorized.

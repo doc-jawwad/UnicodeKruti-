@@ -358,6 +358,66 @@ export const KrutiDevConverter = {
   },
 };
 
+/**
+ * Explicit profile for a Remington-style font. Uses the shared cluster logic
+ * but not KrutiDev's competitor-specific mapping choices. A null decode
+ * override removes a competitor-only compound so its individual glyphs decode.
+ */
+export type RemingtonProfile = {
+  decodeOverrides: Readonly<Record<string, string | null>>;
+  encodeOverrides: Readonly<Record<string, string>>;
+  prepareLegacy?: (input: string) => string;
+  prepareUnicode?: (input: string) => string;
+};
+
+export function createRemingtonProfileConverter(profile: RemingtonProfile) {
+  const decodeMap = { ...KDC_MAP };
+  for (const [key, value] of Object.entries(profile.decodeOverrides)) {
+    if (value === null) delete decodeMap[key];
+    else decodeMap[key] = value;
+  }
+  const encodeMap = { ...UNI_TO_KDC_MAP, ...profile.encodeOverrides };
+  function longestMatch(map: Record<string, string>): RegExp {
+    return new RegExp(
+      Object.keys(map).sort((a, b) => b.length - a.length)
+        .map((key) => key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'),
+      'g',
+    );
+  }
+  const decodeRegex = longestMatch(decodeMap);
+  const encodeRegex = longestMatch(encodeMap);
+  // A true leading reph can appear at the beginning of a word or input.
+  // A ra following a virama is rakar/part of a ligature, not a leading reph.
+  const rephRegex = new RegExp(
+    `(?<!${VIRAMA})${REPH}(${DEV_CONS}${NUKTA}?(?:${VIRAMA}${DEV_CONS}${NUKTA}?)*)(${DEV_POST})`,
+    'g',
+  );
+  return {
+    toUnicode(input: string): string {
+      if (!input) return '';
+      let text = input.normalize('NFC');
+      text = preprocessKd(profile.prepareLegacy?.(text) ?? text);
+      // Decode before cluster reordering, including all profile aliases.
+      text = text.replace(decodeRegex, (match) => decodeMap[match] ?? match);
+      text = applyIkar(text);
+      text = cleanupUnicode(text);
+      text = applyZReph(text);
+      text = text.replace(_rephTrailRe, REPH + '$1$2');
+      return cleanupUnicode(text).normalize('NFC');
+    },
+    toLegacy(text: string): string {
+      if (!text) return '';
+      const normalized = text.normalize('NFC')
+        .replace(/\uFEFF/g, '').replace(/\u00A0/g, ' ')
+        .replace(/[\u200c\u200d]/g, '');
+      const input = profile.prepareUnicode?.(normalized) ?? normalized;
+      const withIkar = input.replace(_iMatraRevRe, I_MATRA + '$1');
+      const withReph = withIkar.replace(rephRegex, '$1$2Z');
+      return withReph.replace(encodeRegex, (match) => encodeMap[match] ?? match);
+    },
+  };
+}
+
 export type ConverterMode = 'uni-to-kd' | 'kd-to-uni';
 export type ConverterVariant = '010' | '10';
 export type UpdeshDirection = 'unicode-to-updesh' | 'updesh-to-unicode';

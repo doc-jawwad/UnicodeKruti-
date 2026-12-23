@@ -4,7 +4,7 @@ on:
     branches:
       - main
     paths:
-      - 'src/lib/converter/devlys010-profile.experimental.ts'
+      - 'src/lib/converter/**'
       - 'tests/devlys010/**'
       - 'scripts/test-devlys010-experimental.ts'
       - '.github/workflows/devlys010-experimental.yml'
@@ -27,5 +27,22 @@ jobs:
         run: npm run test:converter
       - name: Run TypeScript compiler
         run: npx tsc --noEmit
-      - name: Lint only new DevLys TypeScript files
-        run: npx eslint src/lib/converter/devlys010-profile.experimental.ts scripts/test-devlys010-experimental.ts
+      - name: Lint changed converter and DevLys TypeScript files
+        run: npx eslint src/lib/converter/engine.ts src/lib/converter/devlys010-profile.experimental.ts scripts/test-devlys010-experimental.ts
+      - name: Production dependency audit (diagnostic; release hold if unresolved)
+        if: always()
+        continue-on-error: true
+        run: |
+          npm audit --omit=dev --json > "$RUNNER_TEMP/devlys-production-audit.json" || true
+          node -e '
+            const a = require(process.argv[1]);
+            if (a.error || !a.metadata?.vulnerabilities || !a.vulnerabilities) {
+              console.error("Production audit unavailable:", JSON.stringify(a.error || {}));
+              process.exit(1);
+            }
+            console.log("Production dependency vulnerabilities:", JSON.stringify(a.metadata.vulnerabilities));
+            for (const [name, v] of Object.entries(a.vulnerabilities)) {
+              console.log(JSON.stringify({name, severity: v.severity, direct: v.isDirect, range: v.range, via: v.via.map(x => typeof x === "string" ? x : {title:x.title,url:x.url}), fixAvailable:v.fixAvailable}));
+            }
+            if (a.metadata.vulnerabilities.high || a.metadata.vulnerabilities.critical) process.exitCode = 1;
+          ' "$RUNNER_TEMP/devlys-production-audit.json"
