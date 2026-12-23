@@ -12,6 +12,7 @@ on:
       - 'src/app/unicode-to-devlys-converter/**'
       - 'scripts/test-devlys-pages.ts'
       - 'scripts/test-devlys-preview-browser.ts'
+      - 'scripts/test-candidate-pdf-browser.ts'
       - 'src/content/keyword-map.ts'
       - 'scripts/test-devlys010-experimental.ts'
       - '.github/workflows/devlys010-experimental.yml'
@@ -118,3 +119,57 @@ jobs:
           path: ${{ runner.temp }}/devlys-dependency-candidate/
           retention-days: 7
           if-no-files-found: error
+  dependency-candidate-qa:
+    # Test the exact resolution artifact from the preceding job, never merge or deploy.
+    needs: dependency-remediation-candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/download-artifact@v4
+        with:
+          name: devlys-dependency-candidate
+          path: ${{ runner.temp }}/candidate
+      - name: Install exact candidate lock in disposable checkout
+        run: |
+          cp "$RUNNER_TEMP/candidate/package.json" "$RUNNER_TEMP/candidate/package-lock.json" .
+          npm ci
+      - name: Pair installed legacy PDF worker and version
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const version = JSON.parse(fs.readFileSync('node_modules/pdfjs-dist/package.json', 'utf8')).version;
+          const p = 'src/lib/converter/pdf.ts';
+          const old = fs.readFileSync(p, 'utf8');
+          const pattern = /export const PDFJS_VERSION = '[0-9]+\.[0-9]+\.[0-9]+';/;
+          if (!pattern.test(old)) throw Error('PDFJS_VERSION declaration missing');
+          fs.writeFileSync(p, old.replace(pattern, "export const PDFJS_VERSION = '" + version + "';"));
+          const workerDir = 'public/pdfjs/' + version;
+          fs.mkdirSync(workerDir, { recursive: true });
+          fs.copyFileSync('node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs', workerDir + '/pdf.worker.min.mjs');
+          console.log('Paired versioned worker with installed PDF.js', version);
+          NODE
+      - name: Candidate regression, typing, analytics, and keyboard checks
+        run: |
+          npm run test:converter
+          npx tsx scripts/test-devlys010-experimental.ts
+          npx tsx scripts/test-devlys-pages.ts
+          npm run test:analytics
+          npm run test:keyboard
+          npx tsc --noEmit
+          npx eslint scripts/test-candidate-pdf-browser.ts scripts/test-devlys-pages.ts
+      - name: Candidate Cloudflare static export, no deploy
+        run: bash scripts/build-cloudflare.sh
+      - name: Browser regression of both DevLys pages and existing PDF and PWA
+        run: |
+          npx playwright install chromium
+          python3 -m http.server 4315 --bind 127.0.0.1 --directory out >/tmp/devlys-candidate-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do curl -fsS http://127.0.0.1:4315/ >/dev/null && break; sleep 1; done
+          npx tsx scripts/test-devlys-preview-browser.ts
+          npx tsx scripts/test-candidate-pdf-browser.ts
