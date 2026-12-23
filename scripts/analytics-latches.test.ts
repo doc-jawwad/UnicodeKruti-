@@ -427,6 +427,9 @@ assert(
   'Nirmala tool_name',
 );
 
+assert(resolveToolNameFromPath('/devlys-to-unicode-converter/') === 'devlys_to_unicode', 'DevLys forward tool_name');
+assert(resolveToolNameFromPath('/unicode-to-devlys-converter/') === 'unicode_to_devlys', 'DevLys reverse tool_name');
+
 // --- queue / flush (no second page_view) ---
 {
   __resetAnalyticsForTests();

@@ -25,6 +25,7 @@ export default function DevLysConverter({ direction, example }: {
     variant: 'devlys010',
   };
   const started = useRef(false);
+  const completed = useRef(false);
   const sourceName = forward ? 'DevLys 010 codes' : 'Unicode Hindi (Mangal)';
   const outputName = forward ? 'Unicode Hindi' : 'Raw DevLys 010 codes';
   const convertLabel = forward ? 'Convert to Unicode' : 'Convert to DevLys';
@@ -37,8 +38,8 @@ export default function DevLysConverter({ direction, example }: {
   const [copied, setCopied] = useState(false);
   const outputRef = useRef<HTMLTextAreaElement>(null);
 
-  function updateSource(text: string) {
-    if (text.trim() && !started.current) {
+  function updateSource(text: string, userInput = true) {
+    if (userInput && text.trim() && !started.current) {
       started.current = true;
       track('tool_start', analytics);
     }
@@ -83,7 +84,10 @@ export default function DevLysConverter({ direction, example }: {
       const messages = forward ? getDevLysLegacyInputWarnings(source) : getDevLysUnicodeInputWarnings(source);
       setWarnings(messages);
       setOutput(candidate);
-      if (candidate) track('conversion_complete', { ...analytics, input_chars: source.length, output_chars: candidate.length });
+      if (candidate.trim() && started.current && !completed.current) {
+        completed.current = true;
+        track('conversion_complete', { ...analytics, input_chars: source.length, output_chars: candidate.length });
+      }
       setStatus('Conversion finished. Compare the result with the original before using it.');
     } catch {
       track('validation_error', { ...analytics, error_type: 'conversion_failed' });
@@ -114,8 +118,8 @@ export default function DevLysConverter({ direction, example }: {
           <div className="kdc-card-header">
             <label htmlFor="devlys-source-input" className="kdc-card-title">{sourceName}</label>
             <div className="kdc-card-actions">
-              <button type="button" className="kdc-action-btn" onClick={() => { updateSource(example); track('example_used', analytics); }}>Example</button>
-              <button type="button" className="kdc-action-btn" onClick={() => { updateSource(''); started.current = false; track('clear_tool', analytics); }}>Clear</button>
+              <button type="button" className="kdc-action-btn" onClick={() => { updateSource(example, false); track('example_used', analytics); }}>Example</button>
+              <button type="button" className="kdc-action-btn" onClick={() => { updateSource(''); started.current = false; completed.current = false; track('clear_tool', analytics); }}>Clear</button>
             </div>
           </div>
           <div className="kdc-textarea-wrapper">
