@@ -35,6 +35,19 @@ for (const fixture of fixtures) {
   }
 }
 
+
+const wholeText = 'यह हिंदी दस्तावेज़ DevLys 010 फ़ॉन्ट में तैयार किया गया है। इसमें संयुक्त अक्षर, मात्राएँ और सामान्य विराम-चिह्न शामिल हैं।';
+const legacyCandidate = DevLys010ExperimentalConverter.toDevLysCandidate(wholeText);
+const roundTrip = DevLys010ExperimentalConverter.toUnicode(legacyCandidate);
+if (roundTrip !== wholeText) {
+  failures += 1;
+  console.error(
+    `WHOLE01 FAIL: expected ${JSON.stringify(wholeText)}, got ${JSON.stringify(roundTrip)}`,
+  );
+} else {
+  console.log('PASS WHOLE01 shared-base whole-paragraph round-trip');
+}
+
 if (failures > 0) {
   throw new Error(`Experimental DevLys 010 aliases: ${failures}/${fixtures.length} failed`);
 }
