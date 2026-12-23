@@ -66,3 +66,40 @@
     line-height: 1.5;
   }
 }
+
+
+/* Homepage hero composition: compact related-tool rail + the real directional converter. */
+.devlys-page .devlys-hero-tool-row {
+  display: grid;
+  grid-template-columns: 14.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.75rem 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.devlys-page .devlys-hero-tool-row > .kdc-related-tools-mount,
+.devlys-page .devlys-hero-tool-row > .related-tools-section--compact {
+  min-width: 0;
+  width: 100%;
+}
+.devlys-page .devlys-hero-tool {
+  min-width: 0;
+  margin: 0;
+  padding: 1rem 1.1rem !important;
+}
+.devlys-page .devlys-converter textarea { min-height: 150px; }
+.devlys-page .devlys-converter .devlys-preview-note { margin: 0 0 0.5rem; padding: 0.45rem 0.65rem; font-size: 0.78rem; }
+.devlys-page .devlys-converter .kdc-card-header { padding-bottom: 0.35rem; }
+.devlys-page .devlys-converter .kdc-card-footer { padding-top: 0.25rem; }
+.devlys-page .devlys-converter .kdc-share-row { margin-top: 0.55rem; }
+@media (max-width: 900px) {
+  .devlys-page .devlys-hero-tool-row { display: flex; flex-direction: column; gap: 0.55rem; }
+  .devlys-page .devlys-hero-tool { order: 1; width: 100%; }
+  .devlys-page .devlys-hero-tool-row > .kdc-related-tools-mount,
+  .devlys-page .devlys-hero-tool-row > .related-tools-section--compact { order: 2; width: 100%; max-width: 100%; }
+  .devlys-page .devlys-converter textarea { min-height: 125px; }
+}
+@media (max-width: 600px) {
+  .devlys-page .devlys-hero-tool { padding: 0.65rem !important; }
+  .devlys-page .devlys-converter textarea { min-height: 112px; }
+}
