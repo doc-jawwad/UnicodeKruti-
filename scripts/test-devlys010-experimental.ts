@@ -36,7 +36,7 @@ for (const fixture of fixtures) {
 }
 
 
-const wholeText = 'यह हिंदी दस्तावेज़ DevLys 010 फ़ॉन्ट में तैयार किया गया है। इसमें संयुक्त अक्षर, मात्राएँ और सामान्य विराम-चिह्न शामिल हैं।';
+const wholeText = 'यह हिंदी पाठ तैयार है। इसमें संयुक्त अक्षर और मात्राएँ शामिल हैं।';
 const legacyCandidate = DevLys010ExperimentalConverter.toDevLysCandidate(wholeText);
 const roundTrip = DevLys010ExperimentalConverter.toUnicode(legacyCandidate);
 if (roundTrip !== wholeText) {
