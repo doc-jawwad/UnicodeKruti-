@@ -7,6 +7,7 @@ import {
   getDevLysLegacyInputWarnings,
   getDevLysUnicodeInputWarnings,
 } from '@/lib/converter/devlys010-profile.experimental';
+import { track, type AnalyticsParams } from '@/lib/analytics/track';
 import { countWords } from '@/lib/converter/engine';
 import '@/components/converter/converter.css';
 import './devlys.css';
@@ -18,6 +19,12 @@ export default function DevLysConverter({ direction, example }: {
   example: string;
 }) {
   const forward = direction === 'legacy-to-unicode';
+  const analytics: AnalyticsParams = {
+    tool_name: forward ? 'devlys_to_unicode' : 'unicode_to_devlys',
+    conversion_direction: forward ? 'devlys_to_unicode' : 'unicode_to_devlys',
+    variant: 'devlys010',
+  };
+  const started = useRef(false);
   const sourceName = forward ? 'DevLys 010 codes' : 'Unicode Hindi (Mangal)';
   const outputName = forward ? 'Unicode Hindi' : 'Raw DevLys 010 codes';
   const convertLabel = forward ? 'Convert to Unicode' : 'Convert to DevLys';
@@ -31,6 +38,10 @@ export default function DevLysConverter({ direction, example }: {
   const outputRef = useRef<HTMLTextAreaElement>(null);
 
   function updateSource(text: string) {
+    if (text.trim() && !started.current) {
+      started.current = true;
+      track('tool_start', analytics);
+    }
     setSource(text);
     setOutput('');
     setWarnings([]);
@@ -68,6 +79,7 @@ export default function DevLysConverter({ direction, example }: {
       const messages = forward ? getDevLysLegacyInputWarnings(source) : getDevLysUnicodeInputWarnings(source);
       setWarnings(messages);
       setOutput(candidate);
+      if (candidate) track('conversion_complete', { ...analytics, input_chars: source.length, output_chars: candidate.length });
       setStatus('Conversion finished. Compare the result with the original before using it.');
     } catch {
       setError('Conversion failed. Try a shorter passage.');
@@ -80,6 +92,7 @@ export default function DevLysConverter({ direction, example }: {
     try {
       await navigator.clipboard.writeText(output);
       setCopied(true);
+      track('copy_result', analytics);
       setStatus('Copied. Paste as plain text in your document.');
     } catch {
       outputRef.current?.focus();
@@ -96,8 +109,8 @@ export default function DevLysConverter({ direction, example }: {
           <div className="kdc-card-header">
             <label htmlFor="devlys-source-input" className="kdc-card-title">{sourceName}</label>
             <div className="kdc-card-actions">
-              <button type="button" className="kdc-action-btn" onClick={() => updateSource(example)}>Example</button>
-              <button type="button" className="kdc-action-btn" onClick={() => updateSource('')}>Clear</button>
+              <button type="button" className="kdc-action-btn" onClick={() => { updateSource(example); track('example_used', analytics); }}>Example</button>
+              <button type="button" className="kdc-action-btn" onClick={() => { updateSource(''); started.current = false; track('clear_tool', analytics); }}>Clear</button>
             </div>
           </div>
           <div className="kdc-textarea-wrapper">
