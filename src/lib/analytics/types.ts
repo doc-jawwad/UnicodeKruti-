@@ -41,7 +41,10 @@ export type DownloadKind = 'txt' | 'docx' | 'pdf' | 'ttf';
 export type ValidationErrorType =
   | 'unexpected_script'
   | 'file_too_large'
-  | 'file_read_error';
+  | 'file_read_error'
+  | 'empty_input'
+  | 'input_too_large'
+  | 'conversion_failed';
 
 /** Params sent with gtag('event'). Never include source/output/clipboard text. */
 export type AnalyticsParams = {

@@ -7,7 +7,8 @@ import { ALL_ROUTES, SITEMAP_ROUTES, NAV_LINKS, NAV_VERSIONS, FOOTER } from '../
 assert.deepEqual(findPrimaryKwCollisions(), []);
 const published = [...ALL_ROUTES, ...SITEMAP_ROUTES, ...NAV_LINKS, ...NAV_VERSIONS, ...FOOTER.pages].map(x => x.href.replace(/\/$/, ''));
 for (const page of [devlysToUnicode, unicodeToDevlys]) {
-  assert.ok(!published.includes(page.path), 'draft routes must remain outside public discovery');
+  assert.ok(published.includes(page.path.replace(/\/$/, '')), 'release route must be discoverable');
+  for (const group of [ALL_ROUTES, SITEMAP_ROUTES, NAV_VERSIONS, FOOTER.pages]) assert.equal(group.filter(x => x.href.replace(/\/$/, '') === page.path.replace(/\/$/, '')).length, 1);
   const owner = KEYWORD_MAP.find(row => row.path === page.path);
   assert.equal(owner?.title, page.title);
   assert.equal(owner?.h1, page.h1);
@@ -22,7 +23,7 @@ for (const page of [devlysToUnicode, unicodeToDevlys]) {
   const ids = page.blocks.flatMap(b => b.kind === 'heading' || b.kind === 'faq' ? [b.id] : []);
   assert.equal(new Set(ids).size, ids.length);
   assert.doesNotMatch(JSON.stringify(page), /\[(EXAMPLE-|CTA:|MEDIA:|TOOL-CHECK-)/);
-  console.log('PASS', page.path, '7 verified example rows; unique keyword ownership; noindex-discovery isolation');
+  console.log('PASS', page.path, '7 verified example rows; unique keyword ownership; release discovery');
 }
 
 // Synthetic office samples independently visually compared in Writer and

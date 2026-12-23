@@ -56,19 +56,23 @@ export default function DevLysConverter({ direction, example }: {
     setCopied(false);
     setError('');
     if (!source.trim()) {
+      track('validation_error', { ...analytics, error_type: 'empty_input' });
       setError('Paste some text first.');
       return;
     }
     if (source.length > MAX_INPUT_LENGTH) {
+      track('validation_error', { ...analytics, error_type: 'input_too_large' });
       setError('This input exceeds 96,000 UTF-16 code units. Split it into smaller sections; nothing has been truncated.');
       return;
     }
     const hasHindi = /[\u0900-\u097f]/.test(source);
     if (forward && hasHindi) {
+      track('validation_error', { ...analytics, error_type: 'unexpected_script' });
       setError('This input already contains Unicode Devanagari. Paste the legacy DevLys codes only; separate mixed font runs first.');
       return;
     }
     if (!forward && !hasHindi && /[A-Za-z]/.test(source)) {
+      track('validation_error', { ...analytics, error_type: 'unexpected_script' });
       setError('This input does not appear to be Unicode Hindi. Paste Unicode Devanagari text.');
       return;
     }
@@ -82,6 +86,7 @@ export default function DevLysConverter({ direction, example }: {
       if (candidate) track('conversion_complete', { ...analytics, input_chars: source.length, output_chars: candidate.length });
       setStatus('Conversion finished. Compare the result with the original before using it.');
     } catch {
+      track('validation_error', { ...analytics, error_type: 'conversion_failed' });
       setError('Conversion failed. Try a shorter passage.');
     }
   }

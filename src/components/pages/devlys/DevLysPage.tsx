@@ -125,6 +125,10 @@ export default function DevLysPage({ page }: { page: DevLysPageContent }) {
               <nav aria-label="Table of contents"><ul>{toc.map(item => <li key={item.id}><a href={'#' + item.id}>{item.label}</a></li>)}</ul></nav>
             </details>
             {page.blocks.map((block, index) => <ContentBlock key={index} block={block} />)}
+            <aside aria-label="Related converters">
+              <p><strong>Related converters</strong></p>
+              <ul><li><Link href={forward ? '/unicode-to-devlys-converter/' : '/devlys-to-unicode-converter/'}>{forward ? 'Convert Unicode back to DevLys 010' : 'Convert DevLys 010 back to Unicode'}</Link></li><li><Link href={forward ? '/krutidev-to-unicode-converter/' : '/'}>{forward ? 'KrutiDev to Unicode (different legacy font)' : 'Unicode to KrutiDev (different legacy font)'}</Link></li></ul>
+            </aside>
             <aside aria-label="References">
               <p><strong>References</strong></p>
               <ul>

@@ -5,6 +5,10 @@ on:
       - main
     paths:
       - 'src/lib/converter/**'
+      - 'src/lib/analytics/**'
+      - 'src/lib/site.ts'
+      - 'src/components/layout/**'
+      - 'public/llms.txt'
       - 'package.json'
       - 'package-lock.json'
       - 'scripts/sync-pdf-worker.mjs'
@@ -52,7 +56,7 @@ jobs:
         run: bash scripts/build-cloudflare.sh
       - name: Install Chromium for preview QA
         run: npx playwright install chromium
-      - name: Browser-check both noindex routes in static export
+      - name: Browser-check both release candidate routes in static export
         run: |
           python3 -m http.server 4315 --bind 127.0.0.1 --directory out >/tmp/devlys-static-server.log 2>&1 &
           pid=$!
