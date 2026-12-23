@@ -539,7 +539,7 @@ export const unicodeToDevlys: DevLysPageContent = {
     },
     {
       "kind": "paragraph",
-      "text": "The converter changes the stored characters; copy its output and apply the font in your destination program. It does not keep page layout or font styling. Text boxes, line spacing and table layout remain your work, and you should check them after applying the font, since widths differ."
+      "text": "A Unicode to DevLys font converter changes the stored characters; copy its output and apply the font in your destination program. It does not keep page layout or font styling. Text boxes, line spacing and table layout remain your work, and you should check them after applying the font, since widths differ."
     },
     {
       "kind": "paragraph",

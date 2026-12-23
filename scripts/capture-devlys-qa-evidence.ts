@@ -33,7 +33,7 @@ async function main() {
             heading: heading.textContent, headingFontSize: headingStyle.fontSize,
             widgetWidth: rect.width, fieldFontSize: style.fontSize,
             fieldBackground: style.backgroundColor, fieldColor: style.color,
-            viewport: innerWidth, scrollWidth: document.documentElement.scrollWidth,
+            viewportWidth: innerWidth, scrollWidth: document.documentElement.scrollWidth,
             paint: performance.getEntriesByType('paint').map(p => ({ name: p.name, ms: Math.round(p.startTime) })),
           };
         }, selector);
