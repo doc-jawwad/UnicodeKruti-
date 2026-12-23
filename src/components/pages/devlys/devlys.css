@@ -107,3 +107,5 @@
 
 /* Keep the DevLys heading treatment identical to the homepage title. */
 .devlys-page .devlys-hero .hero-content h1 .highlight { color: var(--primary, #e76524); }
+
+/* Production rebuild trigger: homepage-matched DevLys hero release. */
