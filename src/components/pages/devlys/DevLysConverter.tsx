@@ -112,7 +112,6 @@ export default function DevLysConverter({ direction, example }: {
 
   return (
     <div className="kdc-app-container devlys-converter" id="devlys-converter" data-clarity-mask="true" data-profile="devlys010">
-      <p className="devlys-preview-note">DevLys 010 evaluation preview. Other font versions are not verified. Convert separately formatted Hindi runs and proofread every result.</p>
       <div className="kdc-main-grid">
         <div className="kdc-card">
           <div className="kdc-card-header">
@@ -140,7 +139,6 @@ export default function DevLysConverter({ direction, example }: {
         <button type="button" className="kdc-action-btn kdc-action-btn--primary" onClick={convert}>{convertLabel}</button>
         <button type="button" className="kdc-action-btn" onClick={() => void copy()} disabled={!output}>{copied ? 'Copied!' : copyLabel}</button>
       </div>
-      {!forward && <p className="devlys-preview-note">Raw codes are intentional. Paste them into your document and apply your installed DevLys 010 font. No DevLys font is embedded on this page.</p>}
       {error && <div className="kdc-inline-alert" role="alert">{error}</div>}
       {!!warnings.length && <aside className="devlys-warnings" aria-label="Conversion warnings"><strong>Check before copying</strong><ul>{warnings.map(w => <li key={w}>{w}</li>)}</ul></aside>}
       <p role="status" className="devlys-operation-status">{status}</p>
