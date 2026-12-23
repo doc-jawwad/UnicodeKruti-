@@ -375,7 +375,7 @@ export const unicodeToDevlys: DevLysPageContent = {
   "description": "Convert Unicode Hindi or Mangal text to DevLys 010 for legacy documents. Copy the output, apply the font and proofread before printing.",
   "path": "/unicode-to-devlys-converter",
   "h1": "Unicode to DevLys Converter for DevLys 010 Text",
-  "intro": "Some print layouts and office templates still expect DevLys, while your Hindi is typed in Mangal or another Unicode font. Paste that text into the tool below to convert Unicode to DevLys 010. The raw result looks like English letters until you apply the font. Keep your Unicode original, because it is the easier copy to edit and search.",
+  "intro": "Convert Unicode Hindi to DevLys 010. Paste your text below, then copy the result and apply the DevLys 010 font in your document.",
   "direction": "unicode-to-legacy",
   "button": "Convert to DevLys",
   "copy": "Copy DevLys text",
