@@ -18,7 +18,9 @@ async function main() {
     for (const route of routes) {
       const res = await page.goto(base + route.path);
       assert.equal(res?.status(), 200);
-      assert.match((await page.locator('meta[name="robots"]').getAttribute('content')) ?? '', /noindex/);
+      assert.doesNotMatch((await page.locator('meta[name="robots"]').getAttribute('content')) ?? '', /noindex|nofollow/);
+      assert.ok(await page.locator('header a[href="' + route.path + '"]').count());
+      assert.ok(await page.locator('footer a[href="' + route.path + '"]').count());
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://unicodekruti.com' + route.path);
       assert.equal(await page.locator('h1').count(), 1);
       const source = page.locator('#devlys-source-input');
@@ -44,7 +46,13 @@ async function main() {
       const box = await page.locator('#devlys-converter').boundingBox();
       assert.ok(box && box.x >= -1 && box.x + box.width <= 376, 'converter fits mobile viewport');
       await page.setViewportSize({ width: 1280, height: 960 });
-      console.log('PASS', route.path, 'canonical/noindex, convert, clipboard, clear, example, size guard and mobile bounds');
+      console.log('PASS', route.path, 'canonical/indexable, convert, clipboard, clear, example, size guard and mobile bounds');
+    }
+    for (const path of ['/sitemap.xml', '/sitemap/', '/llms.txt']) {
+      const res = await context.request.get(base + path);
+      assert.equal(res.status(), 200);
+      const body = await res.text();
+      for (const route of routes) assert.ok(body.includes(route.path), path + ' missing ' + route.path);
     }
     const synthetic = 'यह हिन्दी है DevLys-PRIVATE-QA-327';
     await page.locator('#devlys-source-input').fill(synthetic);

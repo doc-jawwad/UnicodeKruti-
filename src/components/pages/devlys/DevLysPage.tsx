@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import JsonLd from '@/components/seo/JsonLd';
 import { buildConverterSchema } from '@/components/seo/schema';
-import { buildPageMetadata, NOINDEX_ROBOTS } from '@/lib/seo/metadata';
+import { buildPageMetadata } from '@/lib/seo/metadata';
 import { schemaBreadcrumbs, uiBreadcrumbs } from '@/lib/seo/breadcrumbs';
 import { devlysExamples, type DevLysBlock, type DevLysPageContent } from '@/content/devlys';
 import DevLysConverter from './DevLysConverter';
@@ -28,10 +28,10 @@ function plain(text: string): string {
 
 export function devlysPreviewMetadata(page: DevLysPageContent): Metadata {
   const metadata = buildPageMetadata({ title: page.title, description: page.description, path: page.path });
-  // Keep preview routes out of indexing and do not mislabel a KrutiDev image as DevLys.
+  // Release candidate metadata; do not mislabel a KrutiDev image as DevLys.
   return {
     ...metadata,
-    robots: NOINDEX_ROBOTS,
+    robots: { index: true, follow: true },
     openGraph: { ...metadata.openGraph, images: [] },
     twitter: { ...metadata.twitter, images: [] },
   };
@@ -103,7 +103,7 @@ export default function DevLysPage({ page }: { page: DevLysPageContent }) {
     includeReviewer: false, howToTotalTime: null,
     featureList: ['DevLys 010 plain text conversion in one direction', 'Copy converted text', 'Conversion warnings'],
   });
-  // No publication/reviewer assertions while the route is a noindex draft.
+  // No unverified publication/reviewer assertions.
   return <>
     <JsonLd id={forward ? 'devlys-to-unicode-json-ld' : 'unicode-to-devlys-json-ld'} data={schema} />
     <div className="container"><Breadcrumbs items={uiBreadcrumbs(shortName)} /></div>

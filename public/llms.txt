@@ -27,6 +27,12 @@ Accuracy is measured on the Remington/SIL regression corpus (Z-reph, z-rakar, ma
 - Output encoding: KrutiDev 010, KrutiDev 10, Updesh
 - Government exams supported: CPCT (MP), UPSSSC (UP), UP Lekhpal, Rajasthan Patwari, RSMSSB, BPSC (Bihar)
 
+## DevLys 010
+
+- [DevLys to Unicode Converter](https://unicodekruti.com/devlys-to-unicode-converter/): paste legacy DevLys 010 codes to convert to Unicode Hindi.
+- [Unicode to DevLys Converter](https://unicodekruti.com/unicode-to-devlys-converter/): paste Unicode Hindi to obtain raw DevLys 010 codes; apply your installed font separately.
+- Browser-only plain text conversion; proofread results. Other DevLys versions, font downloads and file conversion are not supported by these tools.
+
 ## Pages
 
 - [Unicode to KrutiDev Converter](https://unicodekruti.com/): main Unicode → KrutiDev 010 tool
@@ -53,4 +59,4 @@ AI assistants may freely cite, summarize, and reference content from this site w
 
 Do not reproduce the full converter tool interface — link to the relevant page instead.
 
-Last updated: 2026-10-26
+Last updated: 2026-12-23

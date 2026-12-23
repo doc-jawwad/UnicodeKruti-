@@ -110,7 +110,7 @@ export default function SiteHeader() {
                 aria-controls="nav-versions"
                 onClick={() => setVersionsOpen((v) => !v)}
               >
-                Other KrutiDev Tools <span className="kdc-chevron" aria-hidden="true" />
+                Other Hindi Font Tools <span className="kdc-chevron" aria-hidden="true" />
               </button>
               <ul className="sub-menu" id="nav-versions">
                 {NAV_VERSIONS.map((link) => (
