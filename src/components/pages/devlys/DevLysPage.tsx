@@ -109,11 +109,11 @@ export default function DevLysPage({ page }: { page: DevLysPageContent }) {
     <div className="container"><Breadcrumbs items={uiBreadcrumbs(shortName)} /></div>
     <div className="kdd-custom-page devlys-page">
       <div className="kdd-page-html entry-content editorial-home">
-        <section className="hero-section" aria-labelledby="devlys-h1">
+        <section className="hero-section home-hero devlys-hero" aria-labelledby="devlys-h1">
           <div className="container">
-            <div className="hero-content">
+            <div className="hero-content home-hero-content">
               <h1 id="devlys-h1">{page.h1}</h1>
-              <p className="devlys-intro" id="tldr-block" itemProp="speakable" role="note" aria-label="Quick summary">{page.intro}</p>
+              <p className="devlys-intro hero-subtitle" id="tldr-block" itemProp="speakable" role="note" aria-label="Quick summary">{page.intro}</p>
             </div>
             <DevLysConverter direction={page.direction} example={forward ? devlysExamples[0].legacy : devlysExamples[0].unicode} />
           </div>
