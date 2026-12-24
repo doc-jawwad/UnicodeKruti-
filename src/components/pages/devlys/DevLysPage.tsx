@@ -109,19 +109,21 @@ export default function DevLysPage({ page }: { page: DevLysPageContent }) {
     <JsonLd id={forward ? 'devlys-to-unicode-json-ld' : 'unicode-to-devlys-json-ld'} data={schema} />
     <div className="kdd-custom-page devlys-page">
       <div className="kdd-page-html entry-content editorial-home">
-        <section className="hero-section home-hero devlys-hero" aria-labelledby="devlys-h1">
-          <div className="container">
+        <section className="hero-section section-dark home-hero" aria-labelledby="devlys-h1">
+          <div className="orb orb-saffron orb-1" />
+          <div className="orb orb-gold orb-2" />
+          <div className="container hero-container">
             <div className="hero-content home-hero-content">
-              <h1 id="devlys-h1">{forward ? "DevLys to Unicode Converter" : "Unicode to DevLys Converter"} — <span className="highlight">Free Online Tool</span></h1>
-              <p className="devlys-intro hero-subtitle" id="tldr-block" itemProp="speakable" role="note" aria-label="Quick summary">{page.intro}</p>
+              <h1 id="devlys-h1">{forward ? "DevLys to Unicode Converter" : "Unicode to DevLys Converter"} — <span className="highlight">Kruti Dev 10</span></h1>
+              <p className="hero-subtitle" id="tldr-block" itemProp="speakable" role="note" aria-label="Quick summary">{page.intro}</p>
             </div>
-            <div className="hero-tool-row devlys-hero-tool-row">
+            <div className="hero-tool-row">
               <RelatedTools currentPath={page.path} variant="compact" semanticHeadings={false} />
-              <div className="tool-wrapper glass-card devlys-hero-tool">
+              <div className="tool-wrapper glass-card">
                 <DevLysConverter direction={page.direction} example={forward ? devlysExamples[0].legacy : devlysExamples[0].unicode} />
               </div>
             </div>
-            <div className="verification-banner glass-card"><strong className="verification-banner__title" role="heading" aria-level={2}>{shortName}</strong></div>
+            <div className="verification-banner glass-card"><strong className="verification-banner__title" role="heading" aria-level={2}>{shortName} — Kruti Dev 10</strong></div>
           </div>
         </section>
         <section className="content-block section-alt devlys-content-section">
