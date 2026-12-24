@@ -121,7 +121,7 @@ export default function DevLysPage({ page }: { page: DevLysPageContent }) {
                 <DevLysConverter direction={page.direction} example={forward ? devlysExamples[0].legacy : devlysExamples[0].unicode} />
               </div>
             </div>
-            <div className="verification-banner glass-card"><h2 className="verification-banner__title">{shortName}</h2></div>
+            <div className="verification-banner glass-card"><strong className="verification-banner__title" role="heading" aria-level={2}>{shortName}</strong></div>
           </div>
         </section>
         <section className="content-block section-alt devlys-content-section">
