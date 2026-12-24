@@ -119,11 +119,10 @@ export default function DevLysPage({ page }: { page: DevLysPageContent }) {
             </div>
             <div className="hero-tool-row">
               <RelatedTools currentPath={page.path} variant="compact" semanticHeadings={false} />
-              <div className="tool-wrapper glass-card">
+              <div className="tool-wrapper glass-card" style={{ alignSelf: "stretch" }}>
                 <DevLysConverter direction={page.direction} example={forward ? devlysExamples[0].legacy : devlysExamples[0].unicode} />
               </div>
             </div>
-            <div className="verification-banner glass-card"><strong className="verification-banner__title" role="heading" aria-level={2}>{shortName} — Kruti Dev 10</strong></div>
           </div>
         </section>
         <section className="content-block section-alt devlys-content-section">
