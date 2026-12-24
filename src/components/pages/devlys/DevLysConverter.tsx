@@ -29,8 +29,9 @@ export default function DevLysConverter({ direction, example }: {
   const sourceName = forward ? 'DevLys 010 codes' : 'Unicode Hindi (Mangal)';
   const outputName = forward ? 'Unicode Hindi' : 'Raw DevLys 010 codes';
   const convertLabel = forward ? 'Convert to Unicode' : 'Convert to DevLys';
-  const copyLabel = forward ? 'Copy Hindi text' : 'Copy DevLys text';
   const [source, setSource] = useState('');
+  const [history, setHistory] = useState<{source: string; output: string}[]>([]);
+  const reversePath = forward ? '/unicode-to-devlys-converter/' : '/devlys-to-unicode-converter/';
   const [output, setOutput] = useState('');
   const [warnings, setWarnings] = useState<string[]>([]);
   const [status, setStatus] = useState('');
@@ -84,6 +85,7 @@ export default function DevLysConverter({ direction, example }: {
       const messages = forward ? getDevLysLegacyInputWarnings(source) : getDevLysUnicodeInputWarnings(source);
       setWarnings(messages);
       setOutput(candidate);
+      setHistory(prev => [{source: source.slice(0,120), output: candidate.slice(0,120)}, ...prev.filter(item => item.source !== source.slice(0,120) || item.output !== candidate.slice(0,120))].slice(0,8));
       if (candidate.trim() && started.current && !completed.current) {
         completed.current = true;
         track('conversion_complete', { ...analytics, input_chars: source.length, output_chars: candidate.length });
@@ -110,6 +112,19 @@ export default function DevLysConverter({ direction, example }: {
     }
   }
 
+  function downloadTxt() {
+    if (!output) return;
+    const url = URL.createObjectURL(new Blob([output], {type: 'text/plain;charset=utf-8'}));
+    const a = document.createElement('a');
+    a.href = url; a.download = 'devlys-conversion.txt'; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function share(kind: 'whatsapp' | 'email') {
+    if (!output) return;
+    const limit = kind === 'email' ? 1800 : 4000;
+    if (output.length > limit) { setError('Text is too long to share directly. Copy or download the full result instead.'); return; }
+    window.open(kind === 'whatsapp' ? 'https://api.whatsapp.com/send?text=' + encodeURIComponent(output) : 'mailto:?subject=Converted%20Hindi%20text&body=' + encodeURIComponent(output), '_blank', 'noopener,noreferrer');
+  }
   return (
     <div className="kdc-app-container devlys-converter" id="devlys-converter" data-clarity-mask="true" data-profile="devlys010">
       <div className="kdc-main-grid">
@@ -137,11 +152,21 @@ export default function DevLysConverter({ direction, example }: {
       </div>
       <div className="kdc-share-row">
         <button type="button" className="kdc-action-btn kdc-action-btn--primary" onClick={convert}>{convertLabel}</button>
-        <button type="button" className="kdc-action-btn" onClick={() => void copy()} disabled={!output}>{copied ? 'Copied!' : copyLabel}</button>
+        <button type="button" className="kdc-action-btn kdc-btn-copy kdc-action-btn--primary" onClick={() => void copy()} disabled={!output}>{copied ? 'Copied!' : 'Copy result'}</button>
+        <button type="button" className="kdc-action-btn kdc-btn-whatsapp" disabled={!output} onClick={() => share('whatsapp')}>WhatsApp</button>
+        <button type="button" className="kdc-action-btn kdc-btn-gmail" disabled={!output} onClick={() => share('email')}>Gmail</button>
+        <button type="button" className="kdc-action-btn" disabled={!output} onClick={downloadTxt}>TXT</button>
       </div>
       {error && <div className="kdc-inline-alert" role="alert">{error}</div>}
       {!!warnings.length && <aside className="devlys-warnings" aria-label="Conversion warnings"><strong>Check before copying</strong><ul>{warnings.map(w => <li key={w}>{w}</li>)}</ul></aside>}
-      <p role="status" className="devlys-operation-status">{status}</p>
+      {status && <p role="status" className="devlys-operation-status">{status}</p>}
+      <div className="kdc-cta-banner"><p>Need to go the other way? <a href={reversePath}>{forward ? 'Unicode to DevLys Converter' : 'DevLys to Unicode Converter'} →</a></p></div>
+      <section className="kdc-history-section">
+        <div className="kdc-history-header"><h2 className="kdc-history-title">Recent Conversions</h2><button type="button" className="kdc-btn-text" onClick={() => setHistory([])}>Clear All</button></div>
+        <div className="kdc-history-list" aria-live="polite">{history.length === 0 ? <p style={{color:'var(--kdc-text-muted)',fontSize:'0.95rem'}}>No recent conversions found</p> : history.map((item,i) => <div key={i} className="kdc-history-item"><strong>{item.source}</strong> → {item.output}</div>)}</div>
+      </section>
+      <div className="try-example-bar" style={{textAlign:'center',margin:'0.75rem 0 0.25rem'}}><button type="button" className="btn-try-example" style={{background:'transparent',border:'1.5px solid var(--primary-accessible,#a65f14)',color:'var(--primary-accessible,#a65f14)',padding:'0.45rem 1.1rem',borderRadius:20,fontSize:'0.85rem',fontWeight:600,cursor:'pointer'}} onClick={() => {updateSource(example,false);track('example_used',analytics);}}>Try an example: {example} →</button></div>
+      <div className="stats-bar"><div className="stat-item"><span className="stat-value">Free</span><span className="stat-label">Online conversion</span></div><div className="stat-item"><span className="stat-value">010</span><span className="stat-label">DevLys font mapping</span></div><div className="stat-item"><span className="stat-value">Local</span><span className="stat-label">Browser processing</span></div></div>
     </div>
   );
 }
