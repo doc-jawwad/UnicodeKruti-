@@ -19,8 +19,16 @@ try{
    assert.equal(await page.locator('h1').count(),1);
    assert.ok(!(await page.locator('meta[name=robots]').getAttribute('content')).includes('noindex'));
    const tool=page.locator('.chanakya-tool'),input=tool.getByRole('textbox',{name:'Input text'}),output=tool.getByRole('textbox',{name:'Output text'});
-   const convert=tool.getByRole('button',{name:'Convert',exact:true}),clear=tool.getByRole('button',{name:'Clear',exact:true});
+   const convert=tool.getByRole('button',{name:mode==='encode'?'Convert to Chanakya':'Convert to Unicode',exact:true}),clear=tool.getByRole('button',{name:'Clear',exact:true});
    assert.ok((await tool.innerText()).includes('Walkman-Chanakya 901 Normal'));
+   assert.equal(await page.locator('.hero-tool-row > .related-tools-section--compact').count(),1);
+   assert.equal(await page.locator('.hero-tool-row > .tool-wrapper.glass-card').count(),1);
+   assert.equal(await tool.locator('.kdc-main-grid .kdc-card').count(),2);
+   assert.equal(await tool.locator('.kdc-history-section').count(),1);
+   assert.equal(await tool.locator('.stats-bar .stat-item').count(),3);
+   await tool.getByRole('button',{name:'Example',exact:true}).click();
+   assert.equal(await input.inputValue(),mode==='encode'?'किताब कर्म':'fdrkc deZ');
+   await clear.click();
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    if(mode==='decode'){await input.fill('d');await convert.click();assert.equal(await output.inputValue(),'');}
    for(const [u,c] of pairs){
@@ -30,10 +38,11 @@ try{
     await convert.click();
     await page.waitForFunction(()=>document.querySelector('.chanakya-tool textarea[readonly]')?.value.length>0);
     assert.equal(await output.inputValue(),expected);
-    await tool.getByRole('button',{name:'Copy',exact:true}).click();
+    await tool.getByRole('button',{name:mode==='encode'?'Copy Chanakya text':'Copy Hindi text',exact:true}).click();
     await page.waitForFunction(async value=>(await navigator.clipboard.readText())===value,expected);
    }
    await clear.click();assert.equal(await input.inputValue(),'');assert.equal(await output.inputValue(),'');
+   await tool.getByRole('button',{name:'Clear All',exact:true}).click();assert.ok(await tool.getByText('No recent conversions found').isVisible());
    await input.fill(mode==='encode'?'क🙂':'d🙂');if(mode==='decode')await tool.getByRole('checkbox').check();
    await convert.click();
    await page.waitForFunction(()=>{const s=document.querySelector('.chanakya-tool [role=status]')?.textContent;return s&&s!=='Converting…'});
