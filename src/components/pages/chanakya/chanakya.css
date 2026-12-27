@@ -27,3 +27,7 @@
 .chanakya-page .chanakya-article table {min-width:440px; width:100%;}
 .chanakya-page .chanakya-article .faq-item {margin:.75rem 0; padding:.8rem; border:1px solid #cbd5e1; border-radius:6px;}
 .chanakya-page .chanakya-references {max-width:900px;margin:1.5rem auto 0;text-align:left;}
+
+.chanakya-page .chanakya-breadcrumbs { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+.chanakya-page .chanakya-breadcrumbs .breadcrumbs ol { flex-wrap:wrap; }
+.chanakya-page .chanakya-breadcrumbs .breadcrumbs li { min-width:0; white-space:normal; }

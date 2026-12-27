@@ -32,13 +32,13 @@ export default function ChanakyaPage({page, children}: {page:Page; children:Reac
   return <div className="kdd-custom-page chanakya-page">
     <JsonLd id="chanakya-jsonld" data={buildChanakyaPreviewSchema(page)} />
     <div className="kdd-page-html entry-content editorial-home">
+    <div className="container chanakya-breadcrumbs"><Breadcrumbs items={uiBreadcrumbs(page.h1)} /></div>
     <div className="wp-html-host">
       <section className="hero-section section-dark home-hero" id="hero" aria-labelledby="chanakya-h1">
         <div className="orb orb-saffron orb-1" />
         <div className="orb orb-gold orb-2" />
         <div className="container hero-container">
           <div className="hero-content home-hero-content">
-            <Breadcrumbs items={uiBreadcrumbs(page.h1)} />
             <h1 id="chanakya-h1">{page.h1.slice(0,-highlight.length)}<span className="highlight">{highlight}</span></h1>
             <p className="hero-subtitle" id="tldr-block" itemProp="speakable" role="note" aria-label="Quick summary">{page.intro}</p>
           </div>
