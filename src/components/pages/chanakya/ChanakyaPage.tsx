@@ -48,7 +48,8 @@ export default function ChanakyaPage({page, children}: {page:Page; children:Reac
             </div>
           </div>
           <div className="verification-banner glass-card">
-    <p className="verification-banner__text chanakya-warning"><strong className="verification-banner__title">Beta — Walkman-Chanakya 901 only.</strong> This tool supports tested sequences in Walkman-Chanakya 901 Normal. Use your own legitimately obtained font. Other font versions are not supported. Some sequences are blocked. Exact DTP clipboard compatibility is still unverified. No font is supplied.</p>
+    <strong className="verification-banner__title">Beta — Walkman-Chanakya 901 only.</strong>
+    <p className="verification-banner__text chanakya-warning">This tool supports tested sequences in Walkman-Chanakya 901 Normal. Use your own legitimately obtained font. Other font versions are not supported. Some sequences are blocked. Exact DTP clipboard compatibility is still unverified. No font is supplied.</p>
     <p className="chanakya-privacy">This tool converts text in a browser worker. Site analytics operate separately; avoid entering confidential text. <a href="/privacy-policy/">Privacy policy</a>.</p>
     <details><summary>Mapping evidence and limitations</summary><p>Mapping R5 was checked against locally rendered examples of Walkman-Chanakya 901 Normal. <a href="https://cbseacademic.nic.in/web_material/Circulars/2017/03_Circular_for%20SA-II%202017.pdf" target="_blank" rel="noopener noreferrer">CBSE historical font-use notice</a>. This is not a full mapping. No font is supplied; native Windows DTP interoperability and physical mobile testing remain unverified.</p></details>
           </div>

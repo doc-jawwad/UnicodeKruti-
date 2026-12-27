@@ -16,7 +16,12 @@
 
 /* Match the homepage rail's block-level title without adding unrelated SEO headings. */
 .chanakya-page .related-tools-section--compact .related-tool-card__title { display:block; letter-spacing:-.02em; }
-.chanakya-page .related-tools-section--compact .related-tools-section__heading { line-height:1.25; }
+.chanakya-page .related-tools-section--compact .related-tools-section__heading { line-height:1.2; border-bottom:1px solid var(--border-color); padding-bottom:.5rem; }
 .chanakya-page .kdc-divider .kdc-swap-btn { color:#fff; text-decoration:none; }
 .chanakya-page .chanakya-controls { min-height:3.75rem; }
 .chanakya-page .chanakya-controls .kdc-toggle-copy { max-width:22rem; }
+
+/* Match the homepage portal's heading and paragraph styles while keeping the
+   Chanakya editorial heading hierarchy and original copy unchanged. */
+.chanakya-page .chanakya-tool .kdc-cta-banner p { margin:0; color:var(--kdc-text-muted); }
+.chanakya-page .chanakya-tool .kdc-history-title { font-size:1.8rem; font-weight:800; line-height:1.2; letter-spacing:-.02em; color:var(--text-primary); margin:0 0 .65rem; padding:0 0 .5rem; border-bottom:1px solid var(--border-color); }
