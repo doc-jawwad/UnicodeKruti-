@@ -26,6 +26,7 @@ try{
   await reference.locator('.related-tool-card--rail').first().waitFor({state:'attached'});
   await reference.evaluate(()=>document.fonts.ready);
   const baseline=await layout(reference);
+  const baselineHeadingTop=await reference.locator(".home-hero-content h1").evaluate(e=>e.getBoundingClientRect().top);
   const baselineActions=await actions(reference);
   assert.deepEqual(baselineActions.map(x=>x.text),buttonNames);
   await reference.close();
@@ -60,7 +61,15 @@ try{
    await page.evaluate(()=>document.fonts.ready);
    const actual=await layout(page);
    assert.deepEqual(await actions(page),baselineActions);
-   assert.ok(await page.evaluate(()=>{const el=document.querySelector('.chanakya-breadcrumbs');return el.getBoundingClientRect().height<100;}),'breadcrumb compact');
+   assert.equal(await page.locator('.hero-tool-row > .kdc-related-tools-mount > .chanakya-breadcrumbs nav[aria-label="Breadcrumb"]').count(),1);
+   assert.equal(await page.locator('.chanakya-breadcrumbs a').getAttribute('href'),'/');
+   assert.equal(await page.locator('.chanakya-breadcrumbs [aria-current="page"]').innerText(),await page.locator('h1').innerText());
+   const positions=await page.evaluate(()=>{const rect=s=>{const r=document.querySelector(s).getBoundingClientRect();return {top:r.top,left:r.left,right:r.right,bottom:r.bottom};};return {heading:rect('.home-hero-content h1'),crumb:rect('.chanakya-breadcrumbs'),tool:rect('.tool-wrapper'),actions:rect('.kdc-share-row')};});
+   assert.ok(positions.heading.top<=baselineHeadingTop+4,'heading no longer pushed down by breadcrumb');
+   if(viewport.width>900){
+     assert.ok(positions.crumb.right<=positions.tool.left,'breadcrumb stays to the left of the tool');
+     assert.ok(positions.actions.bottom<=viewport.height,'six actions visible in desktop first viewport');
+   }else assert.ok(positions.crumb.top>=positions.tool.bottom,'mobile breadcrumb does not push down tool');
    for(const selector of layoutSelectors){
     assert.ok(baseline[selector]&&actual[selector],selector+' exists on both');
     for(const key of ['fontSize','fontWeight','lineHeight','letterSpacing','padding','borderRadius','backgroundColor','color'])

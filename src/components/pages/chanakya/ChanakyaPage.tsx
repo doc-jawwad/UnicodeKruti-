@@ -37,13 +37,15 @@ export default function ChanakyaPage({page, children}: {page:Page; children:Reac
         <div className="orb orb-saffron orb-1" />
         <div className="orb orb-gold orb-2" />
         <div className="container hero-container">
-          <div className="chanakya-breadcrumbs"><Breadcrumbs items={uiBreadcrumbs(page.h1)} /></div>
           <div className="hero-content home-hero-content">
             <h1 id="chanakya-h1">{page.h1.slice(0,-highlight.length)}<span className="highlight">{highlight}</span></h1>
             <p className="hero-subtitle" id="tldr-block" itemProp="speakable" role="note" aria-label="Quick summary">{page.intro}</p>
           </div>
           <div className="hero-tool-row">
-            <div className="kdc-related-tools-mount"><RelatedTools currentPath="/" variant="compact" semanticHeadings={false} /></div>
+            <div className="kdc-related-tools-mount">
+              <div className="chanakya-breadcrumbs"><Breadcrumbs items={uiBreadcrumbs(page.h1)} /></div>
+              <RelatedTools currentPath="/" variant="compact" semanticHeadings={false} />
+            </div>
             <div className="tool-wrapper glass-card">
               <ChanakyaConverter direction={page.direction} />
     <div className="stats-bar"><div className="stat-item"><span className="stat-value">Free</span><span className="stat-label">Online conversion</span></div><div className="stat-item"><span className="stat-value">901</span><span className="stat-label">Chanakya font mapping</span></div><div className="stat-item"><span className="stat-value">Local</span><span className="stat-label">Browser processing</span></div></div>
