@@ -47,6 +47,9 @@ export default function KrutiDevToUnicodePage() {
         breadcrumbs={uiBreadcrumbs(K2U_CRUMB)}
         fallbackConverter={{ mode: 'kd-to-uni', variant: '010', lockMode: true }}
       />
+      <section className="container content-block" aria-label="Related legacy font converter">
+        <p>If your source uses Walkman-Chanakya 901 rather than KrutiDev, try the <a href="/chanakya-to-unicode-converter/">Chanakya to Unicode converter</a> (beta).</p>
+      </section>
     </>
   );
 }

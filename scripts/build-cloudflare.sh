@@ -30,8 +30,8 @@ import re
 from html.parser import HTMLParser
 import xml.etree.ElementTree as ET
 routes = re.findall(r"href: '([^']+)'", Path('src/lib/site.ts').read_text().split('export const ALL_ROUTES = [',1)[1].split('] as const;',1)[0])
-assert len(routes)==19 and len(set(routes))==19, routes
-assert {'/devlys-to-unicode-converter/', '/unicode-to-devlys-converter/'}.issubset(routes)
+assert len(routes)==21 and len(set(routes))==21, routes
+assert {'/devlys-to-unicode-converter/', '/unicode-to-devlys-converter/', '/unicode-to-chanakya-converter/', '/chanakya-to-unicode-converter/'}.issubset(routes)
 class CanonicalParser(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -66,8 +66,8 @@ assert Path('out/ads.txt').read_text() == 'google.com, pub-1447084978763352, DIR
 print('PASS AdSense verification metadata and ads.txt; serving script remains disabled')
 root=ET.parse('out/sitemap.xml').getroot()
 urls=[x.text for x in root.findall('{*}url/{*}loc')]
-assert len(urls)==13 and len(set(urls))==13, urls
-assert {'https://unicodekruti.com/devlys-to-unicode-converter/', 'https://unicodekruti.com/unicode-to-devlys-converter/'}.issubset(urls)
+assert len(urls)==15 and len(set(urls))==15, urls
+assert {'https://unicodekruti.com/devlys-to-unicode-converter/', 'https://unicodekruti.com/unicode-to-devlys-converter/', 'https://unicodekruti.com/unicode-to-chanakya-converter/', 'https://unicodekruti.com/chanakya-to-unicode-converter/'}.issubset(urls)
 assert 'https://unicodekruti.com/krutidev-010-to-unicode-converter/' not in urls
 assert not Path('out/krutidev-010-to-unicode-converter/index.html').exists(), 'Retired page still exported'
 assert all(u.startswith('https://unicodekruti.com/') for u in urls)

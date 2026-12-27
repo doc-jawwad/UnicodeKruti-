@@ -1,0 +1,45 @@
+import { chromium } from 'playwright';
+import { spawn } from 'node:child_process';
+import assert from 'node:assert/strict';
+const base='http://127.0.0.1:38183';
+const server=spawn('python3',['-m','http.server','38183','--bind','127.0.0.1','--directory','out'],{stdio:'ignore'});
+let browser;
+try{
+ for(let i=0;i<50;i++){try{if((await fetch(base)).ok)break}catch{}await new Promise(r=>setTimeout(r,200))}
+ browser=await chromium.launch({headless:true});
+ const pairs=[['किताब कर्म','fdrkc deZ'],['फ्रांस दफ़्तर ख़्वाब ड्राइवर ह्रास','Ýjkal nÝ+rj [+okc Mªkboj gªkl'],['हिंदी\nक  ब','fganh\nd  c']];
+ for(const viewport of [{width:1366,height:900},{width:390,height:844}]){
+  const ctx=await browser.newContext({viewport,permissions:['clipboard-read','clipboard-write']});
+  await ctx.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+  const page=await ctx.newPage();const errors=[];
+  page.on('pageerror',e=>errors.push(String(e)));
+  for(const [mode,path] of [['encode','unicode-to-chanakya-converter'],['decode','chanakya-to-unicode-converter']]){
+   const res=await page.goto(base+'/'+path+'/',{waitUntil:'networkidle'});
+   assert.equal(res.status(),200);
+   assert.equal(await page.locator('h1').count(),1);
+   assert.ok(!(await page.locator('meta[name=robots]').getAttribute('content')).includes('noindex'));
+   const tool=page.locator('.chanakya-tool'),input=tool.getByRole('textbox',{name:'Input text'}),output=tool.getByRole('textbox',{name:'Output text'});
+   const convert=tool.getByRole('button',{name:'Convert',exact:true}),clear=tool.getByRole('button',{name:'Clear',exact:true});
+   assert.ok((await tool.innerText()).includes('Walkman-Chanakya 901 Normal'));
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   if(mode==='decode'){await input.fill('d');await convert.click();assert.equal(await output.inputValue(),'');}
+   for(const [u,c] of pairs){
+    const [value,expected]=mode==='encode'?[u,c]:[c,u];
+    await clear.click();await input.fill(value);
+    if(mode==='decode')await tool.getByRole('checkbox').check();
+    await convert.click();
+    await page.waitForFunction(()=>document.querySelector('.chanakya-tool textarea[readonly]')?.value.length>0);
+    assert.equal(await output.inputValue(),expected);
+    await tool.getByRole('button',{name:'Copy',exact:true}).click();
+    await page.waitForFunction(async value=>(await navigator.clipboard.readText())===value,expected);
+   }
+   await clear.click();assert.equal(await input.inputValue(),'');assert.equal(await output.inputValue(),'');
+   await input.fill(mode==='encode'?'क🙂':'d🙂');if(mode==='decode')await tool.getByRole('checkbox').check();
+   await convert.click();
+   await page.waitForFunction(()=>{const s=document.querySelector('.chanakya-tool [role=status]')?.textContent;return s&&s!=='Converting…'});
+   assert.equal(await output.inputValue(),'');
+   console.log('PASS',viewport.width,mode,'known answers, invalid input, copy, clear, robots, layout');
+  }
+  assert.deepEqual(errors,[]);await ctx.close();
+ }
+}finally{await browser?.close();server.kill()}
