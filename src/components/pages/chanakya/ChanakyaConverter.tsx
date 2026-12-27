@@ -25,6 +25,7 @@ export default function ChanakyaConverter({direction}: {direction:Direction}) {
   const [copied,setCopied]=useState(false);
   const [history,setHistory]=useState<{source:string;output:string}[]>([]);
   const outputRef=useRef<HTMLTextAreaElement>(null);
+  const inputRef=useRef<HTMLTextAreaElement>(null);
   const forward=direction==='decode';
   const example=forward?'fdrkc deZ':'किताब कर्म';
   const reversePath=forward?'/unicode-to-chanakya-converter/':'/chanakya-to-unicode-converter/';
@@ -72,19 +73,27 @@ export default function ChanakyaConverter({direction}: {direction:Direction}) {
       worker.postMessage({input,direction,confirmedLegacy:confirmed});
     }catch{if(job.current)stop();else if(url)URL.revokeObjectURL(url);setBusy(false);validation('conversion_failed');setStatus('Conversion unavailable. No output released.');}
   }
+  async function paste(){try{change(await navigator.clipboard.readText());inputRef.current?.focus();}catch{inputRef.current?.focus();setStatus("Clipboard unavailable. Paste text manually.");}}
   async function copy(){try{await navigator.clipboard.writeText(output);track('copy_result',analytics);setCopied(true);setStatus('Copied experimental result.');}catch{outputRef.current?.focus();outputRef.current?.select();setStatus('Clipboard unavailable. Select and copy the result manually.');}}
   return <><div className="kdc-wp-mount" id="main-tool"><div className="kdc-app-container chanakya-tool" id="chanakya-converter" data-clarity-mask="true" data-profile="walkman901">
+    <div className="kdc-controls chanakya-controls"><div className="kdc-controls-left">
+      {forward ? <div className="kdc-toggle-group">
+        <label className="kdc-switch"><input type="checkbox" checked={confirmed} onChange={e=>{resetResult();setConfirmed(e.target.checked);}} aria-label="I have verified the source is Walkman-Chanakya 901 Normal; input is not mixed English."/><span className="kdc-slider"/></label>
+        <div className="kdc-toggle-copy"><span className="kdc-toggle-label">I have verified the source is Walkman-Chanakya 901 Normal; input is not mixed English.</span></div>
+      </div> : <div className="kdc-toggle-group"><div className="kdc-toggle-copy"><span className="kdc-toggle-label">Beta — Walkman-Chanakya 901 only.</span><span className="kdc-toggle-help">This tool supports tested sequences in Walkman-Chanakya 901 Normal.</span></div></div>}
+    </div></div>
     <div className="kdc-main-grid">
       <div className="kdc-card" id="chanakya-source-card">
         <div className="kdc-card-header">
           <label htmlFor="chanakya-source-input" className="kdc-card-title"><span>{forward?'Walkman-Chanakya 901 legacy input':'Unicode Hindi input'}</span></label>
           <div className="kdc-card-actions">
             <button type="button" className="kdc-btn-icon" title="Example" aria-label="Example" onClick={useExample}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg></button>
+            <button type="button" className="kdc-btn-icon" title="Paste Content" aria-label="Paste content" onClick={()=>void paste()}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg></button>
             <button type="button" className="kdc-btn-icon kdc-clear-btn" title="Clear" aria-label="Clear" onClick={clear}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
           </div>
         </div>
         <div className="kdc-textarea-wrapper">
-          <textarea id="chanakya-source-input" className={forward?'chanakya-raw':'chanakya-hindi'} value={input} onChange={e=>change(e.target.value)} spellCheck={false} autoComplete="off" autoCorrect="off" autoCapitalize="off" aria-label="Input text" placeholder={forward?'Paste Walkman-Chanakya 901 codes here…':'Paste Unicode Hindi here…'} />
+          <textarea id="chanakya-source-input" ref={inputRef} className={forward?'chanakya-raw':'chanakya-hindi'} value={input} onChange={e=>change(e.target.value)} spellCheck={false} autoComplete="off" autoCorrect="off" autoCapitalize="off" aria-label="Input text" placeholder={forward?'Paste Walkman-Chanakya 901 codes here…':'Paste Unicode Hindi here…'} />
         </div>
         <div className="kdc-card-footer"><span className="kdc-stats">{input.length.toLocaleString('en-IN')} / {LIMIT.toLocaleString('en-IN')} units · {countWords(input)} words</span></div>
       </div>
@@ -97,7 +106,6 @@ export default function ChanakyaConverter({direction}: {direction:Direction}) {
         <div className="kdc-card-footer"><span className="kdc-stats">{output.length.toLocaleString('en-IN')} units · {countWords(output)} words</span></div>
       </div>
     </div>
-    {forward&&<label className="chanakya-confirm"><input type="checkbox" checked={confirmed} onChange={e=>{resetResult();setConfirmed(e.target.checked);}}/> I have verified the source is Walkman-Chanakya 901 Normal; input is not mixed English.</label>}
     <div className="kdc-share-row">
       <button type="button" className="kdc-action-btn kdc-action-btn--primary" onClick={convert} disabled={busy}>{convertLabel}</button>
       <button type="button" className="kdc-action-btn kdc-btn-copy kdc-action-btn--primary" onClick={()=>void copy()} disabled={!output||busy}>{copied?'Copied!':copyLabel}</button>

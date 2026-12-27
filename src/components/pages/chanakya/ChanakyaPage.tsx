@@ -31,7 +31,6 @@ export default function ChanakyaPage({page, children}: {page:Page; children:Reac
   const highlight = page.direction === 'encode' ? 'Hindi DTP Work' : 'Old Hindi Text';
   return <div className="kdd-custom-page chanakya-page">
     <JsonLd id="chanakya-jsonld" data={buildChanakyaPreviewSchema(page)} />
-    <div className="container"><Breadcrumbs items={uiBreadcrumbs(page.h1)} /></div>
     <div className="kdd-page-html entry-content editorial-home"><div className="wp-html-host">
       <section className="hero-section section-dark home-hero" id="hero" aria-labelledby="chanakya-h1">
         <div className="orb orb-saffron orb-1" />
@@ -42,7 +41,7 @@ export default function ChanakyaPage({page, children}: {page:Page; children:Reac
             <p className="hero-subtitle" id="tldr-block" itemProp="speakable" role="note" aria-label="Quick summary">{page.intro}</p>
           </div>
           <div className="hero-tool-row">
-            <div className="kdc-related-tools-mount"><RelatedTools currentPath={page.path} variant="compact" semanticHeadings={false} /></div>
+            <div className="kdc-related-tools-mount"><RelatedTools currentPath="/" variant="compact" semanticHeadings={false} /></div>
             <div className="tool-wrapper glass-card">
               <ChanakyaConverter direction={page.direction} />
     <div className="stats-bar"><div className="stat-item"><span className="stat-value">Free</span><span className="stat-label">Online conversion</span></div><div className="stat-item"><span className="stat-value">901</span><span className="stat-label">Chanakya font mapping</span></div><div className="stat-item"><span className="stat-value">Local</span><span className="stat-label">Browser processing</span></div></div>
@@ -72,5 +71,6 @@ export default function ChanakyaPage({page, children}: {page:Page; children:Reac
           </aside>
         </div></div></section>
     </div></div>
+    <div className="container"><Breadcrumbs items={uiBreadcrumbs(page.h1)} /></div>
   </div>;
 }
