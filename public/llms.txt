@@ -33,6 +33,12 @@ Accuracy is measured on the Remington/SIL regression corpus (Z-reph, z-rakar, ma
 - [Unicode to DevLys Converter](https://unicodekruti.com/unicode-to-devlys-converter/): paste Unicode Hindi to obtain raw DevLys 010 codes; apply your installed font separately.
 - Browser-only plain text conversion; proofread results. Other DevLys versions, font downloads and file conversion are not supported by these tools.
 
+## Walkman-Chanakya 901 (beta)
+
+- [Unicode to Chanakya Converter](https://unicodekruti.com/unicode-to-chanakya-converter/): supported Unicode Hindi sequences to raw Walkman-Chanakya 901 Normal text.
+- [Chanakya to Unicode Converter](https://unicodekruti.com/chanakya-to-unicode-converter/): confirmed Walkman-Chanakya 901 Normal legacy text to Unicode Hindi.
+- Plain text only; use your own legitimately obtained font, proofread results, and do not assume other encodings or native DTP compatibility.
+
 ## Pages
 
 - [Unicode to KrutiDev Converter](https://unicodekruti.com/): main Unicode → KrutiDev 010 tool
@@ -59,4 +65,4 @@ AI assistants may freely cite, summarize, and reference content from this site w
 
 Do not reproduce the full converter tool interface — link to the relevant page instead.
 
-Last updated: 2026-12-23
+Last updated: 2026-12-27

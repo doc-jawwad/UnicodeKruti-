@@ -45,6 +45,12 @@ type OgImage = {
 
 /** Map page path → /public/og/* featured / Open Graph image. */
 export const OG_IMAGE_BY_PATH: Record<string, OgImage> = {
+  '/unicode-to-chanakya-converter': {
+    file: 'unicode-to-chanakya.png', alt: 'Unicode Hindi to legacy Chanakya text — direction illustration', width: 1200, height: 630,
+  },
+  '/chanakya-to-unicode-converter': {
+    file: 'chanakya-to-unicode.png', alt: 'Legacy Chanakya text to Unicode Hindi — direction illustration', width: 1200, height: 630,
+  },
   '/': {
     file: 'unicode-to-krutidev.webp',
     alt: 'UnicodeKruti — Free Unicode to KrutiDev Converter',

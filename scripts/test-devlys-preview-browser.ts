@@ -12,8 +12,8 @@ async function main() {
     const requests: string[] = [];
     page.on('request', r => requests.push(r.url() + ' ' + (r.postData() ?? '')));
     const routes = [
-      { path: '/devlys-to-unicode-converter/', convert: 'Convert to Unicode', copy: 'Copy Hindi text', input: 'ueLrs Hkkjr', expected: 'नमस्ते भारत' },
-      { path: '/unicode-to-devlys-converter/', convert: 'Convert to DevLys', copy: 'Copy DevLys text', input: 'निर्धारित', expected: 'fu/kkZfjr' },
+      { path: '/devlys-to-unicode-converter/', convert: 'Convert to Unicode', copy: 'Copy result', input: 'ueLrs Hkkjr', expected: 'नमस्ते भारत' },
+      { path: '/unicode-to-devlys-converter/', convert: 'Convert to DevLys', copy: 'Copy result', input: 'निर्धारित', expected: 'fu/kkZfjr' },
     ];
     for (const route of routes) {
       const res = await page.goto(base + route.path);

@@ -71,6 +71,9 @@ export default function HomePage() {
         slug="home"
         fallbackConverter={{ mode: 'uni-to-kd', variant: '010' }}
       />
+      <section className="container content-block" aria-label="Related Hindi converters">
+        <p>Working with Walkman-Chanakya 901 instead of KrutiDev? Try the <a href="/unicode-to-chanakya-converter/">Unicode to Chanakya converter</a> or the <a href="/chanakya-to-unicode-converter/">Chanakya to Unicode converter</a> (beta).</p>
+      </section>
     </>
   );
 }

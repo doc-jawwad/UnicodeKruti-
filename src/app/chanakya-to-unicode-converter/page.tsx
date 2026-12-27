@@ -1,0 +1,5 @@
+import ChanakyaPage, { chanakyaMetadata } from '@/components/pages/chanakya/ChanakyaPage';
+import { DecodeArticle } from '@/components/pages/chanakya/ChanakyaEditorial';
+const page = {"title": "Chanakya to Unicode Converter for Old Hindi Text", "description": "Convert Chanakya to Unicode so old Hindi text can be read, searched and edited. Check your font version and proofread names, numbers and matras.", "h1": "Chanakya to Unicode Converter for Old Hindi Text", "intro": "An old Hindi file may look fine on one computer and turn into random letters on another. A converter from Chanakya to Unicode replaces those font codes with Devanagari characters, so the words can be searched, edited and shared. Paste your legacy text above and proofread the result against the original.", "path": "/chanakya-to-unicode-converter", "direction": "decode"} as const;
+export const metadata = chanakyaMetadata(page);
+export default function Page(){return <ChanakyaPage page={page}><DecodeArticle /></ChanakyaPage>;}

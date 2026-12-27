@@ -24,7 +24,9 @@ export type ToolName =
   | 'font_download'
   | 'pwa_install'
   | 'devlys_to_unicode'
-  | 'unicode_to_devlys';
+  | 'unicode_to_devlys'
+  | 'unicode_to_chanakya'
+  | 'chanakya_to_unicode';
 
 export type ConversionDirection =
   | 'uni_to_kd'
@@ -32,9 +34,11 @@ export type ConversionDirection =
   | 'unicode_to_updesh'
   | 'updesh_to_unicode'
   | 'devlys_to_unicode'
-  | 'unicode_to_devlys';
+  | 'unicode_to_devlys'
+  | 'unicode_to_chanakya'
+  | 'chanakya_to_unicode';
 
-export type AnalyticsVariant = '010' | '10' | 'updesh' | 'devlys010';
+export type AnalyticsVariant = '010' | '10' | 'updesh' | 'devlys010' | 'walkman901';
 
 export type DownloadKind = 'txt' | 'docx' | 'pdf' | 'ttf';
 

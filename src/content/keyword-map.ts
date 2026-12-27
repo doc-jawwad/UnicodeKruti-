@@ -151,6 +151,23 @@ export const KEYWORD_MAP: KeywordPage[] = [
     h1: 'Unicode to DevLys Converter for DevLys 010 Text',
     intent: 'Unicode Hindi (including Mangal) to DevLys 010 legacy codes',
   },
+  // Walkman 901 beta directional ownership.
+  {
+    path: '/unicode-to-chanakya-converter',
+    primaryKw: 'unicode to chanakya',
+    secondaryKws: ['unicode to chanakya converter'],
+    title: 'Unicode to Chanakya Converter for Hindi DTP Text',
+    h1: 'Unicode to Chanakya Converter for Hindi DTP Work',
+    intent: 'Unicode Hindi to legacy Chanakya DTP; Walkman 901 beta',
+  },
+  {
+    path: '/chanakya-to-unicode-converter',
+    primaryKw: 'chanakya to unicode',
+    secondaryKws: ['chanakya to unicode converter'],
+    title: 'Chanakya to Unicode Converter for Old Hindi Text',
+    h1: 'Chanakya to Unicode Converter for Old Hindi Text',
+    intent: 'Legacy Chanakya Hindi to Unicode; Walkman 901 beta',
+  },
 ];
 
 /** Returns duplicate primary keywords if any (should always be empty). */
