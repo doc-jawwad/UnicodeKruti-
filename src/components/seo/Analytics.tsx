@@ -8,7 +8,7 @@ import { flushAnalyticsQueue } from '@/lib/analytics/track';
  * with `async` so they never block parsing or contend with LCP.
  */
 export default function Analytics() {
-  const gaId = 'G-7T23Q589J0';
+  const gaId = 'G-YVDR26LEM8';
   const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID || 'xjq5psm0fo';
 
   useEffect(() => {
