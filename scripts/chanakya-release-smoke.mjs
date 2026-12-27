@@ -43,8 +43,13 @@ try{
    assert.equal(await tool.locator('.kdc-card#chanakya-source-card .kdc-btn-icon').count(),3);
    assert.equal(await page.locator('.chanakya-page > .kdd-page-html').count(),1);
    assert.equal(await page.locator('.chanakya-page > .kdd-page-html > .wp-html-host > .hero-section:first-child').count(),1);
-   assert.equal(await page.locator('.chanakya-article .section-heading').count(),7);
+   assert.equal(await page.locator('.chanakya-article > h2').count(),7);
    assert.equal(await page.locator('.toc-section .toc-link-item').count(),7);
+   assert.equal(await page.locator('.chanakya-article > section').count(),0);
+   assert.equal(await page.locator('.content-block > .container > .chanakya-article').count(),1);
+   assert.equal(await page.locator('.chanakya-article .faq-item').count(),4);
+   assert.equal(await page.locator('.chanakya-article .faq-content').count(),0);
+   assert.equal(await page.locator('.wp-html-host .chanakya-article').count(),0);
    assert.equal(await page.locator('.tool-wrapper .stats-bar .stat-item').count(),3);
    await page.evaluate(()=>document.fonts.ready);
    const actual=await layout(page);
