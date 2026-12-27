@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { countWords } from '@/lib/converter/engine';
 import '@/components/converter/converter.css';
-import '../devlys/devlys.css';
 import { track, type AnalyticsParams, type ValidationErrorType } from '@/lib/analytics/track';
 import { worker901Source } from './worker-901-source';
 type Direction = 'encode'|'decode';
@@ -74,26 +73,26 @@ export default function ChanakyaConverter({direction}: {direction:Direction}) {
     }catch{if(job.current)stop();else if(url)URL.revokeObjectURL(url);setBusy(false);validation('conversion_failed');setStatus('Conversion unavailable. No output released.');}
   }
   async function copy(){try{await navigator.clipboard.writeText(output);track('copy_result',analytics);setCopied(true);setStatus('Copied experimental result.');}catch{outputRef.current?.focus();outputRef.current?.select();setStatus('Clipboard unavailable. Select and copy the result manually.');}}
-  return <div className="kdc-app-container devlys-converter chanakya-tool" id="chanakya-converter" data-clarity-mask="true" data-profile="walkman901">
+  return <><div className="kdc-wp-mount" id="main-tool"><div className="kdc-app-container chanakya-tool" id="chanakya-converter" data-clarity-mask="true" data-profile="walkman901">
     <div className="kdc-main-grid">
-      <div className="kdc-card">
+      <div className="kdc-card" id="chanakya-source-card">
         <div className="kdc-card-header">
-          <label htmlFor="chanakya-source-input" className="kdc-card-title">{forward?'Walkman-Chanakya 901 legacy input':'Unicode Hindi input'}</label>
+          <label htmlFor="chanakya-source-input" className="kdc-card-title"><span>{forward?'Walkman-Chanakya 901 legacy input':'Unicode Hindi input'}</span></label>
           <div className="kdc-card-actions">
-            <button type="button" className="kdc-action-btn" onClick={useExample}>Example</button>
-            <button type="button" className="kdc-action-btn" onClick={clear}>Clear</button>
+            <button type="button" className="kdc-btn-icon" title="Example" aria-label="Example" onClick={useExample}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg></button>
+            <button type="button" className="kdc-btn-icon kdc-clear-btn" title="Clear" aria-label="Clear" onClick={clear}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
           </div>
         </div>
         <div className="kdc-textarea-wrapper">
-          <textarea id="chanakya-source-input" className={forward?'devlys-raw':'devlys-hindi'} value={input} onChange={e=>change(e.target.value)} spellCheck={false} autoComplete="off" autoCorrect="off" autoCapitalize="off" aria-label="Input text" placeholder={forward?'Paste Walkman-Chanakya 901 codes here…':'Paste Unicode Hindi here…'} />
+          <textarea id="chanakya-source-input" className={forward?'chanakya-raw':'chanakya-hindi'} value={input} onChange={e=>change(e.target.value)} spellCheck={false} autoComplete="off" autoCorrect="off" autoCapitalize="off" aria-label="Input text" placeholder={forward?'Paste Walkman-Chanakya 901 codes here…':'Paste Unicode Hindi here…'} />
         </div>
         <div className="kdc-card-footer"><span className="kdc-stats">{input.length.toLocaleString('en-IN')} / {LIMIT.toLocaleString('en-IN')} units · {countWords(input)} words</span></div>
       </div>
-      <div className="kdc-divider" aria-hidden="true"><span className="devlys-direction-arrow">→</span></div>
-      <div className="kdc-card">
-        <div className="kdc-card-header"><label htmlFor="chanakya-target-output" className="kdc-card-title">{forward?'Unicode Hindi output':'Walkman-Chanakya 901 output (raw code)'}</label></div>
+      <div className="kdc-divider"><Link href={reversePath} className="kdc-swap-btn" title={forward?"Unicode to Chanakya Converter":"Chanakya to Unicode Converter"} aria-label={forward?"Unicode to Chanakya Converter":"Chanakya to Unicode Converter"}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M7 16V4M7 4L3 8M7 4L11 8M17 8v12M17 20l4-4M17 20l-4-4"/></svg></Link></div>
+      <div className="kdc-card" id="chanakya-target-card">
+        <div className="kdc-card-header"><label htmlFor="chanakya-target-output" className="kdc-card-title"><span>{forward?'Unicode Hindi output':'Walkman-Chanakya 901 output (raw code)'}</span></label><div className="kdc-card-actions"><button type="button" className="kdc-btn-icon" title={copied?"Copied!":"Copy result"} aria-label="Copy converted text" disabled={!output||busy} onClick={()=>void copy()}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div></div>
         <div className="kdc-textarea-wrapper">
-          <textarea id="chanakya-target-output" ref={outputRef} className={forward?'devlys-hindi':'devlys-raw'} value={output} readOnly spellCheck={false} autoComplete="off" aria-label="Output text" placeholder="Converted text will appear here…" />
+          <textarea id="chanakya-target-output" ref={outputRef} className={forward?'chanakya-hindi':'chanakya-raw'} value={output} readOnly spellCheck={false} autoComplete="off" aria-label="Output text" placeholder="Converted text will appear here…" />
         </div>
         <div className="kdc-card-footer"><span className="kdc-stats">{output.length.toLocaleString('en-IN')} units · {countWords(output)} words</span></div>
       </div>
@@ -103,16 +102,13 @@ export default function ChanakyaConverter({direction}: {direction:Direction}) {
       <button type="button" className="kdc-action-btn kdc-action-btn--primary" onClick={convert} disabled={busy}>{convertLabel}</button>
       <button type="button" className="kdc-action-btn kdc-btn-copy kdc-action-btn--primary" onClick={()=>void copy()} disabled={!output||busy}>{copied?'Copied!':copyLabel}</button>
     </div>
-    <p role="status" aria-live="polite" className="devlys-operation-status">{status}</p>
+    <p role="status" aria-live="polite" className="chanakya-operation-status">{status}</p>
     <div className="kdc-cta-banner"><p>Need to go the other way? <Link href={reversePath}>{forward?'Unicode to Chanakya Converter':'Chanakya to Unicode Converter'} →</Link></p></div>
     <section className="kdc-history-section">
       <div className="kdc-history-header"><p className="kdc-history-title">Recent Conversions</p><button type="button" className="kdc-btn-text" onClick={()=>setHistory([])}>Clear All</button></div>
       <div className="kdc-history-list" aria-live="polite">{history.length===0?<p style={{color:'var(--kdc-text-muted)',fontSize:'0.95rem'}}>No recent conversions found</p>:history.map((item,i)=><div key={i} className="kdc-history-item"><strong>{item.source}</strong> → {item.output}</div>)}</div>
     </section>
+  </div></div>
     <div className="try-example-bar" style={{textAlign:'center',margin:'0.75rem 0 0.25rem'}}><button type="button" className="btn-try-example" style={{background:'transparent',border:'1.5px solid var(--primary-accessible,#a65f14)',color:'var(--primary-accessible,#a65f14)',padding:'0.45rem 1.1rem',borderRadius:20,fontSize:'0.85rem',fontWeight:600,cursor:'pointer'}} onClick={useExample}>Try an example: {example} →</button></div>
-    <div className="stats-bar"><div className="stat-item"><span className="stat-value">Free</span><span className="stat-label">Online conversion</span></div><div className="stat-item"><span className="stat-value">901</span><span className="stat-label">Chanakya font mapping</span></div><div className="stat-item"><span className="stat-value">Local</span><span className="stat-label">Browser processing</span></div></div>
-    <p className="devlys-preview-note chanakya-warning"><strong>Beta — Walkman-Chanakya 901 only.</strong> This tool supports tested sequences in Walkman-Chanakya 901 Normal. Use your own legitimately obtained font. Other font versions are not supported. Some sequences are blocked. Exact DTP clipboard compatibility is still unverified. No font is supplied.</p>
-    <p className="chanakya-privacy">This tool converts text in a browser worker. Site analytics operate separately; avoid entering confidential text. <Link href="/privacy-policy/">Privacy policy</Link>.</p>
-    <details><summary>Mapping evidence and limitations</summary><p>Mapping R5 was checked against locally rendered examples of Walkman-Chanakya 901 Normal. <a href="https://cbseacademic.nic.in/web_material/Circulars/2017/03_Circular_for%20SA-II%202017.pdf" target="_blank" rel="noopener noreferrer">CBSE historical font-use notice</a>. This is not a full mapping. No font is supplied; native Windows DTP interoperability and physical mobile testing remain unverified.</p></details>
-  </div>;
+  </>;
 }

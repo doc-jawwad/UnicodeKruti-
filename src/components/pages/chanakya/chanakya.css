@@ -1,11 +1,15 @@
-/* Use the existing converter and DevLys page styles; only Chanakya-specific affordances below. */
+/* Homepage theme + converter.css own the shared layout. Only encoding-specific text and safe tables here. */
 .chanakya-page .chanakya-confirm { display:flex; align-items:baseline; gap:.5rem; margin:.6rem 0; font-size:.9rem; color:var(--kdc-text-muted); }
-.chanakya-page .chanakya-confirm input { flex-shrink:0; }
-.chanakya-page .chanakya-tool .chanakya-privacy, .chanakya-page .chanakya-tool details { font-size:.9rem; color:var(--kdc-text-muted); }
-.chanakya-page .chanakya-tool .kdc-history-item { overflow-wrap:anywhere; }
-.chanakya-page .chanakya-tool .devlys-operation-status:empty { min-height:0; margin:0; }
-.chanakya-page .chanakya-article { width:100%; max-width:100%; }
-.chanakya-page .chanakya-article .table-scroll { width:100%; overflow-x:auto; margin:1rem 0; background:var(--bg-card,#fff); border:1px solid var(--border-color,#e5e7eb); border-radius:14px; padding:1.1rem 1.25rem; }
-.chanakya-page .chanakya-article table { width:100%; min-width:440px; border-collapse:collapse; }
-.chanakya-page .chanakya-article td,.chanakya-page .chanakya-article th { text-align:start; border:1px solid var(--kdc-border,#ddd); padding:.65rem .75rem; color:#202124; }
-.chanakya-page .chanakya-article th { background:var(--kdc-bg,#f8fafc); }
+.chanakya-confirm input { flex-shrink:0; }
+.chanakya-tool .chanakya-raw { font-family:monospace; }
+.chanakya-tool .chanakya-hindi { font-family:'Noto Sans Devanagari',sans-serif; }
+.chanakya-tool .kdc-card-title > span:first-child { white-space:normal; overflow-wrap:anywhere; }
+.chanakya-tool .kdc-btn-icon:disabled { opacity:.55; cursor:not-allowed; }
+.chanakya-tool .kdc-history-item { overflow-wrap:anywhere; }
+.chanakya-tool .chanakya-operation-status:empty { min-height:0; margin:0; }
+.chanakya-page .chanakya-privacy, .chanakya-page .verification-banner details { font-size:.9rem; }
+.chanakya-article .table-scroll { width:100%; overflow-x:auto; margin:1rem 0; }
+.chanakya-article table { width:100%; min-width:440px; border-collapse:collapse; }
+.chanakya-article td,.chanakya-article th { text-align:start; border:1px solid var(--border-color); }
+.chanakya-article th { background:var(--bg-alt); }
+.chanakya-article .faq-item summary h3 { font:inherit; margin:0; }

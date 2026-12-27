@@ -20,12 +20,15 @@ try{
    assert.ok(!(await page.locator('meta[name=robots]').getAttribute('content')).includes('noindex'));
    const tool=page.locator('.chanakya-tool'),input=tool.getByRole('textbox',{name:'Input text'}),output=tool.getByRole('textbox',{name:'Output text'});
    const convert=tool.getByRole('button',{name:mode==='encode'?'Convert to Chanakya':'Convert to Unicode',exact:true}),clear=tool.getByRole('button',{name:'Clear',exact:true});
-   assert.ok((await tool.innerText()).includes('Walkman-Chanakya 901 Normal'));
-   assert.equal(await page.locator('.hero-tool-row > .related-tools-section--compact').count(),1);
+   assert.ok((await page.locator('.verification-banner').innerText()).includes('Walkman-Chanakya 901 Normal'));
+   assert.equal(await page.locator('.hero-tool-row > .kdc-related-tools-mount > .related-tools-section--compact').count(),1);
    assert.equal(await page.locator('.hero-tool-row > .tool-wrapper.glass-card').count(),1);
    assert.equal(await tool.locator('.kdc-main-grid .kdc-card').count(),2);
    assert.equal(await tool.locator('.kdc-history-section').count(),1);
-   assert.equal(await tool.locator('.stats-bar .stat-item').count(),3);
+   assert.equal(await tool.locator('.kdc-swap-btn').count(),1);
+   assert.equal(await page.locator('.chanakya-article .section-heading').count(),7);
+   assert.equal(await page.locator('.toc-section .toc-link-item').count(),7);
+   assert.equal(await page.locator('.tool-wrapper .stats-bar .stat-item').count(),3);
    await tool.getByRole('button',{name:'Example',exact:true}).click();
    assert.equal(await input.inputValue(),mode==='encode'?'किताब कर्म':'fdrkc deZ');
    await clear.click();
