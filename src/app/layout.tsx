@@ -112,7 +112,7 @@ export default function RootLayout({
         {/* AdSense ownership verification only; no advertising script or cookies. */}
         <meta name="google-adsense-account" content="ca-pub-1447084978763352" />
         <style dangerouslySetInnerHTML={{ __html: CRITICAL_ORB_CSS }} />
-      <Script src="https://www.googletagmanager.com/gtag/js?id=G-7T23Q589J0" strategy="beforeInteractive" /> <Script id="ga4-init" strategy="beforeInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('consent','default',{analytics_storage:'granted'});gtag('config','G-7T23Q589J0');`}</Script> </head>
+      <Script src="https://www.googletagmanager.com/gtag/js?id=G-YVDR26LEM8" strategy="beforeInteractive" /> <Script id="ga4-init" strategy="beforeInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('consent','default',{analytics_storage:'granted'});gtag('config','G-YVDR26LEM8');`}</Script> </head>
       <body className={`${inter.variable} ${inter.className} ${noto.variable}`}>
         <a href="#main-content" className="skip-link">
           Skip to main content
