@@ -7,10 +7,22 @@ let browser;
 try{
  for(let i=0;i<50;i++){try{if((await fetch(base)).ok)break}catch{}await new Promise(r=>setTimeout(r,200))}
  browser=await chromium.launch({headless:true});
+ const layoutSelectors=['.home-hero-content','.home-hero-content h1','.home-hero-content .hero-subtitle','.hero-tool-row','.tool-wrapper','.kdc-app-container','.kdc-main-grid','.kdc-card','.kdc-cta-banner','.stats-bar','.related-tool-card--rail','.related-tool-card__title'];
+ const layout=page=>page.evaluate(selectors=>Object.fromEntries(selectors.map(selector=>{
+   const el=document.querySelector(selector);if(!el)return [selector,null];
+   const style=getComputedStyle(el), rect=el.getBoundingClientRect();
+   return [selector,{width:Math.round(rect.width),fontSize:style.fontSize,fontWeight:style.fontWeight,lineHeight:style.lineHeight,letterSpacing:style.letterSpacing,padding:style.padding,borderRadius:style.borderRadius,backgroundColor:style.backgroundColor,color:style.color}];
+ })),layoutSelectors);
  const pairs=[['किताब कर्म','fdrkc deZ'],['फ्रांस दफ़्तर ख़्वाब ड्राइवर ह्रास','Ýjkal nÝ+rj [+okc Mªkboj gªkl'],['हिंदी\nक  ब','fganh\nd  c']];
- for(const viewport of [{width:1366,height:900},{width:390,height:844}]){
+ for(const viewport of [{width:1366,height:900},{width:768,height:1024},{width:390,height:844}]){
   const ctx=await browser.newContext({viewport,permissions:['clipboard-read','clipboard-write']});
   await ctx.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+  const reference=await ctx.newPage();
+  await reference.goto(base+'/',{waitUntil:'networkidle'});
+  await reference.locator('.kdc-card').first().waitFor({state:'visible'});
+  await reference.locator('.related-tool-card--rail').first().waitFor({state:'attached'});
+  const baseline=await layout(reference);
+  await reference.close();
   const page=await ctx.newPage();const errors=[];
   page.on('pageerror',e=>errors.push(String(e)));
   for(const [mode,path] of [['encode','unicode-to-chanakya-converter'],['decode','chanakya-to-unicode-converter']]){
@@ -33,6 +45,14 @@ try{
    assert.equal(await page.locator('.chanakya-article .section-heading').count(),7);
    assert.equal(await page.locator('.toc-section .toc-link-item').count(),7);
    assert.equal(await page.locator('.tool-wrapper .stats-bar .stat-item').count(),3);
+   const actual=await layout(page);
+   for(const selector of layoutSelectors){
+    assert.ok(baseline[selector]&&actual[selector],selector+' exists on both');
+    for(const key of ['fontSize','fontWeight','lineHeight','letterSpacing','padding','borderRadius','backgroundColor','color'])
+     assert.equal(actual[selector][key],baseline[selector][key],viewport.width+' '+mode+' '+selector+' '+key);
+    // The existing copy can wrap differently; compare structural widths, not content-dependent heights.
+    assert.ok(Math.abs(actual[selector].width-baseline[selector].width)<=1,viewport.width+' '+mode+' '+selector+' width');
+   }
    await tool.getByRole('button',{name:'Example',exact:true}).click();
    assert.equal(await input.inputValue(),mode==='encode'?'किताब कर्म':'fdrkc deZ');
    await clear.click();

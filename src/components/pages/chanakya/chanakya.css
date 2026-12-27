@@ -15,7 +15,7 @@
 .chanakya-article .faq-item summary h3 { font:inherit; margin:0; }
 
 /* Match the homepage rail's block-level title without adding unrelated SEO headings. */
-.chanakya-page .related-tools-section--compact .related-tool-card__title { display:block; }
+.chanakya-page .related-tools-section--compact .related-tool-card__title { display:block; letter-spacing:-.02em; }
 .chanakya-page .related-tools-section--compact .related-tools-section__heading { line-height:1.25; }
 .chanakya-page .kdc-divider .kdc-swap-btn { color:#fff; text-decoration:none; }
 .chanakya-page .chanakya-controls { min-height:3.75rem; }
