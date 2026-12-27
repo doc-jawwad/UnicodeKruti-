@@ -31,12 +31,14 @@ export default function ChanakyaPage({page, children}: {page:Page; children:Reac
   const highlight = page.direction === 'encode' ? 'Hindi DTP Work' : 'Old Hindi Text';
   return <div className="kdd-custom-page chanakya-page">
     <JsonLd id="chanakya-jsonld" data={buildChanakyaPreviewSchema(page)} />
-    <div className="kdd-page-html entry-content editorial-home"><div className="wp-html-host">
+    <div className="kdd-page-html entry-content editorial-home">
+    <div className="wp-html-host">
       <section className="hero-section section-dark home-hero" id="hero" aria-labelledby="chanakya-h1">
         <div className="orb orb-saffron orb-1" />
         <div className="orb orb-gold orb-2" />
         <div className="container hero-container">
           <div className="hero-content home-hero-content">
+            <Breadcrumbs items={uiBreadcrumbs(page.h1)} />
             <h1 id="chanakya-h1">{page.h1.slice(0,-highlight.length)}<span className="highlight">{highlight}</span></h1>
             <p className="hero-subtitle" id="tldr-block" itemProp="speakable" role="note" aria-label="Quick summary">{page.intro}</p>
           </div>
@@ -63,15 +65,14 @@ export default function ChanakyaPage({page, children}: {page:Page; children:Reac
           </details>
         </div>
       </section>
-      {children}
-      <section className="content-block section-alt"><div className="container"><div className="content-prose">
+    </div>
+      <section className="content-block section-alt"><div className="container">{children}
           <aside className="chanakya-references" aria-label="References">
             <p><strong>References</strong></p>
             <ul>{references.map(r=><li key={r.url}><a href={r.url} target="_blank" rel={externalLinkRel(r.url)}>{r.label}</a></li>)}</ul>
             <p>These sources explain Unicode characters, Mangal and historical font use. They do not validate the full mapping or establish font redistribution rights.</p>
           </aside>
-        </div></div></section>
-    </div></div>
-    <div className="container"><Breadcrumbs items={uiBreadcrumbs(page.h1)} /></div>
+        </div></section>
+    </div>
   </div>;
 }
