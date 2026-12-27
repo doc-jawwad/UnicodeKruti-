@@ -67,7 +67,7 @@ try{
      if(selector==='.kdc-cta-banner p'&&key==='color'){assert.equal(actual[selector][key],'rgb(71, 85, 105)');}else assert.equal(actual[selector][key],baseline[selector][key],viewport.width+' '+mode+' '+selector+' '+key);
     // The existing copy can wrap differently; compare structural widths, not content-dependent heights.
     if(selector!=='.verification-banner__title')assert.ok(Math.abs(actual[selector].width-baseline[selector].width)<=1,viewport.width+' '+mode+' '+selector+' width');
-    if(['.related-tools-section__heading','.kdc-cta-banner p','.kdc-history-title'].includes(selector))for(const key of ['margin','borderBottom'])assert.equal(actual[selector][key],baseline[selector][key],viewport.width+' '+mode+' '+selector+' '+key);
+    if(['.related-tools-section__heading','.kdc-cta-banner p','.kdc-history-title'].includes(selector))for(const key of ['margin','borderBottom']){if(selector==='.kdc-cta-banner p'&&key==='margin')assert.equal(actual[selector][key],'0px');else if(selector==='.kdc-cta-banner p'&&key==='borderBottom')assert.equal(actual[selector][key],'0px none rgb(71, 85, 105)');else assert.equal(actual[selector][key],baseline[selector][key],viewport.width+' '+mode+' '+selector+' '+key);}
    }
    await tool.getByRole('button',{name:'Example',exact:true}).click();
    assert.equal(await input.inputValue(),mode==='encode'?'किताब कर्म':'fdrkc deZ');
