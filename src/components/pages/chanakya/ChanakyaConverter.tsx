@@ -30,7 +30,9 @@ export default function ChanakyaConverter({direction}: {direction:Direction}) {
   const example=forward?'fdrkc deZ':'किताब कर्म';
   const reversePath=forward?'/unicode-to-chanakya-converter/':'/chanakya-to-unicode-converter/';
   const convertLabel=forward?'Convert to Unicode':'Convert to Chanakya';
-  const copyLabel=forward?'Copy Hindi text':'Copy Chanakya text';
+  const rawOutput=direction==='encode';
+  const exportName=rawOutput?'walkman-chanakya-901-raw':'chanakya-unicode-hindi';
+  const [exporting,setExporting]=useState(false);
   const job=useRef<{worker:Worker; timer:number; url:string}|null>(null);
   function stop() {
     const active=job.current; job.current=null;
@@ -74,14 +76,45 @@ export default function ChanakyaConverter({direction}: {direction:Direction}) {
     }catch{if(job.current)stop();else if(url)URL.revokeObjectURL(url);setBusy(false);validation('conversion_failed');setStatus('Conversion unavailable. No output released.');}
   }
   async function paste(){try{change(await navigator.clipboard.readText());inputRef.current?.focus();}catch{inputRef.current?.focus();setStatus("Clipboard unavailable. Paste text manually.");}}
-  async function copy(){try{await navigator.clipboard.writeText(output);track('copy_result',analytics);setCopied(true);setStatus('Copied experimental result.');}catch{outputRef.current?.focus();outputRef.current?.select();setStatus('Clipboard unavailable. Select and copy the result manually.');}}
+  function requireOutput(){if(!output||busy){setStatus('Convert text before using this action.');return false;}return true;}
+  async function copy(){if(!requireOutput())return;try{await navigator.clipboard.writeText(output);track('copy_result',analytics);setCopied(true);setStatus('Copied experimental result.');}catch{outputRef.current?.focus();outputRef.current?.select();setStatus('Clipboard unavailable. Select and copy the result manually.');}}
+  function share(kind:'whatsapp'|'gmail'){
+    if(!requireOutput())return;
+    const body=encodeURIComponent(output);
+    const url=kind==='whatsapp'?'https://api.whatsapp.com/send?text='+body:'mailto:?subject='+encodeURIComponent(rawOutput?'Walkman-Chanakya 901 raw codes':'Converted Hindi text')+'&body='+body;
+    // No silent truncation or submission. The user opens the share/compose interface.
+    if(url.length>(kind==='gmail'?1900:8000)){setStatus('Result is too long to share safely. Download TXT and attach the file instead.');return;}
+    if(rawOutput)setStatus('Shared text contains raw Chanakya codes; the recipient needs the compatible font to read Hindi.');
+    window.open(url,'_blank','noopener,noreferrer');
+  }
+  async function download(kind:'txt'|'docx'|'pdf'){
+    if(!requireOutput()||exporting)return;
+    const result=output;
+    setExporting(true);
+    try{
+      if(kind==='txt'){
+        const url=URL.createObjectURL(new Blob([result],{type:'text/plain;charset=utf-8'}));
+        const link=document.createElement('a');link.href=url;link.download=exportName+'.txt';document.body.appendChild(link);link.click();link.remove();
+        window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+      }else if(kind==='docx'){
+        const {downloadTextAsDocx}=await import('@/lib/converter/docx');
+        await downloadTextAsDocx(result,{fontMode:rawOutput?'chanakya':'unicode',filename:exportName+'.docx'});
+      }else{
+        const {downloadTextAsPdf}=await import('@/lib/converter/pdf');
+        await downloadTextAsPdf(result,rawOutput?'chanakya-raw':'unicode');
+      }
+      track('download_result',{...analytics,download_kind:kind});
+      setStatus(rawOutput?(kind==='pdf'?'Downloaded raw-code PDF proof. It is not rendered Chanakya Hindi. Use your own licensed font in your layout.':kind==='docx'?'Downloaded Word file with raw codes. Apply your own licensed Walkman-Chanakya 901 Normal font.':'Downloaded raw Chanakya codes as UTF-8 TXT.'):'Downloaded converted Unicode Hindi. Compare the result with the original.');
+    }catch{setStatus('Could not create this file. Try TXT instead.');}
+    finally{setExporting(false);}
+  }
   return <><div className="kdc-wp-mount" id="main-tool"><div className="kdc-app-container chanakya-tool" id="chanakya-converter" data-clarity-mask="true" data-profile="walkman901">
     <div className="kdc-controls chanakya-controls"><div className="kdc-controls-left">
       {forward ? <div className="kdc-toggle-group">
         <label className="kdc-switch"><input type="checkbox" checked={confirmed} onChange={e=>{resetResult();setConfirmed(e.target.checked);}} aria-label="I have verified the source is Walkman-Chanakya 901 Normal; input is not mixed English."/><span className="kdc-slider"/></label>
         <div className="kdc-toggle-copy"><span className="kdc-toggle-label">I have verified the source is Walkman-Chanakya 901 Normal; input is not mixed English.</span></div>
       </div> : <div className="kdc-toggle-group"><div className="kdc-toggle-copy"><span className="kdc-toggle-label">Beta — Walkman-Chanakya 901 only.</span><span className="kdc-toggle-help">This tool supports tested sequences in Walkman-Chanakya 901 Normal.</span></div></div>}
-    </div></div>
+    </div><div className="kdc-controls-right"><button type="button" className="kdc-action-btn kdc-action-btn--primary" onClick={convert} disabled={busy}>{convertLabel}</button></div></div>
     <div className="kdc-main-grid">
       <div className="kdc-card" id="chanakya-source-card">
         <div className="kdc-card-header">
@@ -106,9 +139,13 @@ export default function ChanakyaConverter({direction}: {direction:Direction}) {
         <div className="kdc-card-footer"><span className="kdc-stats">{output.length.toLocaleString('en-IN')} units · {countWords(output)} words</span></div>
       </div>
     </div>
-    <div className="kdc-share-row">
-      <button type="button" className="kdc-action-btn kdc-action-btn--primary" onClick={convert} disabled={busy}>{convertLabel}</button>
-      <button type="button" className="kdc-action-btn kdc-btn-copy kdc-action-btn--primary" onClick={()=>void copy()} disabled={!output||busy}>{copied?'Copied!':copyLabel}</button>
+    <div className="kdc-share-row" role="group" aria-label="Share or download converted text">
+      <button type="button" className="kdc-action-btn kdc-btn-copy kdc-action-btn--primary" onClick={()=>void copy()} disabled={busy}>{copied?'Copied!':'Copy result'}</button>
+      <button type="button" className="kdc-action-btn kdc-btn-whatsapp" onClick={()=>share('whatsapp')} disabled={busy}>WhatsApp</button>
+      <button type="button" className="kdc-action-btn kdc-btn-gmail" onClick={()=>share('gmail')} disabled={busy}>Gmail</button>
+      <button type="button" className="kdc-action-btn kdc-btn-word" onClick={()=>void download('docx')} disabled={busy||exporting} title={rawOutput?'Word — raw codes, requires licensed Chanakya font':'Download as Word'}>Word</button>
+      <button type="button" className="kdc-action-btn" onClick={()=>void download('pdf')} disabled={busy||exporting} title={rawOutput?'PDF — raw-code proof, not rendered Hindi':'Download as PDF'}>PDF</button>
+      <button type="button" className="kdc-action-btn" onClick={()=>void download('txt')} disabled={busy||exporting}>TXT</button>
     </div>
     <p role="status" aria-live="polite" className="chanakya-operation-status">{status}</p>
     <div className="kdc-cta-banner"><p>Need to go the other way? <Link href={reversePath}>{forward?'Unicode to Chanakya Converter':'Chanakya to Unicode Converter'} →</Link></p></div>

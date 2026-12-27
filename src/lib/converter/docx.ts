@@ -154,10 +154,10 @@ function paragraphsXml(text: string, font: string): string {
     .join('');
 }
 
-export type DocxFontMode = 'krutidev' | 'unicode';
+export type DocxFontMode = 'krutidev' | 'unicode' | 'chanakya';
 
 export function docxFontForMode(mode: DocxFontMode): string {
-  return mode === 'krutidev' ? 'Kruti Dev 010' : 'Mangal';
+  return mode === 'krutidev' ? 'Kruti Dev 010' : mode === 'chanakya' ? 'Walkman-Chanakya 901' : 'Mangal';
 }
 
 /**
