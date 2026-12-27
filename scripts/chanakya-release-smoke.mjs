@@ -1,5 +1,6 @@
 import { chromium } from 'playwright';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const base='http://127.0.0.1:38183';
 const server=spawn('python3',['-m','http.server','38183','--bind','127.0.0.1','--directory','out'],{stdio:'ignore'});
@@ -13,6 +14,8 @@ try{
    const style=getComputedStyle(el), rect=el.getBoundingClientRect();
    return [selector,{width:Math.round(rect.width),fontSize:style.fontSize,fontWeight:style.fontWeight,lineHeight:style.lineHeight,letterSpacing:style.letterSpacing,padding:style.padding,borderRadius:style.borderRadius,backgroundColor:style.backgroundColor,color:style.color,margin:style.margin,borderBottom:style.borderBottom}];
  })),layoutSelectors);
+ const buttonNames=['Copy result','WhatsApp','Gmail','Word','PDF','TXT'];
+ const actions=page=>page.locator('.kdc-share-row button').evaluateAll(nodes=>nodes.map(e=>{const c=getComputedStyle(e);return {text:e.textContent.trim(),background:c.background, color:c.color, padding:c.padding,borderRadius:c.borderRadius,font:c.font,width:Math.round(e.getBoundingClientRect().width),height:Math.round(e.getBoundingClientRect().height)}}));
  const pairs=[['किताब कर्म','fdrkc deZ'],['फ्रांस दफ़्तर ख़्वाब ड्राइवर ह्रास','Ýjkal nÝ+rj [+okc Mªkboj gªkl'],['हिंदी\nक  ब','fganh\nd  c']];
  for(const viewport of [{width:1366,height:900},{width:768,height:1024},{width:390,height:844}]){
   const ctx=await browser.newContext({viewport,permissions:['clipboard-read','clipboard-write']});
@@ -23,8 +26,11 @@ try{
   await reference.locator('.related-tool-card--rail').first().waitFor({state:'attached'});
   await reference.evaluate(()=>document.fonts.ready);
   const baseline=await layout(reference);
+  const baselineActions=await actions(reference);
+  assert.deepEqual(baselineActions.map(x=>x.text),buttonNames);
   await reference.close();
   const page=await ctx.newPage();const errors=[];
+  await page.addInitScript(()=>{window.__testShareLinks=[];window.open=(url)=>{window.__testShareLinks.push(String(url));return null;};});
   page.on('pageerror',e=>errors.push(String(e)));
   for(const [mode,path] of [['encode','unicode-to-chanakya-converter'],['decode','chanakya-to-unicode-converter']]){
    const res=await page.goto(base+'/'+path+'/',{waitUntil:'networkidle'});
@@ -53,10 +59,12 @@ try{
    assert.equal(await page.locator('.tool-wrapper .stats-bar .stat-item').count(),3);
    await page.evaluate(()=>document.fonts.ready);
    const actual=await layout(page);
+   assert.deepEqual(await actions(page),baselineActions);
+   assert.ok(await page.evaluate(()=>{const el=document.querySelector('.chanakya-breadcrumbs');return el.getBoundingClientRect().height<100;}),'breadcrumb compact');
    for(const selector of layoutSelectors){
     assert.ok(baseline[selector]&&actual[selector],selector+' exists on both');
     for(const key of ['fontSize','fontWeight','lineHeight','letterSpacing','padding','borderRadius','backgroundColor','color'])
-     assert.equal(actual[selector][key],baseline[selector][key],viewport.width+' '+mode+' '+selector+' '+key);
+     if(selector==='.kdc-cta-banner p'&&key==='color'){assert.equal(actual[selector][key],'rgb(71, 85, 105)');}else assert.equal(actual[selector][key],baseline[selector][key],viewport.width+' '+mode+' '+selector+' '+key);
     // The existing copy can wrap differently; compare structural widths, not content-dependent heights.
     if(selector!=='.verification-banner__title')assert.ok(Math.abs(actual[selector].width-baseline[selector].width)<=1,viewport.width+' '+mode+' '+selector+' width');
     if(['.related-tools-section__heading','.kdc-cta-banner p','.kdc-history-title'].includes(selector))for(const key of ['margin','borderBottom'])assert.equal(actual[selector][key],baseline[selector][key],viewport.width+' '+mode+' '+selector+' '+key);
@@ -73,8 +81,30 @@ try{
     await convert.click();
     await page.waitForFunction(()=>document.querySelector('.chanakya-tool textarea[readonly]')?.value.length>0);
     assert.equal(await output.inputValue(),expected);
-    await tool.getByRole('button',{name:mode==='encode'?'Copy Chanakya text':'Copy Hindi text',exact:true}).click();
+    await tool.getByRole('button',{name:'Copy result',exact:true}).click();
     await page.waitForFunction(async value=>(await navigator.clipboard.readText())===value,expected);
+   }
+   if(viewport.width===1366){
+    const expected=await output.inputValue();
+    await tool.getByRole('button',{name:'WhatsApp',exact:true}).click();
+    await tool.getByRole('button',{name:'Gmail',exact:true}).click();
+    const links=await page.evaluate(()=>window.__testShareLinks);
+    assert.equal(new URL(links.at(-2)).searchParams.get('text'),expected);
+    assert.equal(new URL(links.at(-1)).searchParams.get('body'),expected);
+    assert.ok(links.at(-1).startsWith('mailto:'));
+    for(const [label,extension] of [['TXT','txt'],['Word','docx'],['PDF','pdf']]){
+     const [download]=await Promise.all([page.waitForEvent('download',{timeout:45000}),tool.getByRole('button',{name:label,exact:true}).click()]);
+     assert.ok(download.suggestedFilename().endsWith('.'+extension));
+     const path=await download.path();const data=await readFile(path);
+     if(extension==='txt')assert.equal(data.toString('utf8'),expected);
+     if(extension==='docx'){
+      const check=spawnSync('python3',['-c',"import zipfile,sys,xml.etree.ElementTree as E; ns={'w':'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}; root=E.fromstring(zipfile.ZipFile(sys.argv[1]).read('word/document.xml')); print('\\n'.join(''.join(t.text or '' for t in p.findall('.//w:t',ns)) for p in root.findall('.//w:p',ns))); print(root.find('.//w:rFonts',ns).attrib['{'+ns['w']+'}ascii'])",path],{encoding:'utf8'});
+      assert.equal(check.status,0,check.stderr);assert.equal(check.stdout,expected+'\n'+(mode==='encode'?'Walkman-Chanakya 901':'Mangal')+'\n');
+     }
+     if(extension==='pdf'){assert.ok(data.toString('latin1').startsWith('%PDF-'));assert.ok(data.length>1000);assert.ok(data.toString('latin1').includes('%%EOF'));}
+     await page.waitForFunction(()=>!document.querySelector('.chanakya-tool .kdc-btn-word').disabled);
+    }
+    console.log('PASS',mode,'six output actions: share URLs, exact UTF-8 TXT, Word text/font, PDF structure');
    }
    await clear.click();assert.equal(await input.inputValue(),'');assert.equal(await output.inputValue(),'');
    await tool.getByRole('button',{name:'Clear All',exact:true}).click();assert.ok(await tool.getByText('No recent conversions found').isVisible());

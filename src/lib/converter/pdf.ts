@@ -77,7 +77,7 @@ export async function extractTextFromPdf(file: File): Promise<string> {
 
 export async function downloadTextAsPdf(
   text: string,
-  mode: 'krutidev' | 'unicode'
+  mode: 'krutidev' | 'unicode' | 'chanakya-raw'
 ): Promise<void> {
   const html2pdf = (await import('html2pdf.js')).default;
   const tempDiv = document.createElement('div');
@@ -88,7 +88,7 @@ export async function downloadTextAsPdf(
   tempDiv.style.fontFamily =
     mode === 'krutidev'
       ? "'KrutiDev010', monospace"
-      : "'Noto Sans Devanagari', sans-serif";
+      : mode === 'chanakya-raw' ? 'monospace' : "'Noto Sans Devanagari', sans-serif";
   tempDiv.style.fontSize = mode === 'krutidev' ? '18pt' : '14pt';
   tempDiv.style.lineHeight = '1.6';
   tempDiv.style.padding = '20px 40px';
