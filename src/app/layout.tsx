@@ -109,7 +109,7 @@ export default function RootLayout({
   return (
     <html lang="en-IN">
       <head>
-        {/* AdSense ownership verification only; no advertising script or cookies. */}
+        {/* Google AdSense Auto ads */}        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1447084978763352" crossOrigin="anonymous" />
         <meta name="google-adsense-account" content="ca-pub-1447084978763352" />
         <style dangerouslySetInnerHTML={{ __html: CRITICAL_ORB_CSS }} />
       <Script src="https://www.googletagmanager.com/gtag/js?id=G-YVDR26LEM8" strategy="beforeInteractive" /> <Script id="ga4-init" strategy="beforeInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('consent','default',{analytics_storage:'granted'});gtag('config','G-YVDR26LEM8');`}</Script> </head>
