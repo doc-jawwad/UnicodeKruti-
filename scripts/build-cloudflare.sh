@@ -57,17 +57,17 @@ for route in routes:
     parser.feed(html)
     assert parser.canonicals==['https://unicodekruti.com'+route], (route, parser.canonicals)
     assert parser.adsense_accounts==[(True, 'ca-pub-1447084978763352')], (route, parser.adsense_accounts)
-    assert 'pagead2.googlesyndication.com/pagead/js/adsbygoogle.js' not in html, f'AdSense serving code enabled unexpectedly: {route}'
+    assert 'pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1447084978763352' in html, f'AdSense serving code enabled unexpectedly: {route}'
     print('PASS',route,p.stat().st_size)
 for name in ('robots.txt','sitemap.xml','404.html','ads.txt'):
     assert (Path('out') / name).is_file(), name
 assert 'https://unicodekruti.com/sitemap.xml' in Path('out/robots.txt').read_text()
 assert Path('out/ads.txt').read_text() == 'google.com, pub-1447084978763352, DIRECT, f08c47fec0942fa0\n'
-print('PASS AdSense verification metadata and ads.txt; serving script remains disabled')
+print('PASS AdSense verification metadata and ads.txt; Auto ads serving script present on every route')
 root=ET.parse('out/sitemap.xml').getroot()
 urls=[x.text for x in root.findall('{*}url/{*}loc')]
 assert len(urls)==15 and len(set(urls))==15, urls
-assert {'https://unicodekruti.com/devlys-to-unicode-converter/', 'https://unicodekruti.com/unicode-to-devlys-converter/', 'https://unicodekruti.com/unicode-to-chanakya-converter/', 'https://unicodekruti.com/chanakya-to-unicode-converter/'}.issubset(urls)
+assert {'https://unicodekruti.com/devlys-to-unicode-converter/', 'https://unicodekruti.com/unicode-to-devlys-converter/', 'https://unicodekruti.com/chanakya-to-unicode-converter/', 'https://unicodekruti.com/unicode-to-chanakya-converter/'}.issubset(urls)
 assert 'https://unicodekruti.com/krutidev-010-to-unicode-converter/' not in urls
 assert not Path('out/krutidev-010-to-unicode-converter/index.html').exists(), 'Retired page still exported'
 assert all(u.startswith('https://unicodekruti.com/') for u in urls)
