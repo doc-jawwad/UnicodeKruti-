@@ -26,6 +26,10 @@ try{
    assert.equal(await tool.locator('.kdc-main-grid .kdc-card').count(),2);
    assert.equal(await tool.locator('.kdc-history-section').count(),1);
    assert.equal(await tool.locator('.kdc-swap-btn').count(),1);
+   assert.equal(await tool.locator('.kdc-controls').count(),1);
+   assert.equal(await tool.locator('.kdc-card#chanakya-source-card .kdc-btn-icon').count(),3);
+   assert.equal(await page.locator('.chanakya-page > .kdd-page-html').count(),1);
+   assert.equal(await page.locator('.chanakya-page > .kdd-page-html > .wp-html-host > .hero-section:first-child').count(),1);
    assert.equal(await page.locator('.chanakya-article .section-heading').count(),7);
    assert.equal(await page.locator('.toc-section .toc-link-item').count(),7);
    assert.equal(await page.locator('.tool-wrapper .stats-bar .stat-item').count(),3);
