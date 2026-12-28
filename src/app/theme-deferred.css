@@ -191,3 +191,35 @@
 .verification-banner__title { color: #22c55e; font-size: 1.1rem; }
 .verification-banner__text { margin: 0; font-size: 0.95rem; line-height: 1.6; color: var(--text-muted); }
 
+
+/* Mobile how-to stacking (29 Dec 2026): this file loads after theme.css,
+   so its row/row-reverse rules were overriding theme.css mobile column
+   layout, squeezing text right and cutting the simulation card on phones. */
+@media (max-width: 768px) {
+  .howto-section { overflow-x: hidden; }
+  .howto-steps-container { gap: 2.5rem; margin-top: 2rem; width: 100%; }
+  .howto-row, .howto-row.reverse {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 100%;
+  }
+  .howto-content-col, .howto-image-col {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .howto-content-col { order: 1; }
+  .howto-image-col { order: 2; }
+  .mock-browser-window { width: 100%; max-width: 100%; }
+  .window-body { padding: 1rem; min-height: 0; }
+  .realtime-typing-simulator { width: 100%; max-width: 100%; box-sizing: border-box; padding: 1rem; }
+  .sim-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; }
+  .sim-box { min-width: 0; }
+  .sim-box-label, .sim-box-footer { overflow-wrap: anywhere; }
+}
+@media (max-width: 560px) {
+  .sim-grid { grid-template-columns: minmax(0, 1fr); }
+}
