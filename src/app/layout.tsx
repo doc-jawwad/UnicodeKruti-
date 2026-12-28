@@ -6,6 +6,7 @@ import SiteFooter from '@/components/layout/SiteFooter';
 import FloatingWidgets from '@/components/layout/FloatingWidgets';
 import DeferredStyles from '@/components/layout/DeferredStyles';
 import Analytics from '@/components/seo/Analytics';
+import AdSenseUnit from '@/components/ads/AdSenseUnit';
 import { getCanonicalUrl } from '@/lib/seo/metadata';
 import { SITE_NAME } from '@/lib/site';
 import './theme.css';
@@ -119,6 +120,8 @@ export default function RootLayout({
         </a>
         <SiteHeader />
         <main id="main-content">{children}</main>
+        <AdSenseUnit slot="1029962164" format="auto" />
+        <AdSenseUnit slot="3613773804" format="autorelaxed" />
         <SiteFooter />
         <DeferredStyles />
         <FloatingWidgets />
