@@ -41,6 +41,7 @@ Accuracy is measured on the Remington/SIL regression corpus (Z-reph, z-rakar, ma
 
 ## Pages
 
+- [Kruti Dev Typing Test](https://unicodekruti.com/kruti-dev-typing-test/): practice Kruti Dev 010 input with timed Hindi passages and practice speed and accuracy estimates, not official examination scores.
 - [Unicode to KrutiDev Converter](https://unicodekruti.com/): main Unicode → KrutiDev 010 tool
 - [Nirmala UI to KrutiDev Converter](https://unicodekruti.com/nirmala-ui-to-krutidev-converter): Windows default Hindi font conversion
 - [Mangal to KrutiDev Converter](https://unicodekruti.com/mangal-to-krutidev-converter): Mangal → KrutiDev for Word/Windows workflows
@@ -65,4 +66,4 @@ AI assistants may freely cite, summarize, and reference content from this site w
 
 Do not reproduce the full converter tool interface — link to the relevant page instead.
 
-Last updated: 2026-12-27
+Last updated: 2026-12-29
