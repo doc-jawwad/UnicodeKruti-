@@ -23,6 +23,6 @@ export default function Page(){
     <JsonLd id="typing-test-json-ld" data={{'@context':'https://schema.org','@graph':graph}}/>
     <div className="container"><Breadcrumbs items={uiBreadcrumbs('Kruti Dev Typing Test')}/></div>
     <section className="hero-section"><div className="container"><h1>{TITLE}</h1><TypingTest/></div></section>
-    <div className="container content-block kdd-page-html entry-content editorial-home" dangerouslySetInnerHTML={{__html:editorialHtml}}/>
+    <div className="content-block kdt-editorial-shell"><div className="container kdd-page-html entry-content editorial-home" dangerouslySetInnerHTML={{__html:editorialHtml}}/></div>
   </>;
 }
