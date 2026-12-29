@@ -7,6 +7,7 @@ import FloatingWidgets from '@/components/layout/FloatingWidgets';
 import DeferredStyles from '@/components/layout/DeferredStyles';
 import Analytics from '@/components/seo/Analytics';
 import AdSenseUnit from '@/components/ads/AdSenseUnit';
+import InContentAds from '@/components/ads/InContentAds';
 import { getCanonicalUrl } from '@/lib/seo/metadata';
 import { SITE_NAME } from '@/lib/site';
 import './theme.css';
@@ -120,8 +121,9 @@ export default function RootLayout({
         </a>
         <SiteHeader />
         <main id="main-content">{children}</main>
-        <AdSenseUnit slot="1029962164" format="auto" />
-        <AdSenseUnit slot="3613773804" format="autorelaxed" />
+        <InContentAds />
+        <AdSenseUnit slot="1029962164" format="auto" placement="mid" />
+        <AdSenseUnit slot="3613773804" format="autorelaxed" placement="multiplex" />
         <SiteFooter />
         <DeferredStyles />
         <FloatingWidgets />
