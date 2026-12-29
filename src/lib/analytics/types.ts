@@ -2,6 +2,9 @@
 export type AnalyticsEventName =
   | 'tool_start'
   | 'conversion_complete'
+  | 'typing_test_start'
+  | 'typing_test_complete'
+  | 'typing_test_export_requested'
   | 'copy_result'
   | 'clear_tool'
   | 'swap_direction'
@@ -14,6 +17,7 @@ export type AnalyticsEventName =
   | 'pwa_install_confirmed';
 
 export type ToolName =
+  | 'kruti_dev_typing_test'
   | 'unicode_to_krutidev'
   | 'krutidev_to_unicode'
   | 'krutidev_10_to_unicode'
@@ -53,6 +57,7 @@ export type ValidationErrorType =
 /** Params sent with gtag('event'). Never include source/output/clipboard text. */
 export type AnalyticsParams = {
   tool_name: ToolName;
+  typing_mode?: 'timed' | 'practice';
   conversion_direction?: ConversionDirection;
   variant?: AnalyticsVariant;
   download_kind?: DownloadKind;

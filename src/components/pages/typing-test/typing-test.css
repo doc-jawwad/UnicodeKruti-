@@ -5,3 +5,6 @@
 @media(max-width:720px){.kdt-settings,.kdt-panes{grid-template-columns:1fr}.kdt-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.kdt-actions{grid-template-columns:1fr 1fr}.kdt-reference{height:150px}.kdt-tool .kdt-check{grid-column:span 2}}
 
 .kdt-keyboard{overflow:auto;margin:12px 0}.kdt-keyrow{display:flex;gap:4px;margin:4px 0;min-width:570px}.kdt-key{flex:1;min-width:40px;border:1px solid #cbd5e1;border-radius:6px;text-align:center;background:var(--bg-card-hover,#f8fafc);padding:3px}.kdt-key code,.kdt-key span,.kdt-key small{display:block}.kdt-key span{font-family:var(--font-hindi);font-size:17px}.kdt-key small{font-size:10px}
+
+/* Keep the full-width section separate from the shared, centered content container. */
+.content-block.kdt-editorial-shell{padding-inline:0}
