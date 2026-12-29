@@ -4,9 +4,15 @@ import { KEYBOARD_ROWS } from '@/lib/keyboard-map';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { builtinPassages, decodeLegacy, encodeReference, validatePassage, type Passage } from '@/lib/typing-test/passages';
 import { align, completedLegacyPrefix, scores, MAX_PASSAGE, type Edit } from '@/lib/typing-test/scoring';
+import { track } from '@/lib/analytics/track';
 import './typing-test.css';
 
 type Mode='practice'|'timed';
+type TypingEvent='typing_test_start'|'typing_test_complete'|'typing_test_export_requested';
+// Fixed event names and mode only. Never send passages, keystrokes, errors or scores.
+function trackTyping(event:TypingEvent, mode:Mode){
+  try {track(event,{tool_name:'kruti_dev_typing_test',typing_mode:mode});} catch { /* analytics must not interrupt typing */ }
+}
 type Summary={date:string;mode:Mode;duration:number;passage:string;gross:number;net:number;accuracy:number|null;kdph:number|null;errors:number};
 const storage='unicodekruti-typing-results-v1';
 const fmt=(n:number|null)=>n===null?'—':n.toFixed(1);
@@ -26,7 +32,7 @@ export default function TypingTest(){
   const [raw,setRaw]=useState(''),[phase,setPhase]=useState<'ready'|'running'|'done'>('ready'),[elapsed,setElapsed]=useState(0);
   const [highlight,setHighlight]=useState(true),[keep,setKeep]=useState(false),[history,setHistory]=useState<Summary[]>([]);
   const [summary,setSummary]=useState<Summary|null>(null),[edits,setEdits]=useState<Edit[]>([]);
-  const input=useRef<HTMLTextAreaElement>(null),rawRef=useRef(''),startRef=useRef(0),keyCandidate=useRef<string|null>(null),keys=useRef(0),reliable=useRef(false),ended=useRef(false);
+  const input=useRef<HTMLTextAreaElement>(null),rawRef=useRef(''),startRef=useRef(0),keyCandidate=useRef<string|null>(null),keys=useRef(0),reliable=useRef(false),ended=useRef(false),roundActive=useRef(false);
   const [live,setLive]=useState({accepted:0,matched:0,errors:0});
   const reference=useMemo(()=>{
     if(choice==='custom')return passage.text;
@@ -46,25 +52,28 @@ export default function TypingTest(){
     catch(e){setNotice(e instanceof Error?e.message:'Unsupported passage.');}
   }
   function reset(){
-    ended.current=false;rawRef.current='';setRaw('');setPhase('ready');setElapsed(0);setSummary(null);setEdits([]);setLive({accepted:0,matched:0,errors:0});keys.current=0;keyCandidate.current=null;
+    roundActive.current=false;ended.current=false;rawRef.current='';setRaw('');setPhase('ready');setElapsed(0);setSummary(null);setEdits([]);setLive({accepted:0,matched:0,errors:0});keys.current=0;keyCandidate.current=null;
   }
   function begin(){
+    if(roundActive.current)return;
     if(choice==='custom'){
       try {setPassage(validatePassage(custom,format));}catch(e){setNotice(e instanceof Error?e.message:'Invalid passage');return;}
     }
     ended.current=false;rawRef.current='';setRaw('');setElapsed(0);setLive({accepted:0,matched:0,errors:0});keys.current=0;keyCandidate.current=null;setSummary(null);setEdits([]);
     reliable.current=window.matchMedia('(pointer: fine)').matches && navigator.maxTouchPoints===0;
-    startRef.current=performance.now();setPhase('running');setNotice('');
+    roundActive.current=true;startRef.current=performance.now();setPhase('running');setNotice('');
+    trackTyping('typing_test_start',mode);
     requestAnimationFrame(()=>input.current?.focus());
   }
   function finish(seconds?:number){
-    if(ended.current)return;
-    ended.current=true;
+    if(!roundActive.current||ended.current)return;
+    roundActive.current=false;ended.current=true;
     const t=Math.max(.1,seconds??Math.min(mode==='timed'?duration*60:Infinity,(performance.now()-startRef.current)/1000));
     const result=align(reference,decodeLegacy(rawRef.current),true);
     const calculated=scores(result.accepted,result.matched,t,reliable.current?keys.current:null);
     const record:Summary={date:new Date().toISOString(),mode,duration:Math.round(t),passage:choice==='custom'?'Custom':builtins.find(p=>p.id===choice)!.name,...calculated,errors:result.errors};
     setElapsed(t);setSummary(record);setEdits(result.edits.filter(e=>e.kind!=='match'));setPhase('done');
+    trackTyping('typing_test_complete',mode);
     if(keep){const next=[record,...history].slice(0,20);try{localStorage.setItem(storage,JSON.stringify(next));setHistory(next);}catch{setNotice('History could not be saved in this browser.');}}
   }
   useEffect(()=>{
@@ -103,6 +112,7 @@ export default function TypingTest(){
     if(!summary)return;
     const blob=new Blob([JSON.stringify(summary,null,2)],{type:'application/json'});
     const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='typing-result.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    trackTyping('typing_test_export_requested',summary.mode);
   }
   const measures=summary??scores(live.accepted,live.matched,elapsed,reliable.current?keys.current:null);
   return <section className="kdt-tool" id="typing-test" aria-label="Hindi typing test" data-clarity-mask="true">
