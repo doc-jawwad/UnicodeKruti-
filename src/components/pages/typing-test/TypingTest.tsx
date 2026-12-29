@@ -107,13 +107,13 @@ export default function TypingTest(){
   const measures=summary??scores(live.accepted,live.matched,elapsed,reliable.current?keys.current:null);
   return <section className="kdt-tool" id="typing-test" aria-label="Hindi typing test" data-clarity-mask="true">
     <div className="kdt-settings">
-      <label>Mode<select value={mode} disabled={running} onChange={e=>{reset();setMode(e.target.value as Mode);}}><option value="timed">Timed test</option><option value="practice">Practice</option></select></label>
-      <label>Duration<select value={duration} disabled={running||mode==='practice'} onChange={e=>{reset();setDuration(Number(e.target.value));}}>{[1,2,5,10,15].map(n=><option key={n} value={n}>{n} minute{n===1?'':'s'}</option>)}</select></label>
-      <label>Passage<select value={choice} disabled={running} onChange={e=>{reset();selectPassage(e.target.value);}}>{builtins.map(p=><option key={p.id} value={p.id}>{p.name}{p.special.length?' (helper available)':''}</option>)}<option value="custom">Custom Hindi passage</option></select></label>
+      <label>Mode<select aria-label="Mode" value={mode} disabled={running} onChange={e=>{reset();setMode(e.target.value as Mode);}}><option value="timed">Timed test</option><option value="practice">Practice</option></select></label>
+      <label>Duration<select aria-label="Duration" value={duration} disabled={running||mode==='practice'} onChange={e=>{reset();setDuration(Number(e.target.value));}}>{[1,2,5,10,15].map(n=><option key={n} value={n}>{n} minute{n===1?'':'s'}</option>)}</select></label>
+      <label>Passage<select aria-label="Passage" value={choice} disabled={running} onChange={e=>{reset();selectPassage(e.target.value);}}>{builtins.map(p=><option key={p.id} value={p.id}>{p.name}{p.special.length?' (helper available)':''}</option>)}<option value="custom">Custom Hindi passage</option></select></label>
     </div>
     {choice==='custom'&&<div className="kdt-custom">
-      <label>Text format<select disabled={running} value={format} onChange={e=>setFormat(e.target.value as typeof format)}><option value="unicode">Unicode Hindi</option><option value="legacy">Kruti Dev 010 encoded text</option></select></label>
-      <label>Custom passage<textarea data-clarity-mask="true" disabled={running} value={custom} maxLength={15000} onChange={e=>setCustom(e.target.value)} placeholder="Paste non-confidential Hindi text"/></label>
+      <label>Text format<select aria-label="Text format" disabled={running} value={format} onChange={e=>setFormat(e.target.value as typeof format)}><option value="unicode">Unicode Hindi</option><option value="legacy">Kruti Dev 010 encoded text</option></select></label>
+      <label>Custom passage<textarea aria-label="Custom passage" data-clarity-mask="true" disabled={running} value={custom} maxLength={15000} onChange={e=>setCustom(e.target.value)} placeholder="Paste non-confidential Hindi text"/></label>
       <button type="button" disabled={running} onClick={validateCustom}>Check passage</button>
     </div>}
     <div className="kdt-stats" aria-label="Typing scores">
