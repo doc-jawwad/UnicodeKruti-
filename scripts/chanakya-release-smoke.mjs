@@ -126,3 +126,6 @@ try{
   assert.deepEqual(errors,[]);await ctx.close();
  }
 }finally{await browser?.close();server.kill()}
+
+// Run the new tool's independent isolated static-export smoke test after the existing checks.
+await import('./typing-test-browser.mjs');

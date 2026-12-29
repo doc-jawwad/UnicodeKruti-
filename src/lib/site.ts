@@ -10,6 +10,7 @@ export const NAV_LINKS = [
 ] as const;
 
 export const NAV_VERSIONS = [
+  { href: '/kruti-dev-typing-test/', label: 'Kruti Dev Typing Test' },
   { href: '/unicode-to-chanakya-converter/', label: 'Unicode to Chanakya Converter' },
   { href: '/chanakya-to-unicode-converter/', label: 'Chanakya to Unicode Converter' },
   { href: '/devlys-to-unicode-converter/', label: 'DevLys to Unicode Converter' },
@@ -162,6 +163,7 @@ export const FOOTER = {
   blurb:
     'UnicodeKruti.com — free browser-based tools for Unicode ↔ KrutiDev conversion, keyboard layout references, version guides, and Hindi font resources.',
   pages: [
+    { href: '/kruti-dev-typing-test/', label: 'Kruti Dev Typing Test' },
   { href: '/unicode-to-chanakya-converter/', label: 'Unicode to Chanakya Converter' },
   { href: '/chanakya-to-unicode-converter/', label: 'Chanakya to Unicode Converter' },
   { href: '/devlys-to-unicode-converter/', label: 'DevLys to Unicode Converter' },
@@ -226,6 +228,7 @@ export const FOOTER = {
 };
 
 export const ALL_ROUTES = [
+  { href: '/kruti-dev-typing-test/', title: 'Kruti Dev Typing Test', priority: 0.8, changeFrequency: 'monthly' as const, lastModified: '2026-12-29' },
   { href: '/unicode-to-chanakya-converter/', title: 'Unicode to Chanakya Converter', priority: 0.8, changeFrequency: 'monthly' as const, lastModified: '2026-12-27' },
   { href: '/chanakya-to-unicode-converter/', title: 'Chanakya to Unicode Converter', priority: 0.8, changeFrequency: 'monthly' as const, lastModified: '2026-12-27' },
   { href: '/devlys-to-unicode-converter/', title: 'DevLys to Unicode Converter', priority: 0.8, changeFrequency: 'monthly' as const, lastModified: '2026-12-23' },
@@ -356,6 +359,7 @@ export const ALL_ROUTES = [
  * Legal/utility pages stay in ALL_ROUTES (HTML sitemap) but are noindex and excluded here.
  */
 export const SITEMAP_ROUTES = [
+  { href: '/kruti-dev-typing-test/', title: 'Kruti Dev Typing Test', priority: 0.8, changeFrequency: 'monthly' as const, lastModified: '2026-12-29' },
   { href: '/unicode-to-chanakya-converter/', title: 'Unicode to Chanakya Converter', priority: 0.8, changeFrequency: 'monthly' as const, lastModified: '2026-12-27' },
   { href: '/chanakya-to-unicode-converter/', title: 'Chanakya to Unicode Converter', priority: 0.8, changeFrequency: 'monthly' as const, lastModified: '2026-12-27' },
   { href: '/devlys-to-unicode-converter/', title: 'DevLys to Unicode Converter', priority: 0.8, changeFrequency: 'monthly' as const, lastModified: '2026-12-23' },
