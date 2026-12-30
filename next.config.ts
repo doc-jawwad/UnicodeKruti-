@@ -147,24 +147,21 @@ const securityHeaders = [
     value: [
       "default-src 'self'",
       // Dev webpack/HMR needs eval; keep production strict (no unsafe-eval).
-      `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''} https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://scripts.clarity.ms`,
-      "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https://c.clarity.ms https://*.clarity.ms https://c.bing.com",
-      "font-src 'self' data:",
-      "connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com https://*.clarity.ms https://*.vercel-insights.com",
+      `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''} https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com https://www.gstatic.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://adservice.google.com https://www.clarity.ms https://scripts.clarity.ms`,
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "img-src 'self' data: blob: https:",
+      "font-src 'self' data: https://fonts.gstatic.com",
+      "connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://www.google-analytics.com https://www.googletagmanager.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://*.clarity.ms https://*.vercel-insights.com",
       "worker-src 'self' blob:",
+      "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com https://*.google.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google",
+      "child-src blob: https://*.googlesyndication.com https://*.doubleclick.net",
+      "media-src 'self' data: blob: https:",
+      "manifest-src 'self'",
+      "object-src 'none'",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
     ].join('; '),
-  },
-  {
-    key: 'Cross-Origin-Opener-Policy',
-    value: 'same-origin',
-  },
-  {
-    key: 'Cross-Origin-Embedder-Policy',
-    value: 'credentialless',
   },
 ];
 

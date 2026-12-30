@@ -123,8 +123,8 @@ export default function RootLayout({
         <AdSenseUnit slot="1029962164" format="auto" placement="top" />
         <main id="main-content">{children}</main>
         <InContentAds />
-        <AdSenseUnit slot="1029962164" format="auto" placement="mid" />
         <AdSenseUnit slot="3613773804" format="autorelaxed" placement="multiplex" />
+        <AdSenseUnit slot="1029962164" format="auto" placement="mid" />
         <SiteFooter />
         <DeferredStyles />
         <FloatingWidgets />
