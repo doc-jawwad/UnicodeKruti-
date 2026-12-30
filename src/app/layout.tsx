@@ -120,11 +120,11 @@ export default function RootLayout({
           Skip to main content
         </a>
         <SiteHeader />
-        <AdSenseUnit slot="1029962164" format="auto" placement="top" />
+        <AdSenseUnit slot="1534012167" format="auto" placement="top" />
         <main id="main-content">{children}</main>
         <InContentAds />
         <AdSenseUnit slot="3613773804" format="autorelaxed" placement="multiplex" />
-        <AdSenseUnit slot="1029962164" format="auto" placement="mid" />
+        <AdSenseUnit slot="6097529971" format="auto" placement="bottom" />
         <SiteFooter />
         <DeferredStyles />
         <FloatingWidgets />
