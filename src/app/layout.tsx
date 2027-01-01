@@ -8,6 +8,7 @@ import DeferredStyles from '@/components/layout/DeferredStyles';
 import Analytics from '@/components/seo/Analytics';
 import AdSenseUnit from '@/components/ads/AdSenseUnit';
 import InContentAds from '@/components/ads/InContentAds';
+import DownloadAdGate from '@/components/ads/DownloadAdGate';
 import { getCanonicalUrl } from '@/lib/seo/metadata';
 import { SITE_NAME } from '@/lib/site';
 import './theme.css';
@@ -122,12 +123,14 @@ export default function RootLayout({
         <SiteHeader />
         <AdSenseUnit slot="1534012167" format="auto" placement="top" />
         <main id="main-content">{children}</main>
+        <AdSenseUnit slot="9220930499" format="auto" placement="incontent" />
         <InContentAds />
         <AdSenseUnit slot="3613773804" format="autorelaxed" placement="multiplex" />
         <AdSenseUnit slot="6097529971" format="auto" placement="bottom" />
         <SiteFooter />
         <DeferredStyles />
         <FloatingWidgets />
+        <DownloadAdGate />
         <Analytics />
         <Script src="/kdc-direction-banner.js" strategy="afterInteractive" />
       </body>
