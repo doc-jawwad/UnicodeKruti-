@@ -24,7 +24,7 @@ try{
   await reference.goto(base+'/',{waitUntil:'networkidle'});
   await reference.locator('.kdc-card').first().waitFor({state:'visible'});
   await reference.locator('.related-tool-card--rail').first().waitFor({state:'attached'});
-  await reference.evaluate(()=>document.fonts.ready);
+  await reference.evaluate(()=>document.fonts.ready); await reference.waitForTimeout(1500); // deferred styles settle
   const baseline=await layout(reference);
   const baselineHeadingTop=await reference.locator(".home-hero-content h1").evaluate(e=>e.getBoundingClientRect().top);
   const baselineActions=await actions(reference);
@@ -58,7 +58,7 @@ try{
    assert.equal(await page.locator('.chanakya-article .faq-content').count(),0);
    assert.equal(await page.locator('.wp-html-host .chanakya-article').count(),0);
    assert.equal(await page.locator('.tool-wrapper .stats-bar .stat-item').count(),3);
-   await page.evaluate(()=>document.fonts.ready);
+   await page.evaluate(()=>document.fonts.ready); await page.waitForTimeout(1500); // deferred styles settle
    const actual=await layout(page);
    assert.deepEqual(await actions(page),baselineActions);
    assert.equal(await page.locator('.hero-tool-row > .kdc-related-tools-mount > .chanakya-breadcrumbs nav[aria-label="Breadcrumb"]').count(),1);
