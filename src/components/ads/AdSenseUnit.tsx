@@ -15,10 +15,18 @@ export default function AdSenseUnit({slot,format="auto",placement="mid"}:{slot:s
    const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){push();io.disconnect();}},{rootMargin:"1500px 0px"});
    io.observe(el); return ()=>io.disconnect();
  },[placement,path]);
- if((placement==="top"||placement==="incontent")&&isShort) return null;
- if((placement==="top"||placement==="incontent")&&path.startsWith("/sitemap")) return null;
+ if((placement==="top"||placement==="incontent"||placement==="left"||placement==="right")&&isShort) return null;
+ if((placement==="top"||placement==="incontent"||placement==="left"||placement==="right")&&path.startsWith("/sitemap")) return null;
  if(placement==="extra"&&!isLong) return null;
  if(path.startsWith("/404")||path.startsWith("/_not-found")) return null;
+ if(placement==="left"||placement==="right"){
+  const side=placement==="left"?{left:8}:{right:8};
+  return (<div ref={ref} className="uk-ad uk-ad-rail" style={{position:"fixed",top:120,width:160,minHeight:600,zIndex:40,textAlign:"center",overflow:"hidden",...side}} aria-label="Advertisement">
+   <div className="uk-ad-label" style={{fontSize:10,letterSpacing:".08em",textTransform:"uppercase",color:"#888",marginBottom:4}}>Advertisement</div>
+   <ins key={path+":"+placement} className="adsbygoogle" style={{display:"block",width:160,height:600}} data-ad-client="ca-pub-1447084978763352" data-ad-slot={slot} data-ad-format="vertical" data-full-width-responsive="false"/>
+   <style>{`@media (max-width:1399px){.uk-ad-rail{display:none!important}}.uk-ad-rail:has(ins[data-ad-status="unfilled"]){display:none!important}`}</style>
+  </div>);
+ }
  const minH=format==="autorelaxed"?300:placement==="top"?90:250;
  return (<div ref={ref} className="container uk-ad" style={{margin:"1rem auto",minHeight:minH,width:"100%",maxWidth:970,textAlign:"center",overflow:"hidden",clear:"both"}} aria-label="Advertisement">
   <div className="uk-ad-label" style={{fontSize:10,letterSpacing:".08em",textTransform:"uppercase",color:"#888",marginBottom:4}}>Advertisement</div>
