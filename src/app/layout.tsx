@@ -122,8 +122,8 @@ export default function RootLayout({
         </a>
         <SiteHeader />
         <AdSenseUnit slot="1534012167" format="auto" placement="top" />
-        <AdSenseUnit slot="1534012167" format="vertical" placement="left" />
-        <AdSenseUnit slot="6097529971" format="vertical" placement="right" />
+        <AdSenseUnit slot="4408637260" format="vertical" placement="left" />
+        <AdSenseUnit slot="3095555591" format="vertical" placement="right" />
         <main id="main-content">{children}</main>
         <AdSenseUnit slot="9220930499" format="auto" placement="incontent" />
         <InContentAds />
